@@ -99,29 +99,6 @@ export const FIXED = {
   heroTint: 'rgba(255,255,255,0.08)',
 } as const;
 
-// Badger's character palette: he looks the same in every theme.
-export const MASCOT = {
-  outline: '#262A3D',
-  fur: '#7A7F96',
-  furDark: '#6C7189',
-  soft: '#5C6178',
-  stripe: '#3A3D52',
-  white: '#FFFFFF',
-  muzzle: '#EEF0F5',
-  toe: '#C6CAD7',
-  pink: '#F4A7B0',
-  tongue: '#F07F90',
-  mouth: '#5A1E2A',
-  amber: '#F2A516',
-  amberDark: '#C98505',
-  hivis: '#E6E9F0',
-  plateRed: '#D0312D',
-  eye: '#15161F',
-  goggleLens: '#9ED3F2',
-  goggleStrap: '#4A4F66',
-  wheel: '#3A3F57',
-} as const;
-
 // Mission-complete confetti, in the Night Drive palette.
 export const CONFETTI_COLORS = ['#F2A516', '#0F7C74', '#E8641B', '#F4F1EA', '#2FA398', '#FFD27A'] as const;
 

@@ -1,24 +1,39 @@
 // @vitest-environment jsdom
-// Night Drive gate: Badger renders in every pose and mood, stays out of the
-// accessibility tree, and holds still when Reduce motion is on.
+// Benny gate: every mood maps to sheet art, the car pose wins over mood,
+// he stays out of the accessibility tree, and holds still with Reduce motion on.
 import { render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { Badger, type BadgerMood, type BadgerPose } from '@/components/Badger';
+import { Badger, bennyArtFor, type BadgerMood } from '@/components/Badger';
+import { BENNY_ART } from '@/mascot/art';
 import { useSettingsStore } from '@/stores/settingsStore';
 
 vi.mock('@/db', () => ({ getDb: () => ({}), initDb: async () => ({}) }));
 
-const POSES: BadgerPose[] = ['stand', 'drive', 'jump', 'think'];
-const MOODS: BadgerMood[] = ['happy', 'cheer', 'think', 'oops', 'sleepy'];
+const MOODS: BadgerMood[] = ['happy', 'cheer', 'think', 'oops', 'hero'];
 
-describe('Badger', () => {
-  it('mounts every pose × mood', () => {
-    for (const pose of POSES) {
-      for (const mood of MOODS) {
-        const { unmount } = render(<Badger pose={pose} mood={mood} size={80} />);
-        unmount();
-      }
+describe('Benny the Badger', () => {
+  it('shows the sheet art for each mood', () => {
+    expect(MOODS.map((m) => bennyArtFor(m))).toEqual([
+      'thumbsUp',
+      'quizMaster',
+      'hazardSpotter',
+      'thumbsUp',
+      'roadHero',
+    ]);
+    for (const mood of MOODS) expect(BENNY_ART[bennyArtFor(mood)]).toBeDefined();
+  });
+
+  it('drives the car whatever the mood', () => {
+    for (const mood of MOODS) expect(bennyArtFor(mood, 'drive')).toBe('car');
+  });
+
+  it('mounts every mood and the car', () => {
+    for (const mood of MOODS) {
+      const { container, unmount } = render(<Badger mood={mood} size={80} />);
+      expect(container.querySelector('img, [style*="benny://"]')).not.toBeNull();
+      unmount();
     }
+    render(<Badger pose="drive" size={80} />).unmount();
   });
 
   it('is hidden from screen readers', () => {
@@ -26,17 +41,23 @@ describe('Badger', () => {
     expect(container.querySelector('[aria-hidden="true"]')).not.toBeNull();
   });
 
-  it('keeps its aspect ratio at any size', () => {
-    const { container } = render(<Badger size={120} />);
+  it('keeps the art aspect ratio', () => {
+    const art = BENNY_ART.thumbsUp;
+    const { container } = render(<Badger size={100} />);
     const box = container.firstElementChild as HTMLElement;
-    expect(box.style.width).toBe('120px');
-    expect(box.style.height).toBe('145px');
+    const width = Math.round(100 * 1.2 * (art.width / art.height));
+    expect(box.style.width).toBe(`${width}px`);
+    expect(box.style.height).toBe(`${Math.round(width / (art.width / art.height))}px`);
+  });
+
+  it('sizes the car by width', () => {
+    const { container } = render(<Badger pose="drive" size={100} />);
+    expect((container.firstElementChild as HTMLElement).style.width).toBe('170px');
   });
 
   it('mounts with Reduce motion on', () => {
     useSettingsStore.setState({ reduceMotion: true });
-    const { unmount } = render(<Badger mood="cheer" />);
-    unmount();
+    render(<Badger mood="cheer" />).unmount();
     useSettingsStore.setState({ reduceMotion: false });
   });
 });

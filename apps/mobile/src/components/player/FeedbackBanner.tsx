@@ -18,7 +18,7 @@ export function FeedbackBanner(props: { correct: boolean; explanation: string })
         </View>
         <Text style={styles.title}>{props.correct ? 'Correct' : 'Not quite'}</Text>
         <View style={styles.badger}>
-          <Badger mood={props.correct ? 'cheer' : 'oops'} pose="stand" size={64} />
+          <Badger mood={props.correct ? 'cheer' : 'oops'} size={64} />
         </View>
       </View>
       {props.explanation ? <Text style={styles.explanation}>{props.explanation}</Text> : null}

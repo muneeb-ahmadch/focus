@@ -83,7 +83,7 @@ export default function ReviewQueueScreen() {
     <SafeAreaView style={styles.screen} edges={['bottom']}>
       {data.length === 0 ? (
         <View style={styles.empty}>
-          <Badger mood="cheer" size={150} ground={t.colors.lockedBg} />
+          <Badger mood="cheer" size={150} />
           <Text style={styles.emptyTitle}>All caught up</Text>
           <Text style={styles.emptyBody}>Nothing due for review right now.</Text>
         </View>

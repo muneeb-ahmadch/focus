@@ -127,7 +127,7 @@ export default function HomeScreen() {
             ) : null}
           </View>
           <View style={styles.heroBadger}>
-            <Badger size={112} />
+            <Badger mood="hero" size={112} />
           </View>
         </View>
       </View>

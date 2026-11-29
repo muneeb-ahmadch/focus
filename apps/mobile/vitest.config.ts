@@ -12,6 +12,7 @@ export default defineConfig({
       // generated artifacts; tests use synthetic fixtures instead.
       { find: '@/content/bank', replacement: path.resolve(__dirname, 'src/testing/bankFixture.ts') },
       { find: '@/content/bankAssets', replacement: path.resolve(__dirname, 'src/testing/bankAssetsFixture.ts') },
+      { find: '@/mascot/art', replacement: path.resolve(__dirname, 'src/testing/mascotArtFixture.ts') },
       { find: /^@expo-google-fonts\/.*$/, replacement: path.resolve(__dirname, 'src/testing/googleFontStub.ts') },
       { find: '@expo/vector-icons', replacement: path.resolve(__dirname, 'src/testing/vectorIconsStub.tsx') },
       { find: '@', replacement: path.resolve(__dirname, 'src') },
