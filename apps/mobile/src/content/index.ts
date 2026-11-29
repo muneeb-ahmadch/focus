@@ -5,6 +5,7 @@ import {
   type Mission,
   type MisconceptionEntry,
   type Question,
+  type SignShape,
 } from '@focus/shared';
 import rawPack from './generated/pack.json';
 
@@ -83,6 +84,10 @@ export interface DrillQuestion {
   missionId: string;
   stepId: string;
   question: Question;
+  // What the lesson card showed above its question, so a drill built from the
+  // card still makes sense ("…under this sign", "Who has priority here?").
+  sign?: { shape: SignShape; glyph?: string; label?: string };
+  scene?: string;
 }
 
 export function pickDrillQuestion(conceptId: string): DrillQuestion | undefined {
@@ -111,6 +116,8 @@ export function pickDrillQuestion(conceptId: string): DrillQuestion | undefined 
           missionId: mission.missionId,
           stepId: step.id,
           question: step.question,
+          ...(step.type === 'sign_meaning' ? { sign: step.sign } : {}),
+          ...(step.type === 'scene_decision' || step.type === 'hazard_cue' ? { scene: step.scene } : {}),
         };
       }
     }

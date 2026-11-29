@@ -27,6 +27,7 @@ import { playUntil, type PlayPlan } from '../v2/driver';
 const h = vi.hoisted(() => ({
   db: null as unknown,
   params: {} as Record<string, string>,
+  pendingPath: null as string | null,
 }));
 
 function paramsFromPath(path: string): Record<string, string> {
@@ -41,8 +42,10 @@ vi.mock('@/db', () => ({
 }));
 vi.mock('expo-router', () => ({
   router: {
+    // Like the real router, the new URL params arrive on a later render, not
+    // inside the click: the store update renders first under the old params.
     replace: (path: string) => {
-      h.params = paramsFromPath(path);
+      h.pendingPath = path;
     },
     back: () => {},
     push: () => {},
@@ -72,6 +75,7 @@ beforeEach(() => {
   createProfile(db, { testDate: '2026-08-05', dailyMinutesTarget: 10 });
   h.db = db;
   h.params = {};
+  h.pendingPath = null;
   useSettingsStore.getState().hydrate();
   usePlayerStore.getState().abandon();
 });
@@ -94,10 +98,16 @@ describe('CheckpointFailed → Fix these now (V11-D1 route-level)', () => {
     // Enter the player under the mission URL — exactly how the learner reached the
     // failed screen (mission in progress, then checkpoint fail).
     h.params = { mode: 'mission', missionId: 'r1-m1' };
-    render(<PlayerRoute />);
+    const view = render(<PlayerRoute />);
     expect(screen.getByRole('button', { name: 'Fix these now' })).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: 'Fix these now' }));
+    // The drill must survive the render under the stale mission params...
+    expect(usePlayerStore.getState().active).toBe(true);
+    // ...and then the navigation lands.
+    expect(h.pendingPath).toBe('/player');
+    h.params = paramsFromPath(h.pendingPath!);
+    view.rerender(<PlayerRoute />);
 
     // The drill must actually render (route-level assertion — this is what the
     // store-only v5 pin could not see). 'Review' is the drill-q card heading.

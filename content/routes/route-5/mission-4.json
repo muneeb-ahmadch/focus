@@ -2,7 +2,7 @@
   "missionId": "r5-m4",
   "routeId": "route-5",
   "title": "Breakdowns & the hard shoulder",
-  "estimatedMinutes": 7,
+  "estimatedMinutes": 8,
   "reviewStatus": "draft",
   "steps": [
     {
@@ -10,7 +10,7 @@
       "type": "scene_decision",
       "conceptId": "c.motorway.puncture-no-repair",
       "sourceRef": "HC-277",
-      "scene": "You get a puncture on the motorway and stop safely on the hard shoulder. There's a spare wheel in the boot and you know how to fit it.",
+      "scene": "You get a puncture on the motorway and stop on the hard shoulder. There's a spare wheel in the boot and you know how to fit it.",
       "question": {
         "prompt": "What should you do?",
         "options": [
@@ -27,11 +27,11 @@
           },
           {
             "id": "c",
-            "text": "Get clear of the car and phone for help",
+            "text": "Get out on the left, away from the car, and call for help",
             "correct": true
           }
         ],
-        "explanation": "Traffic passes the hard shoulder at 70 mph, a metre or two away. Don't try even a simple repair there."
+        "explanation": "A hard shoulder is very close to high-speed traffic. Never try repairs on a motorway, not even a quick wheel change."
       }
     },
     {
@@ -39,45 +39,45 @@
       "type": "sequence",
       "conceptId": "c.motorway.hard-shoulder-procedure",
       "sourceRef": "HC-277",
-      "title": "Breaking down on a motorway",
-      "prompt": "Your car is failing and you can't reach an exit or services. Put what you do in order.",
+      "title": "Go left, get safe, get help",
+      "prompt": "Your car develops a problem on the motorway and you can't reach an exit or services. Put what you do in order.",
       "items": [
-        { "id": "i1", "text": "Pull onto the hard shoulder and stop as far left as you can" },
-        { "id": "i2", "text": "Switch on your hazard warning lights" },
-        { "id": "i3", "text": "Get everyone out through the left-hand doors" },
-        { "id": "i4", "text": "Wait behind the barrier, well away from the traffic" }
+        { "id": "i1", "text": "Move into the left lane, then into an emergency area or onto the hard shoulder" },
+        { "id": "i2", "text": "Stop far left, just past an emergency phone if you can, and switch on hazard lights" },
+        { "id": "i3", "text": "If it's safe, get everyone out on the side away from the traffic" },
+        { "id": "i4", "text": "Get behind a barrier if there is one, well away from your car, and call for help" }
       ],
       "correctOrder": ["i1", "i2", "i3", "i4"],
-      "explanation": "Left doors keep you out of the traffic. Once you're clear of the car, stay clear of it."
+      "explanation": "Stop with room to get out on the left, and only get out if it's safe. Once out, keep well away from your car and the traffic."
     },
     {
       "id": "r5-m4-s3",
       "type": "rule_card",
       "conceptId": "c.motorway.emergency-phone",
-      "sourceRef": "HC-283",
+      "sourceRef": "HC-277",
       "title": "Emergency phone or mobile?",
-      "body": "An emergency roadside phone tells the control centre exactly where you are. Arrows on the marker posts point you to the nearest one.",
+      "body": "If you've stopped near an emergency phone, use it. If not, call 999 and ask for the police, or press your car's SOS button.",
       "question": {
-        "prompt": "Why is an emergency roadside phone better than your mobile?",
+        "prompt": "You've stopped on the hard shoulder right next to an emergency phone. How should you call for help?",
         "options": [
           {
             "id": "a",
-            "text": "It lets the emergency services find you easily",
+            "text": "Use the emergency phone",
             "correct": true
           },
           {
             "id": "b",
-            "text": "It doesn't matter — they can always trace a mobile",
+            "text": "Use your mobile — they can always trace where you are",
             "correct": false,
             "misconceptionId": "m.motorway.mobile-traces-you"
           },
           {
             "id": "c",
-            "text": "It puts you through to a local garage",
+            "text": "Wave down another driver to call for you",
             "correct": false
           }
         ],
-        "explanation": "If you do use a mobile, read the location number off the nearest marker post so help can find you."
+        "explanation": "The emergency phone lets them find you easily. On a mobile, give the numbers and letters on the nearest marker post."
       }
     },
     {
@@ -85,7 +85,7 @@
       "type": "hazard_cue",
       "conceptId": "c.motorway.face-traffic",
       "sourceRef": "HC-277",
-      "scene": "You're using an emergency phone beside the hard shoulder. Lorries are thundering past just a few metres away.",
+      "scene": "You're using an emergency phone beside the hard shoulder. Lorries are passing at speed just a few metres away.",
       "question": {
         "prompt": "Which way should you face?",
         "options": [
@@ -102,11 +102,11 @@
           },
           {
             "id": "c",
-            "text": "Towards your car, so you can watch it",
+            "text": "It doesn't matter which way you face",
             "correct": false
           }
         ],
-        "explanation": "Facing the traffic, you see a lorry coming and can brace for its draught, which could knock you off balance."
+        "explanation": "Facing the traffic, you can see vehicles or debris coming, and be ready for a lorry's draught, which could knock you off balance."
       }
     },
     {
@@ -120,7 +120,7 @@
         "options": [
           {
             "id": "a",
-            "text": "In the car with your seatbelt on — it's warmer",
+            "text": "Back in the car with your seatbelt on — it's warmer",
             "correct": false,
             "misconceptionId": "m.motorway.wait-in-car"
           },
@@ -131,11 +131,11 @@
           },
           {
             "id": "c",
-            "text": "Well away from the carriageway, behind the barrier",
+            "text": "Well away from your car and the traffic, behind a barrier if there is one",
             "correct": true
           }
         ],
-        "explanation": "Vehicles do crash into cars on the hard shoulder. Being well clear of it, and of the traffic, is what keeps you safe."
+        "explanation": "If traffic hits your car, it could be pushed into you. Don't go back to it, even if it's cold, dark or raining. Watch for drops or uneven ground."
       }
     },
     {
@@ -143,10 +143,10 @@
       "type": "rule_card",
       "conceptId": "c.motorway.live-lane-stop",
       "sourceRef": "HC-277",
-      "title": "Stopped in a live lane",
-      "body": "Hazard lights on. Get out and well clear only if it's safe — otherwise stay in with your seatbelt on and call 999. Never stand near the car.",
+      "title": "Stuck in a live lane",
+      "body": "If you can't get out and well away from the car safely, stay in it. Keep your seatbelt and hazard lights on.",
       "question": {
-        "prompt": "You break down and can't get onto the hard shoulder. What should you do?",
+        "prompt": "You break down in a live lane and can't get out safely. What should you do?",
         "options": [
           {
             "id": "a",
@@ -156,26 +156,56 @@
           },
           {
             "id": "b",
-            "text": "Switch on your hazard warning lights",
+            "text": "Stay in with your seatbelt on and call 999",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Try to fix the fault quickly",
+            "text": "Put a warning triangle on the road behind the car",
             "correct": false
           }
         ],
-        "explanation": "Hazard lights warn traffic behind. Don't try repairs, and don't put anything on the carriageway to warn others."
+        "explanation": "Call 999 and ask for the police, or press your car's SOS button and ask for the police. Never use a warning triangle on a motorway."
       }
     },
     {
       "id": "r5-m4-s7",
+      "type": "rule_card",
+      "conceptId": "c.motorway.emergency-area-rejoin",
+      "sourceRef": "HC-278",
+      "title": "Leaving an emergency area",
+      "body": "Before you rejoin the motorway from an emergency area, you must use its emergency phone. The operator tells you how to rejoin safely.",
+      "question": {
+        "prompt": "You've stopped in an emergency area. What must you do before you rejoin the motorway?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Call on the emergency phone and do what the operator says",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "text": "Wait for a gap in the traffic, then pull straight out",
+            "correct": false,
+            "misconceptionId": "m.motorway.emergency-area-own-gap"
+          },
+          {
+            "id": "c",
+            "text": "Flash your headlights so drivers let you out",
+            "correct": false
+          }
+        ],
+        "explanation": "Sometimes a lane has to be closed before you can pull out safely, so wait for the operator's go-ahead."
+      }
+    },
+    {
+      "id": "r5-m4-s8",
       "type": "misconception",
       "conceptId": "c.motorway.rejoin-build-speed",
       "sourceRef": "HC-278",
-      "wrongBelief": "Once your car is fixed, pull straight out and build up speed in the left-hand lane.",
+      "wrongBelief": "When you leave the hard shoulder, pull straight out and build up speed in the left-hand lane.",
       "question": {
-        "prompt": "Your car's been repaired on the hard shoulder. How should you rejoin the motorway?",
+        "prompt": "You're ready to rejoin the motorway after stopping on the hard shoulder. How should you do it?",
         "options": [
           {
             "id": "a",
@@ -194,20 +224,20 @@
             "correct": true
           }
         ],
-        "explanation": "Pulling out slowly into 70 mph traffic forces drivers to brake hard. Get up to speed first."
+        "explanation": "Don't make traffic in the left lane change speed or swerve to let you in. Get up to speed first."
       },
-      "repairNote": "Build up speed on the hard shoulder first, then signal and merge into a safe gap. Watch for vehicles stopped ahead of you."
+      "repairNote": "Build up speed on the hard shoulder, signal, then move into a safe gap. Watch for vehicles or debris on the hard shoulder ahead."
     },
     {
-      "id": "r5-m4-s8",
+      "id": "r5-m4-s9",
       "type": "checkpoint",
       "conceptId": "c.checkpoint",
       "sourceRef": "HC-277",
       "questions": [
-        { "bankRef": "c.motorway.puncture-no-repair" },
         { "bankRef": "c.motorway.emergency-phone" },
         { "bankRef": "c.motorway.face-traffic" },
         { "bankRef": "c.motorway.wait-away" },
+        { "bankRef": "c.motorway.live-lane-stop" },
         { "bankRef": "c.motorway.rejoin-build-speed" }
       ]
     }

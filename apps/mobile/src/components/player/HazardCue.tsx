@@ -46,8 +46,8 @@ const makeStyles = (t: Theme) =>
       borderLeftColor: t.colors.warning,
       gap: t.space.xs,
     },
-    sceneLabel: { ...t.text(t.font.xs), fontWeight: '700', color: t.colors.warning },
+    sceneLabel: { ...t.text(t.font.xs, 'bold'), color: t.colors.warning },
     sceneText: { ...t.text(t.font.md), color: t.colors.text, fontStyle: 'italic' },
     promptRow: { flexDirection: 'row', alignItems: 'center', gap: t.space.sm },
-    prompt: { flex: 1, ...t.text(t.font.md), fontWeight: '600', color: t.colors.text },
+    prompt: { flex: 1, ...t.text(t.font.md, 'bold'), color: t.colors.text },
   });

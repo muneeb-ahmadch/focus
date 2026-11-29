@@ -1,4 +1,6 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
+import { PressableScale } from '@/components/motion';
+import { haptics } from '@/lib/haptics';
 import { type Theme } from '@/theme/tokens';
 import { useThemedStyles } from '@/theme/useTheme';
 
@@ -6,46 +8,67 @@ export function PrimaryButton(props: {
   title: string;
   onPress: () => void;
   variant?: 'primary' | 'secondary' | 'danger';
+  size?: 'small';
   disabled?: boolean;
 }) {
   const variant = props.variant ?? 'primary';
   const styles = useThemedStyles(makeStyles);
   return (
-    <Pressable
-      onPress={props.onPress}
+    <PressableScale
+      onPress={() => {
+        haptics.tap();
+        props.onPress();
+      }}
       disabled={props.disabled}
       accessibilityRole="button"
       accessibilityLabel={props.title}
-      style={({ pressed }) => [
+      style={[
         styles.button,
+        props.size === 'small' && styles.small,
         variant === 'secondary' && styles.secondary,
         variant === 'danger' && styles.danger,
-        (pressed || props.disabled) && styles.pressed,
+        props.disabled && styles.disabled,
       ]}
     >
-      <Text style={[styles.label, variant === 'secondary' && styles.secondaryLabel]}>
+      <Text
+        style={[
+          styles.label,
+          props.size === 'small' && styles.smallLabel,
+          variant === 'secondary' && styles.secondaryLabel,
+          variant === 'danger' && styles.dangerLabel,
+          props.disabled && styles.disabledLabel,
+        ]}
+      >
         {props.title}
       </Text>
-    </Pressable>
+    </PressableScale>
   );
 }
 
 const makeStyles = (t: Theme) =>
   StyleSheet.create({
     button: {
-      backgroundColor: t.colors.accent,
-      borderRadius: t.radius.control,
+      backgroundColor: t.colors.primary,
+      borderRadius: t.radius.pill,
+      minHeight: 52,
       paddingVertical: t.space.md,
       paddingHorizontal: t.space.xl,
       alignItems: 'center',
+      justifyContent: 'center',
+      boxShadow: t.shadow.primary,
     },
+    small: { minHeight: 40, paddingVertical: t.space.sm, paddingHorizontal: t.space.lg },
     secondary: {
-      backgroundColor: t.colors.surface,
-      borderWidth: 1,
+      backgroundColor: 'transparent',
+      borderWidth: 1.5,
       borderColor: t.colors.border,
+      boxShadow: 'none',
     },
-    danger: { backgroundColor: t.colors.danger },
-    pressed: { opacity: 0.7 },
-    label: { color: t.colors.onAccent, ...t.text(t.font.md), fontWeight: '600' },
+    danger: { backgroundColor: t.colors.danger, boxShadow: 'none' },
+    disabled: { backgroundColor: t.colors.lockedBg, boxShadow: 'none' },
+    label: { color: t.colors.onPrimary, ...t.display(t.font.md, 'semibold'), lineHeight: 22 },
+    smallLabel: { ...t.display(t.font.sm, 'semibold'), color: t.colors.onPrimary, lineHeight: 20 },
     secondaryLabel: { color: t.colors.text },
+    dangerLabel: { color: t.colors.surface },
+    disabledLabel: { color: t.colors.textMuted },
   });

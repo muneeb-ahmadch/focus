@@ -158,10 +158,9 @@ const makeStyles = (t: Theme) =>
       padding: t.space.md,
       gap: t.space.xs,
     },
-    title: { ...t.text(t.font.xs), fontWeight: '700', color: t.colors.text },
+    title: { ...t.text(t.font.xs, 'bold'), color: t.colors.text },
     heading: {
-      ...t.text(t.font.xs),
-      fontWeight: '700',
+      ...t.text(t.font.xs, 'bold'),
       color: t.colors.textMuted,
       marginTop: t.space.xs,
     },
@@ -176,5 +175,5 @@ const makeStyles = (t: Theme) =>
       paddingVertical: t.space.xs,
       paddingHorizontal: t.space.md,
     },
-    buttonText: { ...t.text(t.font.xs), color: t.colors.accent, fontWeight: '600' },
+    buttonText: { ...t.text(t.font.xs, 'bold'), color: t.colors.accent },
   });

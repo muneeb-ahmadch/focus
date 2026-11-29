@@ -119,7 +119,7 @@ const makeStyles = (t: Theme) =>
       backgroundColor: t.colors.text,
       transform: [{ rotate: '-45deg' }],
     },
-    darkGlyph: { ...t.text(t.font.xl), color: t.colors.text, fontWeight: '700' },
-    lightGlyph: { ...t.text(t.font.xl), color: t.colors.surface, fontWeight: '700' },
+    darkGlyph: { ...t.display(t.font.xl, 'bold'), color: t.colors.text },
+    lightGlyph: { ...t.display(t.font.xl, 'bold'), color: t.colors.surface },
     label: { ...t.text(t.font.xs), color: t.colors.textMuted },
   });

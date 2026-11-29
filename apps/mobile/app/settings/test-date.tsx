@@ -1,6 +1,7 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { TestDatePicker } from '@/components/TestDatePicker';
@@ -10,10 +11,11 @@ import { addDaysLocal, formatHumanDay, todayLocal } from '@/lib/clock';
 import { queryClient } from '@/lib/queryClient';
 import { rescheduleAll } from '@/notifications/scheduler';
 import { type Theme } from '@/theme/tokens';
-import { useThemedStyles } from '@/theme/useTheme';
+import { useTheme, useThemedStyles } from '@/theme/useTheme';
 
 export default function TestDateEditorScreen() {
   const styles = useThemedStyles(makeStyles);
+  const t = useTheme();
   const [profile] = useState(() => getProfile(getDb())!);
   const [picked, setPicked] = useState<string | null>(null);
   const [confirmDate, setConfirmDate] = useState<string | null>(null);
@@ -55,8 +57,11 @@ export default function TestDateEditorScreen() {
 
   if (confirmDate) {
     return (
-      <SafeAreaView style={styles.screen}>
-        <View style={styles.content}>
+      <SafeAreaView style={styles.screen} edges={['bottom']}>
+        <View style={[styles.content, styles.centered]}>
+          <View style={styles.bigIcon}>
+            <Ionicons name="calendar" size={36} color={t.colors.onPrimary} />
+          </View>
           <Text style={styles.headline}>Your test just moved closer</Text>
           <Text style={styles.body}>
             Your daily plan and reminders will refocus around {formatHumanDay(confirmDate)}.
@@ -64,21 +69,19 @@ export default function TestDateEditorScreen() {
         </View>
         <View style={styles.footer}>
           <PrimaryButton title="Update my plan" onPress={onConfirmUpdate} />
-          <Pressable
-            onPress={onKeepCurrent}
-            accessibilityRole="button"
-            accessibilityLabel="Keep my current date"
-          >
-            <Text style={styles.secondaryLink}>Keep my current date</Text>
-          </Pressable>
+          <PrimaryButton title="Keep my current date" variant="secondary" onPress={onKeepCurrent} />
         </View>
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView style={styles.screen}>
+    <SafeAreaView style={styles.screen} edges={['bottom']}>
       <View style={styles.content}>
+        <View style={styles.current}>
+          <Ionicons name="flag" size={18} color={t.colors.accent} />
+          <Text style={styles.currentText}>Booked for {formatHumanDay(picked ?? profile.test_date)}</Text>
+        </View>
         <View style={styles.pickerWrap}>
           <TestDatePicker
             value={picked ?? profile.test_date}
@@ -102,16 +105,34 @@ const makeStyles = (t: Theme) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: t.colors.bg },
     content: { flex: 1, padding: t.space.lg, gap: t.space.md },
-    headline: { ...t.text(t.font.xl), fontWeight: '700', color: t.colors.text },
-    body: { ...t.text(t.font.md), color: t.colors.textMuted },
+    centered: { justifyContent: 'center', alignItems: 'center' },
+    bigIcon: {
+      width: 72,
+      height: 72,
+      borderRadius: 36,
+      backgroundColor: t.colors.primary,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    headline: { ...t.display(t.font.xxl, 'extrabold'), color: t.colors.text, textAlign: 'center' },
+    body: { ...t.text(t.font.md), color: t.colors.textMuted, textAlign: 'center' },
+    current: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: t.space.sm,
+      alignSelf: 'flex-start',
+      backgroundColor: t.colors.primarySoft,
+      borderRadius: t.radius.pill,
+      paddingHorizontal: t.space.md,
+      paddingVertical: t.space.sm,
+    },
+    currentText: { ...t.text(t.font.sm, 'bold'), color: t.colors.text },
     pickerWrap: {
       backgroundColor: t.colors.surface,
       borderRadius: t.radius.card,
-      borderWidth: 1,
-      borderColor: t.colors.border,
+      boxShadow: t.shadow.card,
       padding: t.space.sm,
     },
     footer: { padding: t.space.lg, gap: t.space.sm },
-    hint: { ...t.text(t.font.xs), color: t.colors.textMuted, textAlign: 'center' },
-    secondaryLink: { ...t.text(t.font.sm), color: t.colors.accent, textAlign: 'center' },
+    hint: { ...t.text(t.font.sm, 'bold'), color: t.colors.danger, textAlign: 'center' },
   });

@@ -36,16 +36,15 @@ export function RuleCard(props: {
 const makeStyles = (t: Theme) =>
   StyleSheet.create({
     card: { gap: t.space.lg },
-    title: { ...t.text(t.font.lg), fontWeight: '700', color: t.colors.text },
+    title: { ...t.display(t.font.lg, 'bold'), color: t.colors.text },
     body: {
       ...t.text(t.font.md),
       color: t.colors.text,
       backgroundColor: t.colors.surface,
       borderRadius: t.radius.card,
       padding: t.space.lg,
-      borderWidth: 1,
-      borderColor: t.colors.border,
+      boxShadow: t.shadow.card,
     },
     promptRow: { flexDirection: 'row', alignItems: 'center', gap: t.space.sm },
-    prompt: { flex: 1, ...t.text(t.font.md), fontWeight: '600', color: t.colors.text },
+    prompt: { flex: 1, ...t.text(t.font.md, 'bold'), color: t.colors.text },
   });

@@ -1,14 +1,16 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRef } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { RiseIn } from '@/components/motion';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ROUTES } from '@/content';
 import { getMockPool } from '@/lib/mockPool';
 import { useMockStore } from '@/stores/mockStore';
 import { usePlayerStore } from '@/stores/playerStore';
 import { type Theme } from '@/theme/tokens';
-import { useThemedStyles } from '@/theme/useTheme';
+import { useTheme, useThemedStyles } from '@/theme/useTheme';
 
 function topMistakeRoute(wrongQuestionIds: string[]): { routeId: string; count: number } | null {
   const { questionById } = getMockPool();
@@ -27,6 +29,7 @@ function topMistakeRoute(wrongQuestionIds: string[]): { routeId: string; count: 
 
 export default function MockResultsScreen() {
   const styles = useThemedStyles(makeStyles);
+  const t = useTheme();
   const phase = useMockStore((s) => s.phase);
   const score = useMockStore((s) => s.score);
   const passed = useMockStore((s) => s.passed);
@@ -73,17 +76,25 @@ export default function MockResultsScreen() {
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.title}>{phase === 'expired' ? "Time's up" : 'Mock complete'}</Text>
-        {phase === 'expired' ? (
-          <Text style={styles.explainer}>Your answers were submitted automatically.</Text>
-        ) : null}
-        <Text style={styles.score}>
-          {score ?? 0} / {total}
-        </Text>
-        <Text style={styles.passMark}>Pass mark: {runConfig.passMark}</Text>
-        <Text style={passed ? styles.passLine : styles.failLine}>
-          {passed ? 'Pass' : 'Below pass mark'}
-        </Text>
+        <RiseIn>
+          <View style={styles.hero}>
+            <View style={[styles.heroIcon, { backgroundColor: passed ? t.colors.success : t.colors.danger }]}>
+              <Ionicons name={passed ? 'ribbon' : 'flag'} size={30} color={t.colors.surface} />
+            </View>
+            <Text style={styles.title}>{phase === 'expired' ? "Time's up" : 'Mock complete'}</Text>
+            {phase === 'expired' ? (
+              <Text style={styles.explainer}>Your answers were submitted automatically.</Text>
+            ) : null}
+            <Text style={styles.score}>
+              {score ?? 0} / {total}
+            </Text>
+            <Text style={styles.passMark}>Pass mark: {runConfig.passMark}</Text>
+            <View style={[styles.verdict, { backgroundColor: passed ? t.colors.success : t.colors.danger }]}>
+              <Ionicons name={passed ? 'checkmark-circle' : 'close-circle'} size={18} color={t.colors.surface} />
+              <Text style={styles.verdictText}>{passed ? 'Pass' : 'Below pass mark'}</Text>
+            </View>
+          </View>
+        </RiseIn>
 
         {wrongQuestionIds.length > 0 || unanswered > 0 ? (
           <Text style={styles.mistakesLine}>
@@ -96,20 +107,34 @@ export default function MockResultsScreen() {
         ) : null}
 
         {savedConceptIds.length > 0 ? (
-          <View style={styles.card}>
-            <Text style={styles.cardText}>
-              {savedConceptIds.length} concept{savedConceptIds.length === 1 ? '' : 's'} added to
-              your review queue
-            </Text>
-            <PrimaryButton title="Fix them now" onPress={onFixThemNow} />
-          </View>
+          <RiseIn delay={80}>
+            <View style={styles.card}>
+              <View style={styles.cardRow}>
+                <View style={[styles.cardIcon, { backgroundColor: t.colors.primarySoft }]}>
+                  <Ionicons name="refresh" size={20} color={t.colors.accent} />
+                </View>
+                <Text style={styles.cardText}>
+                  {savedConceptIds.length} concept{savedConceptIds.length === 1 ? '' : 's'} added to
+                  your review queue
+                </Text>
+              </View>
+              <PrimaryButton title="Fix them now" onPress={onFixThemNow} />
+            </View>
+          </RiseIn>
         ) : null}
 
         {rebuildRoute ? (
-          <View style={styles.card}>
-            <Text style={styles.cardText}>Most of your mistakes came from {rebuildRoute.title}</Text>
-            <PrimaryButton title="Rebuild this route" onPress={onRebuildRoute} />
-          </View>
+          <RiseIn delay={140}>
+            <View style={styles.card}>
+              <View style={styles.cardRow}>
+                <View style={[styles.cardIcon, { backgroundColor: t.colors.successSoft }]}>
+                  <Ionicons name="map" size={20} color={t.colors.success} />
+                </View>
+                <Text style={styles.cardText}>Most of your mistakes came from {rebuildRoute.title}</Text>
+              </View>
+              <PrimaryButton title="Rebuild this route" onPress={onRebuildRoute} />
+            </View>
+          </RiseIn>
         ) : null}
       </ScrollView>
       <View style={styles.footer}>
@@ -122,24 +147,63 @@ export default function MockResultsScreen() {
 const makeStyles = (t: Theme) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: t.colors.bg },
-    content: { padding: t.space.xl, gap: t.space.md, alignItems: 'center' },
-    title: { ...t.text(t.font.xxl), fontWeight: '700', color: t.colors.text, textAlign: 'center' },
-    explainer: { ...t.text(t.font.md), color: t.colors.textMuted, textAlign: 'center' },
-    score: { ...t.text(t.font.xxl), fontWeight: '700', color: t.colors.text, marginTop: t.space.sm },
-    passMark: { ...t.text(t.font.sm), color: t.colors.textMuted },
-    passLine: { ...t.text(t.font.lg), fontWeight: '700', color: t.colors.success },
-    failLine: { ...t.text(t.font.lg), fontWeight: '700', color: t.colors.danger },
-    mistakesLine: { ...t.text(t.font.sm), color: t.colors.textMuted },
+    content: { padding: t.space.lg, gap: t.space.md },
+    hero: {
+      backgroundColor: t.colors.hero,
+      borderRadius: t.radius.card,
+      padding: t.space.xl,
+      gap: t.space.sm,
+      alignItems: 'center',
+    },
+    heroIcon: {
+      width: 60,
+      height: 60,
+      borderRadius: 30,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginBottom: t.space.xs,
+    },
+    title: { ...t.display(t.font.xl, 'extrabold'), color: t.colors.onHero, textAlign: 'center' },
+    explainer: { ...t.text(t.font.sm), color: t.colors.heroMuted, textAlign: 'center' },
+    score: {
+      ...t.display(48, 'extrabold'),
+      color: t.colors.primary,
+      marginTop: t.space.sm,
+      fontVariant: ['tabular-nums'],
+    },
+    passMark: { ...t.text(t.font.sm), color: t.colors.heroMuted },
+    verdict: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      borderRadius: t.radius.pill,
+      paddingHorizontal: t.space.lg,
+      paddingVertical: t.space.sm,
+      marginTop: t.space.sm,
+    },
+    verdictText: { ...t.text(t.font.md, 'bold'), color: t.colors.surface },
+    mistakesLine: { ...t.text(t.font.sm, 'bold'), color: t.colors.textMuted, textAlign: 'center' },
     card: {
-      width: '100%',
       backgroundColor: t.colors.surface,
       borderRadius: t.radius.card,
-      borderWidth: 1,
-      borderColor: t.colors.border,
+      boxShadow: t.shadow.card,
       padding: t.space.lg,
       gap: t.space.md,
-      marginTop: t.space.md,
     },
-    cardText: { ...t.text(t.font.md), color: t.colors.text },
-    footer: { paddingHorizontal: t.space.xl, paddingBottom: t.space.lg },
+    cardRow: { flexDirection: 'row', alignItems: 'center', gap: t.space.md },
+    cardIcon: {
+      width: 40,
+      height: 40,
+      borderRadius: 20,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    cardText: { ...t.text(t.font.md), color: t.colors.text, flex: 1 },
+    footer: {
+      paddingHorizontal: t.space.lg,
+      paddingTop: t.space.md,
+      paddingBottom: t.space.lg,
+      backgroundColor: t.colors.surface,
+      boxShadow: t.shadow.sheet,
+    },
   });

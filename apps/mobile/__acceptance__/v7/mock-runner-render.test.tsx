@@ -265,4 +265,21 @@ describe('MockReviewGrid', () => {
     expect(useMockStore.getState().index).toBe(6);
     expect(h.back).toHaveBeenCalled();
   });
+
+  // vND device defect: Finish then Review opened the grid in submit-confirm, which
+  // rendered an empty screen with no way back (gestures are off in the mock).
+  it('Review from the submit card returns to a live grid, and the grid is never a dead end', () => {
+    useMockStore.getState().startMock();
+    useMockStore.getState().requestSubmit();
+    render(<MockRunnerScreen />);
+    fireEvent.click(screen.getByRole('button', { name: 'Review' }));
+    expect(useMockStore.getState().phase).toBe('running');
+    expect(h.push).toHaveBeenCalledWith('/mock/review');
+    cleanup();
+
+    useMockStore.getState().requestSubmit();
+    render(<MockReviewGridScreen />);
+    fireEvent.click(screen.getByRole('button', { name: 'Back to question' }));
+    expect(h.back).toHaveBeenCalled();
+  });
 });

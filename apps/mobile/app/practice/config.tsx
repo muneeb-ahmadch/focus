@@ -1,10 +1,12 @@
 import { buildPracticeSet, filterPracticePool, PRACTICE_MIN_POOL, type PracticeFilter } from '@focus/engine';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Chip } from '@/components/Chip';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { PoolUnavailable } from '@/components/practice/PoolUnavailable';
+import { CloseButton } from '@/components/ScreenIntro';
 import { getRouteManifest, ROUTES } from '@/content';
 import { getDb } from '@/db';
 import { getPracticePool, getPracticeTopics, getWeakConceptIds } from '@/lib/practicePool';
@@ -94,86 +96,78 @@ export default function PracticeConfigScreen() {
     router.push('/player');
   };
 
+  const heading =
+    kind === 'topic'
+      ? { title: 'Topic test', sub: 'Pick one family of concepts to drill.' }
+      : kind === 'route'
+        ? { title: 'Route test', sub: 'Mixed questions from one route.' }
+        : {
+            title: 'Fix weak areas',
+            sub:
+              weakConceptIds.length === 1
+                ? '1 concept needs work'
+                : `${weakConceptIds.length} concepts need work`,
+          };
+
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
+      <CloseButton />
       <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.heading}>
+          <Text style={styles.title}>{heading.title}</Text>
+          <Text style={styles.sub}>{heading.sub}</Text>
+        </View>
+
         {kind === 'topic' ? (
-          <>
+          <View style={styles.card}>
             <Text style={styles.section}>Topic</Text>
             <View style={styles.chips}>
-              {topics.map((t) => {
-                const active = selectedTopic === t.topic;
-                return (
-                  <Pressable
-                    key={t.topic}
-                    onPress={() => setSelectedTopic(t.topic)}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected: active }}
-                    aria-checked={active}
-                    style={[styles.chip, active && styles.chipActive]}
-                  >
-                    <Text style={[styles.chipText, active && styles.chipTextActive]}>{t.label}</Text>
-                    <Text style={[styles.chipSubtext, active && styles.chipTextActive]}>
-                      {t.count} available
-                    </Text>
-                  </Pressable>
-                );
-              })}
+              {topics.map((tp) => (
+                <Chip
+                  key={tp.topic}
+                  label={tp.label}
+                  sublabel={`${tp.count} available`}
+                  selected={selectedTopic === tp.topic}
+                  onPress={() => setSelectedTopic(tp.topic)}
+                />
+              ))}
             </View>
-          </>
+          </View>
         ) : null}
 
         {kind === 'route' ? (
-          <>
+          <View style={styles.card}>
             <Text style={styles.section}>Route</Text>
             <View style={styles.chips}>
-              {routeChoices.map((r) => {
-                const active = selectedRouteId === r.routeId;
-                return (
-                  <Pressable
-                    key={r.routeId}
-                    onPress={() => setSelectedRouteId(r.routeId)}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected: active }}
-                    aria-checked={active}
-                    style={[styles.chip, active && styles.chipActive]}
-                  >
-                    <Text style={[styles.chipText, active && styles.chipTextActive]}>{r.title}</Text>
-                  </Pressable>
-                );
-              })}
+              {routeChoices.map((r) => (
+                <Chip
+                  key={r.routeId}
+                  label={r.title}
+                  selected={selectedRouteId === r.routeId}
+                  onPress={() => setSelectedRouteId(r.routeId)}
+                />
+              ))}
             </View>
-          </>
+          </View>
         ) : null}
 
-        {kind === 'weak' ? (
-          <Text style={styles.section}>
-            {weakConceptIds.length === 1
-              ? '1 concept needs work'
-              : `${weakConceptIds.length} concepts need work`}
-          </Text>
-        ) : null}
-
-        <Text style={styles.section}>Length</Text>
-        <View style={styles.chips}>
-          {LENGTH_OPTIONS.map((option) => (
-            <Pressable
-              key={option}
-              onPress={() => setLength(option)}
-              accessibilityRole="button"
-              accessibilityState={{ selected: length === option }}
-              aria-checked={length === option}
-              style={[styles.chip, length === option && styles.chipActive]}
-            >
-              <Text style={[styles.chipText, length === option && styles.chipTextActive]}>
-                {option} questions
-              </Text>
-            </Pressable>
-          ))}
+        <View style={styles.card}>
+          <Text style={styles.section}>Length</Text>
+          <View style={styles.lengthRow}>
+            {LENGTH_OPTIONS.map((option) => (
+              <Chip
+                key={option}
+                label={`${option} questions`}
+                selected={length === option}
+                onPress={() => setLength(option)}
+                style={styles.lengthChip}
+              />
+            ))}
+          </View>
         </View>
       </ScrollView>
       <View style={styles.footer}>
-        <PrimaryButton title="Start" onPress={onStart} />
+        <PrimaryButton title="Start" onPress={onStart} disabled={!filter} />
       </View>
     </SafeAreaView>
   );
@@ -182,21 +176,31 @@ export default function PracticeConfigScreen() {
 const makeStyles = (t: Theme) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: t.colors.bg },
-    content: { padding: t.space.lg, gap: t.space.md },
-    section: { ...t.text(t.font.sm), fontWeight: '600', color: t.colors.text },
-    chips: { flexDirection: 'row', flexWrap: 'wrap', gap: t.space.sm },
-    chip: {
-      borderRadius: t.radius.pill,
-      borderWidth: 1,
-      borderColor: t.colors.border,
+    content: { padding: t.space.lg, gap: t.space.lg },
+    heading: { gap: t.space.xs, paddingHorizontal: t.space.xs },
+    title: { ...t.display(t.font.xxl, 'extrabold'), color: t.colors.text },
+    sub: { ...t.text(t.font.md), color: t.colors.textMuted },
+    card: {
       backgroundColor: t.colors.surface,
-      paddingVertical: t.space.sm,
-      paddingHorizontal: t.space.lg,
-      gap: 2,
+      borderRadius: t.radius.card,
+      boxShadow: t.shadow.card,
+      padding: t.space.lg,
+      gap: t.space.md,
     },
-    chipActive: { backgroundColor: t.colors.accent, borderColor: t.colors.accent },
-    chipText: { ...t.text(t.font.sm), color: t.colors.text },
-    chipSubtext: { ...t.text(t.font.xs), color: t.colors.textMuted },
-    chipTextActive: { color: t.colors.onAccent, fontWeight: '600' },
-    footer: { padding: t.space.lg },
+    section: {
+      ...t.text(t.font.xs, 'bold'),
+      color: t.colors.textMuted,
+      letterSpacing: 1,
+      textTransform: 'uppercase',
+    },
+    chips: { flexDirection: 'row', flexWrap: 'wrap', gap: t.space.sm },
+    lengthRow: { flexDirection: 'row', gap: t.space.sm },
+    lengthChip: { flex: 1, alignItems: 'center' },
+    footer: {
+      paddingHorizontal: t.space.lg,
+      paddingTop: t.space.md,
+      paddingBottom: t.space.lg,
+      backgroundColor: t.colors.surface,
+      boxShadow: t.shadow.sheet,
+    },
   });

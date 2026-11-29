@@ -27,11 +27,11 @@
           },
           {
             "id": "c",
-            "text": "Drag them onto the pavement",
+            "text": "Start CPR straight away",
             "correct": false
           }
         ],
-        "explanation": "If you get hurt too, there are two casualties and no helper. Make the scene safe before you go in."
+        "explanation": "Check for danger first: switch on your hazard lights and warn other traffic. If you get hurt too, there are two casualties."
       }
     },
     {
@@ -40,7 +40,7 @@
       "conceptId": "c.firstaid.dr-abc",
       "sourceRef": "HC-annex7",
       "title": "DR ABC",
-      "prompt": "Put the first checks on an unconscious casualty in order.",
+      "prompt": "Put the first checks on a casualty in order.",
       "items": [
         { "id": "i1", "text": "Danger — make sure it's safe" },
         { "id": "i2", "text": "Response — try to get a response" },
@@ -48,7 +48,7 @@
         { "id": "i4", "text": "Breathing — check it's normal" }
       ],
       "correctOrder": ["i1", "i2", "i3", "i4"],
-      "explanation": "Then C: if they're not breathing normally, start chest compressions."
+      "explanation": "No response? Check the airway first. Not breathing normally? Start CPR. C is Circulation: if they respond and are breathing, check for bleeding."
     },
     {
       "id": "r7-m6-s3",
@@ -56,13 +56,13 @@
       "conceptId": "c.firstaid.dont-move",
       "sourceRef": "HC-annex7",
       "title": "Leave them where they are",
-      "body": "Don't move a casualty unless they're in further danger, such as from traffic or fire. They may have injuries you can't see.",
+      "body": "Don't move an injured person out of their vehicle unless they're in further danger, such as from traffic or fire. They may have injuries you can't see.",
       "question": {
-        "prompt": "The casualty you're helping is unconscious but breathing. Should you move them?",
+        "prompt": "An injured driver is still in their car. There's no fire and no danger from traffic. Should you get them out?",
         "options": [
           {
             "id": "a",
-            "text": "Yes — straight away, into a more comfortable position",
+            "text": "Yes — get them somewhere more comfortable",
             "correct": false,
             "misconceptionId": "m.firstaid.move-to-comfort"
           },
@@ -73,11 +73,11 @@
           },
           {
             "id": "c",
-            "text": "Only if they're in further danger",
+            "text": "No — not unless they're in further danger",
             "correct": true
           }
         ],
-        "explanation": "Moving someone with a neck or back injury can make it much worse."
+        "explanation": "Moving an injured person when you don't need to could make their injuries worse."
       }
     },
     {
@@ -86,28 +86,28 @@
       "conceptId": "c.firstaid.helmet",
       "sourceRef": "HC-annex7",
       "title": "A rider's helmet",
-      "body": "Leave an injured motorcyclist's helmet on unless it's essential to remove it — for example, to keep their airway open.",
+      "body": "Leave an injured motorcyclist's helmet on unless it's essential to remove it.",
       "question": {
-        "prompt": "A motorcyclist is injured after a crash. When should their helmet be removed?",
+        "prompt": "An injured rider is lying in the road with their helmet on. What should you do about the helmet?",
         "options": [
           {
             "id": "a",
-            "text": "Only when it's essential",
+            "text": "Leave it on unless taking it off is essential",
             "correct": true
           },
           {
             "id": "b",
-            "text": "Straight away, to help them breathe",
+            "text": "Take it off straight away so they can breathe",
             "correct": false,
             "misconceptionId": "m.firstaid.remove-helmet"
           },
           {
             "id": "c",
-            "text": "Once they've been moved to the kerb",
+            "text": "Take it off once they've been moved to the kerb",
             "correct": false
           }
         ],
-        "explanation": "Pulling off a helmet can move the head and neck. Leave it to the paramedics unless there's no other way."
+        "explanation": "Any movement that isn't needed could make their injuries worse. That's why the helmet stays on unless removing it is essential."
       }
     },
     {
@@ -121,7 +121,7 @@
       },
       "b": {
         "label": "Child CPR",
-        "body": "One hand may be enough. Press 4–5 cm, at the same rate."
+        "body": "One hand may be enough. Don't press as far: about 4–5 cm."
       },
       "question": {
         "prompt": "How far should you press down when giving CPR to an adult?",
@@ -134,7 +134,7 @@
           },
           {
             "id": "b",
-            "text": "5 to 6 centimetres",
+            "text": "About 5–6 cm",
             "correct": true
           },
           {
@@ -143,7 +143,7 @@
             "correct": false
           }
         ],
-        "explanation": "Compressions must be hard and fast to keep blood moving. Don't stop unless they start breathing or help takes over."
+        "explanation": "Press hard and fast to keep their blood moving. Keep going until they breathe normally, a healthcare professional takes over or the AED tells you to stop."
       }
     },
     {
@@ -152,7 +152,7 @@
       "conceptId": "c.firstaid.aed",
       "sourceRef": "DVSA-DES-s16",
       "title": "Public defibrillators",
-      "body": "Anyone can use a public defibrillator (AED). It talks you through every step, and the 999 operator can tell you where the nearest one is.",
+      "body": "Anyone can use a public defibrillator (AED). It gives you clear instructions, and the 999 operator can tell you where the nearest one is.",
       "question": {
         "prompt": "Someone collapses near a public defibrillator. Who's allowed to use it?",
         "options": [
@@ -181,9 +181,9 @@
       "type": "scene_decision",
       "conceptId": "c.firstaid.bleeding",
       "sourceRef": "HC-annex7",
-      "scene": "A pedestrian has a deep cut to their leg and is bleeding heavily. The leg isn't broken and there's nothing in the wound.",
+      "scene": "A cyclist has a deep cut on their arm and it's bleeding badly. You can't see anything stuck in the wound.",
       "question": {
-        "prompt": "How could you help?",
+        "prompt": "What should you do?",
         "options": [
           {
             "id": "a",
@@ -198,11 +198,11 @@
           },
           {
             "id": "c",
-            "text": "Apply firm pressure over the wound",
+            "text": "Press firmly on the wound",
             "correct": true
           }
         ],
-        "explanation": "Firm pressure slows the bleeding. Protect yourself from their blood if you can, and keep the pressure on until help arrives."
+        "explanation": "Protect yourself from their blood if you can. Press firmly to slow the bleeding, then tie a pad over the wound with a bandage or cloth."
       }
     },
     {
@@ -212,11 +212,11 @@
       "sourceRef": "HC-annex7",
       "wrongBelief": "Someone in shock after a crash should be given a hot, sweet drink.",
       "question": {
-        "prompt": "A driver seems to be in shock after a crash. How can you help?",
+        "prompt": "A driver is in shock after a crash. What's the best way to help?",
         "options": [
           {
             "id": "a",
-            "text": "Reassure them confidently and keep them warm",
+            "text": "Keep them warm and reassure them",
             "correct": true
           },
           {
@@ -231,7 +231,7 @@
             "correct": false
           }
         ],
-        "explanation": "Shock can be serious and isn't always obvious. Stay with them and watch for changes until help arrives."
+        "explanation": "Someone in shock may have injuries you can't see. Call 999, then stay with them and reassure them until help arrives."
       },
       "repairNote": "Keep them warm and reassure them. Don't give them anything to eat or drink."
     },

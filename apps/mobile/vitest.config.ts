@@ -7,16 +7,24 @@ export default defineConfig({
     environment: 'node',
   },
   resolve: {
-    alias: {
+    alias: [
       // Must precede the general '@' alias: the real loaders require() git-excluded
       // generated artifacts; tests use synthetic fixtures instead.
-      '@/content/bank': path.resolve(__dirname, 'src/testing/bankFixture.ts'),
-      '@/content/bankAssets': path.resolve(__dirname, 'src/testing/bankAssetsFixture.ts'),
-      '@': path.resolve(__dirname, 'src'),
-      'react-native': 'react-native-web',
-      '@expo/vector-icons': path.resolve(__dirname, 'src/testing/vectorIconsStub.tsx'),
-      'expo-crypto': path.resolve(__dirname, 'src/testing/expoCryptoStub.ts'),
-      'expo-constants': path.resolve(__dirname, 'src/testing/expoConstantsStub.ts'),
-    },
+      { find: '@/content/bank', replacement: path.resolve(__dirname, 'src/testing/bankFixture.ts') },
+      { find: '@/content/bankAssets', replacement: path.resolve(__dirname, 'src/testing/bankAssetsFixture.ts') },
+      { find: '@/mascot/art', replacement: path.resolve(__dirname, 'src/testing/mascotArtFixture.ts') },
+      { find: /^@expo-google-fonts\/.*$/, replacement: path.resolve(__dirname, 'src/testing/googleFontStub.ts') },
+      { find: '@expo/vector-icons', replacement: path.resolve(__dirname, 'src/testing/vectorIconsStub.tsx') },
+      { find: '@', replacement: path.resolve(__dirname, 'src') },
+      { find: 'react-native', replacement: 'react-native-web' },
+      { find: 'expo-crypto', replacement: path.resolve(__dirname, 'src/testing/expoCryptoStub.ts') },
+      { find: 'expo-constants', replacement: path.resolve(__dirname, 'src/testing/expoConstantsStub.ts') },
+      { find: 'expo-font', replacement: path.resolve(__dirname, 'src/testing/expoFontStub.ts') },
+      { find: 'react-native-reanimated', replacement: path.resolve(__dirname, 'src/testing/reanimatedStub.tsx') },
+      { find: 'react-native-safe-area-context', replacement: path.resolve(__dirname, 'src/testing/safeAreaStub.tsx') },
+      { find: 'expo-audio', replacement: path.resolve(__dirname, 'src/testing/expoAudioStub.ts') },
+      { find: 'expo-haptics', replacement: path.resolve(__dirname, 'src/testing/expoHapticsStub.ts') },
+      { find: 'react-native-svg', replacement: path.resolve(__dirname, 'src/testing/svgStub.tsx') },
+    ],
   },
 });

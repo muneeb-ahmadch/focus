@@ -1,6 +1,7 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRef } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { getDb } from '@/db';
@@ -9,7 +10,7 @@ import { queryClient } from '@/lib/queryClient';
 import { rescheduleAll } from '@/notifications/scheduler';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { type Theme } from '@/theme/tokens';
-import { useThemedStyles } from '@/theme/useTheme';
+import { useTheme, useThemedStyles } from '@/theme/useTheme';
 
 const LOSES = [
   'Your streak, XP and all mission progress',
@@ -19,6 +20,7 @@ const LOSES = [
 
 export default function ResetConfirmScreen() {
   const styles = useThemedStyles(makeStyles);
+  const t = useTheme();
   const doneRef = useRef(false);
 
   const onReset = () => {
@@ -34,8 +36,11 @@ export default function ResetConfirmScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.screen}>
+    <SafeAreaView style={styles.screen} edges={['bottom']}>
       <View style={styles.content}>
+        <View style={styles.warnIcon}>
+          <Ionicons name="warning" size={36} color={t.colors.danger} />
+        </View>
         <Text style={styles.headline}>Reset the app?</Text>
         <Text style={styles.body}>
           This permanently deletes everything on this device and starts you over from onboarding.
@@ -43,21 +48,16 @@ export default function ResetConfirmScreen() {
         </Text>
         <View style={styles.list}>
           {LOSES.map((line) => (
-            <Text key={line} style={styles.listItem}>
-              • {line}
-            </Text>
+            <View key={line} style={styles.listRow}>
+              <Ionicons name="close-circle" size={20} color={t.colors.danger} />
+              <Text style={styles.listItem}>{line}</Text>
+            </View>
           ))}
         </View>
       </View>
       <View style={styles.footer}>
         <PrimaryButton title="Delete everything" variant="danger" onPress={onReset} />
-        <Pressable
-          onPress={() => router.back()}
-          accessibilityRole="button"
-          accessibilityLabel="Cancel"
-        >
-          <Text style={styles.cancel}>Cancel</Text>
-        </Pressable>
+        <PrimaryButton title="Cancel" variant="secondary" onPress={() => router.back()} />
       </View>
     </SafeAreaView>
   );
@@ -66,11 +66,26 @@ export default function ResetConfirmScreen() {
 const makeStyles = (t: Theme) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: t.colors.bg },
-    content: { flex: 1, padding: t.space.lg, gap: t.space.md },
-    headline: { ...t.text(t.font.xl), fontWeight: '700', color: t.colors.text },
+    content: { flex: 1, padding: t.space.lg, gap: t.space.md, justifyContent: 'center' },
+    warnIcon: {
+      width: 72,
+      height: 72,
+      borderRadius: 36,
+      backgroundColor: t.colors.dangerSoft,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    headline: { ...t.display(t.font.xxl, 'extrabold'), color: t.colors.text },
     body: { ...t.text(t.font.md), color: t.colors.textMuted, lineHeight: 24 },
-    list: { gap: t.space.sm, marginTop: t.space.sm },
-    listItem: { ...t.text(t.font.md), color: t.colors.text },
+    list: {
+      gap: t.space.md,
+      marginTop: t.space.sm,
+      backgroundColor: t.colors.surface,
+      borderRadius: t.radius.card,
+      boxShadow: t.shadow.card,
+      padding: t.space.lg,
+    },
+    listRow: { flexDirection: 'row', alignItems: 'center', gap: t.space.sm },
+    listItem: { ...t.text(t.font.md), color: t.colors.text, flex: 1 },
     footer: { padding: t.space.lg, gap: t.space.sm },
-    cancel: { ...t.text(t.font.md), color: t.colors.accent, textAlign: 'center', paddingVertical: t.space.sm },
   });

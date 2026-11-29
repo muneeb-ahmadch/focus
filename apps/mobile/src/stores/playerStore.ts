@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { create } from 'zustand';
 import { getMission, getRouteManifest, pickDrillQuestion, pickScenarioQuestion } from '@/content';
-import type { Mission, Step } from '@focus/shared';
+import type { Mission, SignShape, Step } from '@focus/shared';
 import { getDb } from '@/db';
 import { addXp, bumpActivity, getActiveDays } from '@/db/repo/activity';
 import { finishAttempt, recordAnswer, startAttempt } from '@/db/repo/attempts';
@@ -60,6 +60,8 @@ export interface PlayerQuestion {
   options: PlayerOption[];
   explanation: string;
   stemImage?: string;
+  sign?: { shape: SignShape; glyph?: string; label?: string };
+  scene?: string;
 }
 
 export type PlayerCard =
@@ -133,7 +135,13 @@ function questionForCard(card: PlayerCard): PlayerQuestion | undefined {
 // have image options / a stem image, so the result is a PlayerQuestion, not a pack Question.
 function drillQuestionFor(conceptId: string): { stepId: string; question: PlayerQuestion } | undefined {
   const packQuestion = pickDrillQuestion(conceptId);
-  if (packQuestion) return { stepId: packQuestion.stepId, question: packQuestion.question };
+  if (packQuestion) {
+    const { sign, scene } = packQuestion;
+    return {
+      stepId: packQuestion.stepId,
+      question: { ...packQuestion.question, ...(sign ? { sign } : {}), ...(scene ? { scene } : {}) },
+    };
+  }
   const bankQuestion = getBankQuestionByConcept(conceptId);
   if (!bankQuestion) return undefined;
   return {
@@ -504,7 +512,8 @@ export const usePlayerStore = create<PlayerState>((set, get) => {
           }
         }
       } else {
-        const due = getDue(db, todayLocal()).slice(0, 10);
+        // one session clears the whole queue; 20 keeps it a few minutes long
+        const due = getDue(db, todayLocal()).slice(0, 20);
         for (const item of due) {
           const dq = drillQuestionFor(item.concept_id);
           if (dq) {

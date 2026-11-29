@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { PrimaryButton } from '@/components/PrimaryButton';
 import { type Theme } from '@/theme/tokens';
 import { useThemedStyles } from '@/theme/useTheme';
 
@@ -24,16 +25,14 @@ export function ConfidenceFooter(props: {
     <View style={styles.footer}>
       <Text style={styles.prompt}>{isMissionLike ? 'Were you sure?' : 'How did that feel?'}</Text>
       <View style={styles.row}>
-        {choices.map((choice) => (
-          <Pressable
-            key={choice.value}
-            onPress={() => props.onSelect(choice.value)}
-            accessibilityRole="button"
-            accessibilityLabel={choice.label}
-            style={({ pressed }) => [styles.chip, pressed && styles.pressed]}
-          >
-            <Text style={styles.chipLabel}>{choice.label}</Text>
-          </Pressable>
+        {choices.map((choice, i) => (
+          <View key={choice.value} style={styles.cell}>
+            <PrimaryButton
+              title={choice.label}
+              variant={i === 0 ? 'primary' : 'secondary'}
+              onPress={() => props.onSelect(choice.value)}
+            />
+          </View>
         ))}
       </View>
     </View>
@@ -43,17 +42,7 @@ export function ConfidenceFooter(props: {
 const makeStyles = (t: Theme) =>
   StyleSheet.create({
     footer: { gap: t.space.sm },
-    prompt: { ...t.text(t.font.sm), color: t.colors.textMuted, textAlign: 'center' },
-    row: { flexDirection: 'row', gap: t.space.sm, justifyContent: 'center' },
-    chip: {
-      flex: 1,
-      backgroundColor: t.colors.surface,
-      borderWidth: 1,
-      borderColor: t.colors.accent,
-      borderRadius: t.radius.control,
-      paddingVertical: t.space.md,
-      alignItems: 'center',
-    },
-    pressed: { opacity: 0.7 },
-    chipLabel: { color: t.colors.accent, ...t.text(t.font.sm), fontWeight: '600' },
+    prompt: { ...t.text(t.font.sm, 'bold'), color: t.colors.textMuted, textAlign: 'center' },
+    row: { flexDirection: 'row', gap: t.space.sm },
+    cell: { flex: 1 },
   });

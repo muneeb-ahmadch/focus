@@ -1,8 +1,11 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Badger, type BadgerMood } from '@/components/Badger';
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { haptics } from '@/lib/haptics';
 import { cardNarration } from '@/lib/narration';
 import { speak, stopSpeech } from '@/lib/speech';
 import { useSettingsStore } from '@/stores/settingsStore';
@@ -39,6 +42,12 @@ export function PlayerScreen() {
   }, [autoPlay]);
 
   useEffect(() => () => stopSpeech(), []);
+
+  const feedbackCorrect = store.phase === 'feedback' ? store.lastAnswer?.correct : undefined;
+  useEffect(() => {
+    if (feedbackCorrect === true) haptics.correct();
+    if (feedbackCorrect === false) haptics.wrong();
+  }, [feedbackCorrect, store.index]);
 
   const interstitialActionRef = useRef(false);
   useEffect(() => {
@@ -95,10 +104,26 @@ export function PlayerScreen() {
         ? 'Repair quiz'
         : `Checkpoint · Question ${checkpointPosition} of ${checkpointTotal}`;
 
+  const interMood: BadgerMood =
+    store.phase === 'failed'
+      ? 'oops'
+      : store.phase === 'repair-intro'
+        ? 'think'
+        : store.phase === 'checkpoint-intro'
+          ? 'explain'
+          : (store.phase === 'drill-summary' && store.drillCorrect === store.queue.length) ||
+              store.phase === 'practice-summary' ||
+              (store.phase === 'rehab-summary' && store.rehabCleared)
+            ? 'celebrate'
+            : 'happy';
+
   let content = null;
   if (store.phase === 'checkpoint-intro') {
     content = (
       <View style={styles.interstitial}>
+        <View style={styles.interBadger}>
+          <Badger mood={interMood} size={140} />
+        </View>
         <Text style={styles.interTitle}>Checkpoint</Text>
         <Text style={styles.interBody}>
           5 questions on what you just learned. Get 4 right to pass.
@@ -109,8 +134,12 @@ export function PlayerScreen() {
   } else if (store.phase === 'repair-intro') {
     content = (
       <View style={styles.interstitial}>
+        <View style={styles.interBadger}>
+          <Badger mood={interMood} size={140} />
+        </View>
         <Text style={styles.interTitle}>
-          Let&apos;s fix {repairConceptCount} thing{repairConceptCount === 1 ? '' : 's'}
+          Let&apos;s fix {repairConceptCount} thing
+          {repairConceptCount === 1 ? '' : 's'}
         </Text>
         <Text style={styles.interBody}>
           A quick look back at what tripped you up, then we&apos;ll try those questions again.
@@ -121,9 +150,18 @@ export function PlayerScreen() {
   } else if (store.phase === 'drill-summary') {
     content = (
       <View style={styles.interstitial}>
-        <Text style={styles.interTitle}>Reviews cleared</Text>
+        <View style={styles.interBadger}>
+          <Badger mood={interMood} size={140} />
+        </View>
+        {/* only a clean sweep is "cleared" — misses are rescheduled, not gone */}
+        <Text style={styles.interTitle}>
+          {store.drillCorrect === store.queue.length ? 'Reviews cleared' : 'Review done'}
+        </Text>
         <Text style={styles.interBody}>
           {store.drillCorrect}/{store.queue.length} correct
+          {store.drillCorrect < store.queue.length
+            ? `. The ${store.queue.length - store.drillCorrect} you missed will come back soon.`
+            : ''}
         </Text>
         <PrimaryButton title="Done" onPress={onDismissDone} />
       </View>
@@ -131,6 +169,9 @@ export function PlayerScreen() {
   } else if (store.phase === 'practice-summary') {
     content = (
       <View style={styles.interstitial}>
+        <View style={styles.interBadger}>
+          <Badger mood={interMood} size={140} />
+        </View>
         <Text style={styles.interTitle}>Session complete</Text>
         <Text style={styles.interBody}>
           {store.drillCorrect}/{store.queue.length} correct
@@ -146,6 +187,9 @@ export function PlayerScreen() {
   } else if (store.phase === 'rehab-summary') {
     content = (
       <View style={styles.interstitial}>
+        <View style={styles.interBadger}>
+          <Badger mood={interMood} size={140} />
+        </View>
         <Text style={styles.interTitle}>
           {store.rehabCleared ? 'Out of your review queue' : 'Keep at it'}
         </Text>
@@ -160,6 +204,9 @@ export function PlayerScreen() {
   } else if (store.phase === 'failed') {
     content = (
       <View style={styles.interstitial}>
+        <View style={styles.interBadger}>
+          <Badger mood={interMood} size={140} />
+        </View>
         <Text style={styles.interTitle}>Not this time</Text>
         <Text style={styles.interBody}>
           Those concepts are in your review queue now — clear them tomorrow and this mission will
@@ -178,25 +225,29 @@ export function PlayerScreen() {
       card.step.type !== 'checkpoint';
     content = (
       <View style={styles.cardArea}>
-        <StepRenderer
-          key={`${store.index}:${card.stepId}`}
-          card={card}
-          heading={heading}
-          answered={store.phase === 'feedback'}
-          selectedId={store.lastAnswer?.optionId}
-          hintOptionId={store.hintOptionId}
-          onAnswer={onAnswer}
-        />
-        {showHint ? (
-          <Pressable
-            onPress={store.useHint}
-            accessibilityRole="button"
-            accessibilityLabel="Show a hint"
-            style={styles.hintButton}
-          >
-            <Text style={styles.hintText}>Hint</Text>
-          </Pressable>
-        ) : null}
+        {/* Cards are written to fit one screen; scrolling is only the safety net for
+            small phones and 4-image questions, so the answer sheet below is never lost. */}
+        <ScrollView style={styles.cardScroll} contentContainerStyle={styles.cardScrollContent}>
+          <StepRenderer
+            key={`${store.index}:${card.stepId}`}
+            card={card}
+            heading={heading}
+            answered={store.phase === 'feedback'}
+            selectedId={store.lastAnswer?.optionId}
+            hintOptionId={store.hintOptionId}
+            onAnswer={onAnswer}
+          />
+          {showHint ? (
+            <Pressable
+              onPress={store.useHint}
+              accessibilityRole="button"
+              accessibilityLabel="Show a hint"
+              style={styles.hintButton}
+            >
+              <Text style={styles.hintText}>Hint</Text>
+            </Pressable>
+          ) : null}
+        </ScrollView>
         {store.phase === 'feedback' && store.lastAnswer ? (
           <View style={styles.feedbackArea}>
             <FeedbackBanner correct={store.lastAnswer.correct} explanation={explanationFor(card)} />
@@ -214,8 +265,14 @@ export function PlayerScreen() {
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
       <View style={styles.header}>
-        <Pressable onPress={onExit} hitSlop={12} style={styles.close}>
-          <Text style={styles.closeText}>✕</Text>
+        <Pressable
+          onPress={onExit}
+          hitSlop={12}
+          style={styles.close}
+          accessibilityRole="button"
+          accessibilityLabel="Close"
+        >
+          <Ionicons name="close" size={28} color={styles.closeText.color} />
         </Pressable>
         <PlayerProgressBar
           progress={store.queue.length === 0 ? 0 : store.index / store.queue.length}
@@ -233,9 +290,7 @@ export function PlayerScreen() {
                   : 'Leave review?'}
             </Text>
             {store.mode === 'mission' ? (
-              <Text style={styles.confirmBody}>
-                Your progress is saved — you can resume later.
-              </Text>
+              <Text style={styles.confirmBody}>Your progress is saved — you can resume later.</Text>
             ) : null}
             <PrimaryButton title="Keep going" onPress={() => setConfirmExit(false)} />
             <PrimaryButton title="Leave" variant="danger" onPress={onLeave} />
@@ -258,24 +313,42 @@ const makeStyles = (t: Theme) =>
     },
     close: { padding: t.space.xs },
     closeText: { ...t.text(t.font.lg), color: t.colors.textMuted },
-    cardArea: { flex: 1, paddingHorizontal: t.space.lg, gap: t.space.lg },
+    cardArea: { flex: 1 },
+    cardScroll: { flex: 1 },
+    cardScrollContent: {
+      paddingHorizontal: t.space.lg,
+      paddingBottom: t.space.lg,
+      gap: t.space.lg,
+    },
     hintButton: { alignSelf: 'flex-start', paddingVertical: t.space.xs },
-    hintText: { ...t.text(t.font.sm), color: t.colors.accent, fontWeight: '600' },
-    feedbackArea: { marginTop: 'auto', gap: t.space.md, paddingBottom: t.space.lg },
+    hintText: { ...t.text(t.font.sm, 'bold'), color: t.colors.accent },
+    feedbackArea: {
+      gap: t.space.md,
+      paddingHorizontal: t.space.lg,
+      paddingBottom: t.space.lg,
+    },
     interstitial: {
       flex: 1,
       justifyContent: 'center',
       paddingHorizontal: t.space.xl,
       gap: t.space.lg,
     },
+    interBadger: { alignItems: 'center' },
     interTitle: {
-      ...t.text(t.font.xl),
-      fontWeight: '700',
+      ...t.display(t.font.xl, 'bold'),
       color: t.colors.text,
       textAlign: 'center',
     },
-    interBody: { ...t.text(t.font.md), color: t.colors.textMuted, textAlign: 'center' },
-    interMuted: { ...t.text(t.font.sm), color: t.colors.textMuted, textAlign: 'center' },
+    interBody: {
+      ...t.text(t.font.md),
+      color: t.colors.textMuted,
+      textAlign: 'center',
+    },
+    interMuted: {
+      ...t.text(t.font.sm),
+      color: t.colors.textMuted,
+      textAlign: 'center',
+    },
     confirmOverlay: {
       ...StyleSheet.absoluteFill,
       backgroundColor: t.colors.overlay,
@@ -289,10 +362,13 @@ const makeStyles = (t: Theme) =>
       gap: t.space.md,
     },
     confirmTitle: {
-      ...t.text(t.font.lg),
-      fontWeight: '700',
+      ...t.display(t.font.lg, 'bold'),
       color: t.colors.text,
       textAlign: 'center',
     },
-    confirmBody: { ...t.text(t.font.md), color: t.colors.textMuted, textAlign: 'center' },
+    confirmBody: {
+      ...t.text(t.font.md),
+      color: t.colors.textMuted,
+      textAlign: 'center',
+    },
   });

@@ -46,5 +46,5 @@ const makeStyles = (t: Theme) =>
     },
     sceneText: { ...t.text(t.font.md), color: t.colors.text, fontStyle: 'italic' },
     promptRow: { flexDirection: 'row', alignItems: 'center', gap: t.space.sm },
-    prompt: { flex: 1, ...t.text(t.font.md), fontWeight: '600', color: t.colors.text },
+    prompt: { flex: 1, ...t.text(t.font.md, 'bold'), color: t.colors.text },
   });

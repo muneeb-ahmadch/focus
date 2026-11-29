@@ -1,4 +1,10 @@
+import { AtkinsonHyperlegible_400Regular } from "@expo-google-fonts/atkinson-hyperlegible/400Regular";
+import { AtkinsonHyperlegible_700Bold } from "@expo-google-fonts/atkinson-hyperlegible/700Bold";
+import { BricolageGrotesque_600SemiBold } from "@expo-google-fonts/bricolage-grotesque/600SemiBold";
+import { BricolageGrotesque_700Bold } from "@expo-google-fonts/bricolage-grotesque/700Bold";
+import { BricolageGrotesque_800ExtraBold } from "@expo-google-fonts/bricolage-grotesque/800ExtraBold";
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
+import { useFonts } from "expo-font";
 import { router, Stack, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
@@ -29,7 +35,10 @@ function Gate() {
   return (
     <Stack
       screenOptions={{
-        headerStyle: { backgroundColor: t.colors.surface },
+        headerStyle: { backgroundColor: t.colors.bg },
+        headerShadowVisible: false,
+        headerBackButtonDisplayMode: "minimal",
+        headerTitleStyle: { ...t.display(t.font.md, "bold"), color: t.colors.text },
         headerTintColor: t.colors.text,
       }}
     >
@@ -89,6 +98,13 @@ export default function RootLayout() {
   const [bootFailed, setBootFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const scheme = useColorScheme();
+  const [fontsLoaded, fontError] = useFonts({
+    AtkinsonHyperlegible_400Regular,
+    AtkinsonHyperlegible_700Bold,
+    BricolageGrotesque_600SemiBold,
+    BricolageGrotesque_700Bold,
+    BricolageGrotesque_800ExtraBold,
+  });
 
   useEffect(() => {
     let cancelled = false;
@@ -121,7 +137,8 @@ export default function RootLayout() {
         }}
       />
     );
-  if (!ready) return null;
+  // a font that fails to load falls back to the system face rather than blocking boot
+  if (!ready || (!fontsLoaded && !fontError)) return null;
   return (
     <QueryClientProvider client={queryClient}>
       <Gate />

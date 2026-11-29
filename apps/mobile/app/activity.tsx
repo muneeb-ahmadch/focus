@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Flicker } from '@/components/motion';
 import { computeStreak } from '@focus/engine';
 import { getActiveDays, getTotalXp } from '@/db/repo/activity';
 import { getDb } from '@/db';
@@ -70,12 +71,18 @@ export default function ActivityScreen() {
     <SafeAreaView style={styles.screen}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.summary}>
-          <View style={styles.stat}>
-            <Text style={styles.statValue}>🔥 {streak}</Text>
+          <View style={styles.stat} accessible accessibilityLabel={`${streak}-day streak`}>
+            <View style={styles.statTop}>
+              <Flicker size={20} color={t.colors.streak} />
+              <Text style={styles.statValue}>{streak}</Text>
+            </View>
             <Text style={styles.statLabel}>day streak</Text>
           </View>
-          <View style={styles.stat}>
-            <Text style={styles.statValue}>⚡ {xpTotal}</Text>
+          <View style={styles.stat} accessible accessibilityLabel={`${xpTotal} total XP`}>
+            <View style={styles.statTop}>
+              <Ionicons name="flash" size={20} color={t.colors.xp} />
+              <Text style={styles.statValue}>{xpTotal}</Text>
+            </View>
             <Text style={styles.statLabel}>total XP</Text>
           </View>
           <View style={styles.stat}>
@@ -163,13 +170,13 @@ const makeStyles = (t: Theme) =>
       flexDirection: 'row',
       justifyContent: 'space-around',
       backgroundColor: t.colors.surface,
-      borderWidth: 1,
-      borderColor: t.colors.border,
+      boxShadow: t.shadow.card,
       borderRadius: t.radius.card,
       paddingVertical: t.space.lg,
     },
     stat: { alignItems: 'center', gap: t.space.xs },
-    statValue: { ...t.text(t.font.lg), fontWeight: '700', color: t.colors.text },
+    statTop: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+    statValue: { ...t.display(t.font.lg, 'bold'), color: t.colors.text },
     statLabel: { ...t.text(t.font.xs), color: t.colors.textMuted },
     monthHeader: {
       flexDirection: 'row',
@@ -177,14 +184,13 @@ const makeStyles = (t: Theme) =>
       justifyContent: 'space-between',
       marginTop: t.space.sm,
     },
-    monthLabel: { ...t.text(t.font.md), fontWeight: '700', color: t.colors.text },
+    monthLabel: { ...t.text(t.font.md, 'bold'), color: t.colors.text },
     weekRow: { flexDirection: 'row' },
     weekday: {
       flex: 1,
       textAlign: 'center',
-      ...t.text(t.font.xs),
+      ...t.text(t.font.xs, 'bold'),
       color: t.colors.textMuted,
-      fontWeight: '600',
     },
     cell: { flex: 1, aspectRatio: 1, alignItems: 'center', justifyContent: 'center' },
     dayDot: {
@@ -197,7 +203,7 @@ const makeStyles = (t: Theme) =>
     dayActive: { backgroundColor: t.colors.accent },
     dayToday: { borderWidth: 2, borderColor: t.colors.accent },
     dayNum: { ...t.text(t.font.sm), color: t.colors.text },
-    dayNumActive: { color: t.colors.onAccent, fontWeight: '700' },
+    dayNumActive: { ...t.text(t.font.sm, 'bold'), color: t.colors.onAccent },
     empty: {
       ...t.text(t.font.sm),
       color: t.colors.textMuted,

@@ -1256,8 +1256,8 @@
     "misconceptionId": "m.motorway.mobile-traces-you",
     "conceptId": "c.motorway.emergency-phone",
     "wrongBelief": "Calling from a mobile is just as good — the emergency services can always trace you.",
-    "repairNote": "An emergency phone tells them exactly where you are. On a mobile, give the number on the nearest marker post.",
-    "sourceRef": "HC-283"
+    "repairNote": "An emergency phone lets the emergency services find you easily. On a mobile, give the numbers and letters on the nearest marker post.",
+    "sourceRef": "HC-277"
   },
   {
     "misconceptionId": "m.motorway.back-to-traffic",
@@ -1270,21 +1270,28 @@
     "misconceptionId": "m.motorway.wait-in-car",
     "conceptId": "c.motorway.wait-away",
     "wrongBelief": "After breaking down on the hard shoulder, the safest place to wait is in your car.",
-    "repairNote": "Wait well away from the carriageway and hard shoulder — behind the barrier if there is one.",
+    "repairNote": "Wait well away from your car and the traffic, behind the barrier if there is one. Don't go back to the car, even if it's cold.",
     "sourceRef": "HC-277"
   },
   {
     "misconceptionId": "m.motorway.stand-behind-car",
     "conceptId": "c.motorway.live-lane-stop",
     "wrongBelief": "If you break down in a live lane, stand behind your car to warn other traffic.",
-    "repairNote": "Hazard lights on. Get well clear only if it's safe — otherwise stay in, seatbelt on, and call 999.",
+    "repairNote": "Keep your hazard lights on. If you can't get out safely, stay in with your seatbelt on and call 999.",
     "sourceRef": "HC-277"
   },
   {
     "misconceptionId": "m.motorway.shoulder-rejoin",
     "conceptId": "c.motorway.rejoin-build-speed",
-    "wrongBelief": "Once your car is fixed, pull straight out and build up speed in the left-hand lane.",
-    "repairNote": "Build up speed on the hard shoulder first, then signal and merge into a safe gap. Watch for vehicles stopped ahead.",
+    "wrongBelief": "When you leave the hard shoulder, pull straight out and build up speed in the left-hand lane.",
+    "repairNote": "Build up speed on the hard shoulder, signal, then move into a safe gap. Watch for vehicles or debris ahead.",
+    "sourceRef": "HC-278"
+  },
+  {
+    "misconceptionId": "m.motorway.emergency-area-own-gap",
+    "conceptId": "c.motorway.emergency-area-rejoin",
+    "wrongBelief": "To leave an emergency area, just wait for a gap in the traffic and pull out.",
+    "repairNote": "You must use the emergency phone first and follow the operator's advice. A lane may need to be closed for you.",
     "sourceRef": "HC-278"
   },
   {
@@ -1557,14 +1564,14 @@
     "misconceptionId": "m.firstaid.rush-in",
     "conceptId": "c.firstaid.danger-first",
     "wrongBelief": "At a crash, the most important thing is reaching the casualty as fast as you can.",
-    "repairNote": "Check for danger first. If you're hurt too, nobody gets help.",
+    "repairNote": "Check for danger first. If you're hurt too, there are two casualties.",
     "sourceRef": "HC-annex7"
   },
   {
     "misconceptionId": "m.firstaid.move-to-comfort",
     "conceptId": "c.firstaid.dont-move",
-    "wrongBelief": "An injured person should be moved into a more comfortable position.",
-    "repairNote": "Don't move a casualty unless they're in further danger. They may have injuries you can't see.",
+    "wrongBelief": "An injured person should be taken out of their car so they're more comfortable.",
+    "repairNote": "Don't move an injured person from their vehicle unless they're in further danger. They may have injuries you can't see.",
     "sourceRef": "HC-annex7"
   },
   {
@@ -1585,14 +1592,14 @@
     "misconceptionId": "m.firstaid.aed-trained-only",
     "conceptId": "c.firstaid.aed",
     "wrongBelief": "Only trained first aiders are allowed to use a defibrillator.",
-    "repairNote": "Anyone can use a public AED. It gives spoken and visual instructions.",
+    "repairNote": "Anyone can use a public AED. It gives you clear instructions.",
     "sourceRef": "DVSA-DES-s16"
   },
   {
     "misconceptionId": "m.firstaid.let-it-bleed",
     "conceptId": "c.firstaid.bleeding",
     "wrongBelief": "A bleeding wound should be left to bleed for a while to clean it.",
-    "repairNote": "Apply firm pressure over the wound to slow the bleeding.",
+    "repairNote": "If nothing is stuck in the wound, press firmly on it to slow the bleeding.",
     "sourceRef": "HC-annex7"
   },
   {

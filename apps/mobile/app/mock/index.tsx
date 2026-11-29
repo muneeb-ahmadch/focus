@@ -1,9 +1,10 @@
 import { MOCK_DURATION_MS, MOCK_PASS_MARK, MOCK_TOTAL, MOCK_VIDEO_COUNT } from '@focus/engine';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { CloseButton, IntroPanel } from '@/components/ScreenIntro';
 import { peekDanglingMock, useMockStore } from '@/stores/mockStore';
 import { usePlayerStore } from '@/stores/playerStore';
 import { type Theme } from '@/theme/tokens';
@@ -88,25 +89,15 @@ export default function MockStartScreen() {
 
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
-      <Pressable
-        onPress={() => router.back()}
-        hitSlop={12}
-        style={styles.close}
-        accessibilityRole="button"
-        accessibilityLabel="Close"
-      >
-        <Text style={styles.closeText}>✕</Text>
-      </Pressable>
+      <CloseButton />
 
       {dangling === 'live' ? (
         <>
-          <View style={styles.body}>
-            <Text style={styles.title}>Resume mock test</Text>
-            <Text style={styles.explainer}>
-              You left a mock test in progress. Resume it from where you stopped, or discard it
-              and start over.
-            </Text>
-          </View>
+          <IntroPanel
+            icon="play"
+            title="Resume mock test"
+            body="You left a mock test in progress. Resume it from where you stopped, or discard it and start over."
+          />
           <View style={styles.footer}>
             <PrimaryButton title="Resume" onPress={onResume} />
             <PrimaryButton title="Discard" variant="secondary" onPress={onDiscard} />
@@ -114,34 +105,29 @@ export default function MockStartScreen() {
         </>
       ) : dangling === 'expired' ? (
         <>
-          <View style={styles.body}>
-            <Text style={styles.title}>Time ran out</Text>
-            <Text style={styles.explainer}>
-              Your mock test reached the 57-minute limit while you were away. The answers you
-              gave were submitted automatically.
-            </Text>
-          </View>
+          <IntroPanel
+            icon="alarm"
+            tone="muted"
+            title="Time ran out"
+            body="Your mock test reached the 57-minute limit while you were away. The answers you gave were submitted automatically."
+          />
           <View style={styles.footer}>
             <PrimaryButton title="View result" onPress={onResume} />
           </View>
         </>
       ) : (
         <>
-          <View style={styles.body}>
-            <Text style={styles.title}>Mock test</Text>
-            <View style={styles.metaRow}>
-              <Text style={styles.metaChip}>{MOCK_TOTAL} questions</Text>
-              <Text style={styles.metaChip}>{MOCK_DURATION_MS / 60_000} minutes</Text>
-              <Text style={styles.metaChip}>Pass mark {MOCK_PASS_MARK}</Text>
-            </View>
-            <Text style={styles.explainer}>
-              Includes {MOCK_VIDEO_COUNT} silent video questions. Answer every question in one
-              sitting — nothing is revealed until you submit.
-            </Text>
-            {unavailable ? (
-              <Text style={styles.error}>Not enough questions available yet.</Text>
-            ) : null}
-          </View>
+          <IntroPanel
+            icon="document-text"
+            title="Mock test"
+            facts={[
+              { icon: 'help-circle', label: `${MOCK_TOTAL} questions` },
+              { icon: 'time', label: `${MOCK_DURATION_MS / 60_000} minutes` },
+              { icon: 'ribbon', label: `Pass mark ${MOCK_PASS_MARK}` },
+            ]}
+            body={`Includes ${MOCK_VIDEO_COUNT} silent video questions. Answer every question in one sitting — nothing is revealed until you submit.`}
+            error={unavailable ? 'Not enough questions available yet.' : null}
+          />
           <View style={styles.footer}>
             <PrimaryButton title="Start mock" onPress={onStart} />
           </View>
@@ -154,39 +140,5 @@ export default function MockStartScreen() {
 const makeStyles = (t: Theme) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: t.colors.bg },
-    close: {
-      alignSelf: 'flex-start',
-      paddingHorizontal: t.space.lg,
-      paddingVertical: t.space.md,
-    },
-    closeText: { ...t.text(t.font.lg), color: t.colors.textMuted },
-    body: {
-      flex: 1,
-      justifyContent: 'center',
-      alignItems: 'center',
-      paddingHorizontal: t.space.xl,
-      gap: t.space.md,
-    },
-    title: { ...t.text(t.font.xxl), fontWeight: '700', color: t.colors.text, textAlign: 'center' },
-    metaRow: { flexDirection: 'row', gap: t.space.sm, flexWrap: 'wrap', justifyContent: 'center' },
-    metaChip: {
-      ...t.text(t.font.xs),
-      color: t.colors.textMuted,
-      backgroundColor: t.colors.surface,
-      borderWidth: 1,
-      borderColor: t.colors.border,
-      borderRadius: t.radius.pill,
-      paddingHorizontal: t.space.md,
-      paddingVertical: t.space.xs,
-      overflow: 'hidden',
-    },
-    explainer: {
-      ...t.text(t.font.md),
-      color: t.colors.textMuted,
-      textAlign: 'center',
-      lineHeight: 24,
-      marginTop: t.space.sm,
-    },
-    error: { ...t.text(t.font.sm), color: t.colors.danger, textAlign: 'center' },
     footer: { paddingHorizontal: t.space.xl, paddingBottom: t.space.lg, gap: t.space.md },
   });

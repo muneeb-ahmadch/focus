@@ -49,10 +49,10 @@ const makeStyles = (t: Theme) =>
       padding: t.space.lg,
       gap: t.space.xs,
     },
-    beliefLabel: { ...t.text(t.font.xs), fontWeight: '700', color: t.colors.textMuted },
+    beliefLabel: { ...t.text(t.font.xs, 'bold'), color: t.colors.textMuted },
     beliefText: { ...t.text(t.font.md), color: t.colors.text, fontStyle: 'italic' },
     promptRow: { flexDirection: 'row', alignItems: 'center', gap: t.space.sm },
-    prompt: { flex: 1, ...t.text(t.font.md), fontWeight: '600', color: t.colors.text },
+    prompt: { flex: 1, ...t.text(t.font.md, 'bold'), color: t.colors.text },
     repair: {
       backgroundColor: t.colors.accentSoft,
       borderRadius: t.radius.control,

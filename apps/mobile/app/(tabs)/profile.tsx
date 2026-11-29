@@ -1,34 +1,39 @@
 import { Ionicons } from "@expo/vector-icons";
 import Constants from "expo-constants";
 import { router } from "expo-router";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import type { ComponentProps } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { TabScreen } from "@/components/TabScreen";
 import { type Theme } from "@/theme/tokens";
 import { useThemedStyles, useTheme } from "@/theme/useTheme";
 
-type Row = { label: string; route: string; danger?: boolean };
+type IconName = ComponentProps<typeof Ionicons>["name"];
+type Row = { label: string; hint: string; icon: IconName; route: string; danger?: boolean };
 
 const SECTIONS: { title: string; rows: Row[] }[] = [
   {
     title: "Your plan",
     rows: [
-      { label: "Schedule", route: "/settings/schedule" },
-      { label: "Test date", route: "/settings/test-date" },
+      { label: "Schedule", hint: "Study days and daily time", icon: "time", route: "/settings/schedule" },
+      { label: "Test date", hint: "When you sit your theory test", icon: "calendar", route: "/settings/test-date" },
     ],
   },
   {
     title: "Preferences",
     rows: [
-      { label: "Audio", route: "/settings/audio" },
-      { label: "Accessibility", route: "/settings/accessibility" },
+      { label: "Audio", hint: "Read-aloud and voice", icon: "volume-high", route: "/settings/audio" },
+      { label: "Accessibility", hint: "Text, contrast and motion", icon: "accessibility", route: "/settings/accessibility" },
     ],
   },
   {
     title: "Progress",
-    rows: [{ label: "Activity", route: "/activity" }],
+    rows: [{ label: "Activity", hint: "Your streak and XP calendar", icon: "flame", route: "/activity" }],
   },
   {
     title: "Data",
-    rows: [{ label: "Reset app", route: "/settings/reset", danger: true }],
+    rows: [
+      { label: "Reset app", hint: "Delete all progress on this phone", icon: "trash", route: "/settings/reset", danger: true },
+    ],
   },
 ];
 
@@ -38,62 +43,98 @@ export default function ProfileScreen() {
   const version = Constants.expoConfig?.version ?? "";
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <Text style={styles.title}>Profile</Text>
-
+    <TabScreen title="Profile">
       {SECTIONS.map((section) => (
         <View key={section.title} style={styles.section}>
           <Text style={styles.sectionTitle}>{section.title}</Text>
-          {section.rows.map((row) => (
-            <Pressable
-              key={row.label}
-              style={styles.row}
-              accessibilityRole="button"
-              onPress={() => router.push(row.route)}
-            >
-              <Text style={[styles.rowLabel, row.danger && styles.dangerLabel]}>{row.label}</Text>
-              <Ionicons
-                name="chevron-forward"
-                size={20}
-                color={row.danger ? t.colors.danger : t.colors.textMuted}
-              />
-            </Pressable>
-          ))}
+          <View style={styles.group}>
+            {section.rows.map((row, i) => {
+              const fg = row.danger ? t.colors.danger : t.colors.accent;
+              return (
+                <Pressable
+                  key={row.label}
+                  style={({ pressed }) => [
+                    styles.row,
+                    i > 0 && styles.rowDivider,
+                    pressed && styles.rowPressed,
+                    // round the pressed highlight to the card instead of clipping (clipping hides the shadow)
+                    i === 0 && styles.rowFirst,
+                    i === section.rows.length - 1 && styles.rowLast,
+                  ]}
+                  accessibilityRole="button"
+                  onPress={() => router.push(row.route)}
+                >
+                  <View
+                    style={[
+                      styles.iconCircle,
+                      { backgroundColor: row.danger ? t.colors.dangerSoft : t.colors.primarySoft },
+                    ]}
+                  >
+                    <Ionicons name={row.icon} size={20} color={fg} />
+                  </View>
+                  <View style={styles.rowText}>
+                    <Text style={[styles.rowLabel, row.danger && styles.dangerLabel]}>{row.label}</Text>
+                    <Text style={styles.rowHint}>{row.hint}</Text>
+                  </View>
+                  <Ionicons
+                    name="chevron-forward"
+                    size={20}
+                    color={row.danger ? t.colors.danger : t.colors.textMuted}
+                  />
+                </Pressable>
+              );
+            })}
+          </View>
         </View>
       ))}
 
       {version ? <Text style={styles.version}>Focus v{version}</Text> : null}
-    </ScrollView>
+    </TabScreen>
   );
 }
 
 const makeStyles = (t: Theme) =>
   StyleSheet.create({
-    screen: { flex: 1, backgroundColor: t.colors.bg },
-    content: { padding: t.space.lg, gap: t.space.lg },
-    title: { ...t.text(t.font.xl), fontWeight: "700", color: t.colors.text },
     section: { gap: t.space.sm },
     sectionTitle: {
-      ...t.text(t.font.sm),
-      fontWeight: "700",
+      ...t.text(t.font.xs, "bold"),
       color: t.colors.textMuted,
+      letterSpacing: 1,
+      textTransform: "uppercase",
+      paddingHorizontal: t.space.xs,
+    },
+    group: {
+      backgroundColor: t.colors.surface,
+      borderRadius: t.radius.card,
+      boxShadow: t.shadow.card,
     },
     row: {
       flexDirection: "row",
       alignItems: "center",
-      justifyContent: "space-between",
-      backgroundColor: t.colors.surface,
-      borderWidth: 1,
-      borderColor: t.colors.border,
-      borderRadius: t.radius.control,
-      padding: t.space.lg,
+      gap: t.space.md,
+      paddingHorizontal: t.space.lg,
+      paddingVertical: t.space.md,
+      minHeight: 64,
     },
-    rowLabel: { ...t.text(t.font.md), color: t.colors.text },
+    rowDivider: { borderTopWidth: 1, borderTopColor: t.colors.border },
+    rowPressed: { backgroundColor: t.colors.lockedBg },
+    rowFirst: { borderTopLeftRadius: t.radius.card, borderTopRightRadius: t.radius.card },
+    rowLast: { borderBottomLeftRadius: t.radius.card, borderBottomRightRadius: t.radius.card },
+    iconCircle: {
+      width: 36,
+      height: 36,
+      borderRadius: 18,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    rowText: { flex: 1, gap: 2 },
+    rowLabel: { ...t.text(t.font.md, "bold"), color: t.colors.text },
+    rowHint: { ...t.text(t.font.xs), color: t.colors.textMuted },
     dangerLabel: { color: t.colors.danger },
     version: {
       ...t.text(t.font.xs),
       color: t.colors.textMuted,
       textAlign: "center",
-      marginTop: t.space.md,
+      marginTop: t.space.sm,
     },
   });
