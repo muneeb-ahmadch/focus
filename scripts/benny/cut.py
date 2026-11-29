@@ -36,6 +36,8 @@ REGIONS = {
 POSE_FILES = {
     "oops": ("oops.png", "oops"),
     "thinking": ("thinking.png", "thinking"),
+    "celebrating": ("celebrating.png", "celebrating"),
+    "explainer": ("explainer.png", "explainer"),
 }
 
 # White gaps the outline closes off (under the car, between legs), in the

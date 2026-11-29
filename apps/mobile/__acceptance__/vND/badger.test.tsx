@@ -9,7 +9,7 @@ import { useSettingsStore } from '@/stores/settingsStore';
 
 vi.mock('@/db', () => ({ getDb: () => ({}), initDb: async () => ({}) }));
 
-const MOODS: BadgerMood[] = ['happy', 'cheer', 'think', 'oops', 'hero', 'lookout'];
+const MOODS: BadgerMood[] = ['happy', 'cheer', 'think', 'oops', 'hero', 'lookout', 'celebrate', 'explain'];
 
 describe('Benny the Badger', () => {
   it('shows the sheet art for each mood', () => {
@@ -20,6 +20,8 @@ describe('Benny the Badger', () => {
       'oops',
       'roadHero',
       'hazardSpotter',
+      'celebrating',
+      'explainer',
     ]);
     for (const mood of MOODS) expect(BENNY_ART[bennyArtFor(mood)]).toBeDefined();
   });

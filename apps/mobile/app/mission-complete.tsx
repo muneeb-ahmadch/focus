@@ -76,7 +76,7 @@ export default function MissionCompleteRoute() {
     <SafeAreaView style={styles.screen}>
       <ScrollView contentContainerStyle={styles.body}>
         <View style={styles.hero}>
-          <Badger mood="cheer" size={170} />
+          <Badger mood="celebrate" size={170} />
         </View>
         <View style={styles.titleBlock}>
           <Text style={styles.title}>Mission complete!</Text>

@@ -14,16 +14,26 @@ import { useMotion } from '@/theme/useMotion';
 // Benny the Badger. Each pose is a transparent PNG cut from the character
 // sheet or from single-pose art drawn to match it (scripts/benny/cut.py), so
 // he looks the same in every theme.
-export type BadgerMood = 'happy' | 'cheer' | 'think' | 'oops' | 'hero' | 'lookout';
+export type BadgerMood =
+  | 'happy'
+  | 'cheer'
+  | 'think'
+  | 'oops'
+  | 'hero'
+  | 'lookout'
+  | 'celebrate'
+  | 'explain';
 export type BadgerPose = 'stand' | 'drive';
 
 const ART_FOR_MOOD: Record<BadgerMood, BennyArt> = {
   happy: 'thumbsUp', // warning triangle + thumbs up
-  cheer: 'quizMaster', // clipboard + rosette: correct answers, mission complete
+  cheer: 'quizMaster', // clipboard + rosette: correct answers, all caught up
   think: 'thinking', // paw on chin: repair intros
   oops: 'oops', // sheepish head-scratch: wrong answers, failed checkpoint
   hero: 'roadHero', // flexing: streaks and motivation
   lookout: 'hazardSpotter', // binoculars: looking ahead to the test
+  celebrate: 'celebrating', // jumping with confetti: mission complete, perfect sessions
+  explain: 'explainer', // pointing at a sign: checkpoint intro
 };
 
 // Standing art is drawn about 1.2× taller than `size`; the car is wide, so it

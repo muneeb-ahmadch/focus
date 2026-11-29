@@ -109,11 +109,13 @@ export function PlayerScreen() {
       ? 'oops'
       : store.phase === 'repair-intro'
         ? 'think'
-        : (store.phase === 'drill-summary' && store.drillCorrect === store.queue.length) ||
-            store.phase === 'practice-summary' ||
-            (store.phase === 'rehab-summary' && store.rehabCleared)
-          ? 'cheer'
-          : 'happy';
+        : store.phase === 'checkpoint-intro'
+          ? 'explain'
+          : (store.phase === 'drill-summary' && store.drillCorrect === store.queue.length) ||
+              store.phase === 'practice-summary' ||
+              (store.phase === 'rehab-summary' && store.rehabCleared)
+            ? 'celebrate'
+            : 'happy';
 
   let content = null;
   if (store.phase === 'checkpoint-intro') {
