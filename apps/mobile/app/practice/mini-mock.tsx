@@ -1,8 +1,9 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { CloseButton, IntroPanel } from '@/components/ScreenIntro';
 import { MINI_MOCK_CONFIG, useMockStore } from '@/stores/mockStore';
 import { usePlayerStore } from '@/stores/playerStore';
 import { type Theme } from '@/theme/tokens';
@@ -62,37 +63,27 @@ export default function MiniMockScreen() {
 
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
-      <Pressable
-        onPress={() => router.back()}
-        hitSlop={12}
-        style={styles.close}
-        accessibilityRole="button"
-        accessibilityLabel="Close"
-      >
-        <Text style={styles.closeText}>✕</Text>
-      </Pressable>
+      <CloseButton />
 
       {realMockLive ? (
         <>
-          <View style={styles.body}>
-            <Text style={styles.title}>Mock test in progress</Text>
-            <Text style={styles.explainer}>
-              You have a full mock test in progress. Finish it before starting a mini mock.
-            </Text>
-          </View>
+          <IntroPanel
+            icon="document-text"
+            tone="muted"
+            title="Mock test in progress"
+            body="You have a full mock test in progress. Finish it before starting a mini mock."
+          />
           <View style={styles.footer}>
             <PrimaryButton title="Resume" onPress={onResume} />
           </View>
         </>
       ) : inSession ? (
         <>
-          <View style={styles.body}>
-            <Text style={styles.title}>Resume mini mock</Text>
-            <Text style={styles.explainer}>
-              You left a mini mock in progress. Resume it from where you stopped, or discard it
-              and start over.
-            </Text>
-          </View>
+          <IntroPanel
+            icon="play"
+            title="Resume mini mock"
+            body="You left a mini mock in progress. Resume it from where you stopped, or discard it and start over."
+          />
           <View style={styles.footer}>
             <PrimaryButton title="Resume" onPress={onResume} />
             <PrimaryButton title="Discard" variant="secondary" onPress={onDiscard} />
@@ -100,23 +91,17 @@ export default function MiniMockScreen() {
         </>
       ) : (
         <>
-          <View style={styles.body}>
-            <Text style={styles.title}>Mini mock</Text>
-            <View style={styles.metaRow}>
-              <Text style={styles.metaChip}>{MINI_MOCK_CONFIG.blueprint.total} questions</Text>
-              <Text style={styles.metaChip}>
-                {Math.round(MINI_MOCK_CONFIG.durationMs / 60_000)} minutes
-              </Text>
-              <Text style={styles.metaChip}>Pass mark {MINI_MOCK_CONFIG.passMark}</Text>
-            </View>
-            <Text style={styles.explainer}>
-              A shorter timed paper drawn from the full question bank. No videos. Nothing is
-              revealed until you submit.
-            </Text>
-            {unavailable ? (
-              <Text style={styles.error}>Not enough questions available yet.</Text>
-            ) : null}
-          </View>
+          <IntroPanel
+            icon="stopwatch"
+            title="Mini mock"
+            facts={[
+              { icon: 'help-circle', label: `${MINI_MOCK_CONFIG.blueprint.total} questions` },
+              { icon: 'time', label: `${Math.round(MINI_MOCK_CONFIG.durationMs / 60_000)} minutes` },
+              { icon: 'ribbon', label: `Pass mark ${MINI_MOCK_CONFIG.passMark}` },
+            ]}
+            body="A shorter timed paper drawn from the full question bank. No videos. Nothing is revealed until you submit."
+            error={unavailable ? 'Not enough questions available yet.' : null}
+          />
           <View style={styles.footer}>
             <PrimaryButton title="Start mini mock" onPress={onStart} />
           </View>
@@ -129,39 +114,5 @@ export default function MiniMockScreen() {
 const makeStyles = (t: Theme) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: t.colors.bg },
-    close: {
-      alignSelf: 'flex-start',
-      paddingHorizontal: t.space.lg,
-      paddingVertical: t.space.md,
-    },
-    closeText: { ...t.text(t.font.lg), color: t.colors.textMuted },
-    body: {
-      flex: 1,
-      justifyContent: 'center',
-      alignItems: 'center',
-      paddingHorizontal: t.space.xl,
-      gap: t.space.md,
-    },
-    title: { ...t.text(t.font.xxl), fontWeight: '700', color: t.colors.text, textAlign: 'center' },
-    metaRow: { flexDirection: 'row', gap: t.space.sm, flexWrap: 'wrap', justifyContent: 'center' },
-    metaChip: {
-      ...t.text(t.font.xs),
-      color: t.colors.textMuted,
-      backgroundColor: t.colors.surface,
-      borderWidth: 1,
-      borderColor: t.colors.border,
-      borderRadius: t.radius.pill,
-      paddingHorizontal: t.space.md,
-      paddingVertical: t.space.xs,
-      overflow: 'hidden',
-    },
-    explainer: {
-      ...t.text(t.font.md),
-      color: t.colors.textMuted,
-      textAlign: 'center',
-      lineHeight: 24,
-      marginTop: t.space.sm,
-    },
-    error: { ...t.text(t.font.sm), color: t.colors.danger, textAlign: 'center' },
     footer: { paddingHorizontal: t.space.xl, paddingBottom: t.space.lg, gap: t.space.md },
   });

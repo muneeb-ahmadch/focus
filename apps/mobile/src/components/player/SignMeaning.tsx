@@ -50,5 +50,5 @@ const makeStyles = (t: Theme) =>
     card: { gap: t.space.lg },
     signImage: { width: '100%', height: 140 },
     promptRow: { flexDirection: 'row', alignItems: 'center', gap: t.space.sm },
-    prompt: { flex: 1, ...t.text(t.font.md), fontWeight: '600', color: t.colors.text },
+    prompt: { flex: 1, ...t.text(t.font.md, 'bold'), color: t.colors.text },
   });

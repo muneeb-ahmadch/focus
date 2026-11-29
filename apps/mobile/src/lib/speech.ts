@@ -1,4 +1,6 @@
+import { setAudioModeAsync } from 'expo-audio';
 import * as Speech from 'expo-speech';
+import { Platform } from 'react-native';
 
 // Default en-GB voices are the low-quality compact ones; these sound close to human.
 // iOS enhanced voices ship on-device once downloaded; Android list is Google TTS
@@ -16,6 +18,14 @@ const PREFERRED_VOICES = [
 let voiceId: string | undefined;
 
 export async function initNarrationVoice(): Promise<void> {
+  // Expo Go's default iOS audio session is silenced by the ringer switch, which made
+  // read-aloud (rule 8) dead on most learners' phones. Narration only plays on a tap or
+  // an opted-in setting, so it should be heard; other audio just dips while it speaks.
+  if (Platform.OS !== 'web') {
+    await setAudioModeAsync({ playsInSilentMode: true, interruptionMode: 'duckOthers' }).catch(
+      () => {},
+    );
+  }
   let voices = await Speech.getAvailableVoicesAsync();
   if (voices.length === 0) {
     // Android TTS engine can still be warming up at cold start

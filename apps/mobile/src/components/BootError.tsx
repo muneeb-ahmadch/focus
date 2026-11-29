@@ -34,7 +34,7 @@ const makeStyles = (t: Theme) =>
       paddingHorizontal: t.space.xl,
       gap: t.space.md,
     },
-    title: { ...t.text(t.font.xl), fontWeight: '700', color: t.colors.text, textAlign: 'center' },
+    title: { ...t.display(t.font.xl, 'bold'), color: t.colors.text, textAlign: 'center' },
     explainer: {
       ...t.text(t.font.md),
       color: t.colors.textMuted,

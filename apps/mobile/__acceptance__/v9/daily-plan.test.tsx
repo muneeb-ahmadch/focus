@@ -103,7 +103,7 @@ describe('Home daily plan card', () => {
     expect(navJson()).toContain('r1-m1');
   });
 
-  it('urgent review debt (>10) is ordered before the mission and routes to the queue', async () => {
+  it('urgent review debt (>10) is ordered before the mission and starts one review session', async () => {
     createProfile(db, { testDate: addDaysLocal(TODAY, 30), dailyMinutesTarget: 10 });
     seedDueReviews(12);
     renderHome();
@@ -116,7 +116,8 @@ describe('Home daily plan card', () => {
     expect(missionIdx).toBeGreaterThan(reviewsIdx);
 
     fireEvent.click(screen.getByRole('button', { name: /clear 12 reviews/i }));
-    expect(navJson()).toContain('/review-queue');
+    expect(navJson()).toContain('/player');
+    expect(navJson()).not.toContain('/review-queue');
   });
 
   it('light review debt (≤10) is ordered after the mission', async () => {

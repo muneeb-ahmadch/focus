@@ -1,14 +1,35 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useEffect, type ComponentProps } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { type Theme } from '@/theme/tokens';
-import { useThemedStyles } from '@/theme/useTheme';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { haptics } from '@/lib/haptics';
+import { FIXED, type Theme } from '@/theme/tokens';
+import { useTheme, useThemedStyles } from '@/theme/useTheme';
+import { useMotion } from '@/theme/useMotion';
+
+type IconName = ComponentProps<typeof Ionicons>['name'];
+
+const TRACK_WIDTH = 50;
+const TRACK_HEIGHT = 30;
+const KNOB_SIZE = 24;
+const KNOB_INSET = (TRACK_HEIGHT - KNOB_SIZE) / 2;
+const KNOB_TRAVEL = TRACK_WIDTH - KNOB_SIZE - KNOB_INSET * 2;
 
 export function SettingRow(props: {
   label: string;
   description?: string;
+  icon?: IconName;
   value: boolean;
   onToggle: (next: boolean) => void;
 }) {
   const styles = useThemedStyles(makeStyles);
+  const t = useTheme();
+  const { ms } = useMotion();
+  const x = useSharedValue(props.value ? KNOB_TRAVEL : 0);
+  useEffect(() => {
+    x.value = withTiming(props.value ? KNOB_TRAVEL : 0, { duration: ms(t.motion.fast) });
+  }, [props.value, x, ms, t]);
+  const knob = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
 
   return (
     <Pressable
@@ -17,39 +38,48 @@ export function SettingRow(props: {
       accessibilityLabel={props.label}
       accessibilityState={{ checked: props.value }}
       aria-checked={props.value}
-      onPress={() => props.onToggle(!props.value)}
+      onPress={() => {
+        haptics.tap();
+        props.onToggle(!props.value);
+      }}
     >
+      {props.icon ? (
+        <View style={styles.icon}>
+          <Ionicons name={props.icon} size={20} color={t.colors.accent} />
+        </View>
+      ) : null}
       <View style={styles.textCol}>
         <Text style={styles.label}>{props.label}</Text>
         {props.description ? <Text style={styles.description}>{props.description}</Text> : null}
       </View>
       <View style={[styles.track, props.value && styles.trackOn]}>
-        <View style={[styles.knob, props.value && styles.knobOn]} />
+        <Animated.View style={[styles.knob, knob]} />
       </View>
     </Pressable>
   );
 }
-
-const TRACK_WIDTH = 44;
-const TRACK_HEIGHT = 26;
-const KNOB_SIZE = 22;
-const KNOB_INSET = (TRACK_HEIGHT - KNOB_SIZE) / 2;
 
 const makeStyles = (t: Theme) =>
   StyleSheet.create({
     row: {
       flexDirection: 'row',
       alignItems: 'center',
-      justifyContent: 'space-between',
       backgroundColor: t.colors.surface,
-      borderWidth: 1,
-      borderColor: t.colors.border,
-      borderRadius: t.radius.control,
+      borderRadius: t.radius.card,
       padding: t.space.lg,
+      boxShadow: t.shadow.card,
       gap: t.space.md,
     },
-    textCol: { flex: 1, gap: t.space.xs },
-    label: { ...t.text(t.font.md), color: t.colors.text },
+    icon: {
+      width: 36,
+      height: 36,
+      borderRadius: 18,
+      backgroundColor: t.colors.primarySoft,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    textCol: { flex: 1, gap: 2 },
+    label: { ...t.text(t.font.md, 'bold'), color: t.colors.text },
     description: { ...t.text(t.font.xs), color: t.colors.textMuted },
     track: {
       width: TRACK_WIDTH,
@@ -59,12 +89,12 @@ const makeStyles = (t: Theme) =>
       padding: KNOB_INSET,
       justifyContent: 'center',
     },
-    trackOn: { backgroundColor: t.colors.accent },
+    trackOn: { backgroundColor: t.colors.success },
     knob: {
       width: KNOB_SIZE,
       height: KNOB_SIZE,
       borderRadius: t.radius.pill,
-      backgroundColor: t.colors.surface,
+      backgroundColor: FIXED.knob,
+      boxShadow: FIXED.knobShadow,
     },
-    knobOn: { alignSelf: 'flex-end' },
   });

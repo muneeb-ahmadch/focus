@@ -62,7 +62,7 @@ function renderHome() {
 }
 
 describe('next-day session opens with reviews first', () => {
-  it('with a review due, the plan still surfaces it next day and it opens the review queue', async () => {
+  it('with a review due, the plan still surfaces it next day and it starts the review session', async () => {
     const concept = getMission('r1-m1')!.steps.find((s) => s.type !== 'checkpoint')!.conceptId;
     upsertMiss(db, concept, 'wrong', todayLocal());
     __setDayOffset(1);
@@ -74,7 +74,7 @@ describe('next-day session opens with reviews first', () => {
 
     fireEvent.click(review);
     expect(h.push).toHaveBeenCalled();
-    expect(JSON.stringify(h.push.mock.calls)).toContain('review-queue');
+    expect(JSON.stringify(h.push.mock.calls)).toContain('/player');
   });
 
   it('with nothing due, there is no review CTA and the mission CTA leads', async () => {

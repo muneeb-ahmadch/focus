@@ -49,9 +49,9 @@ function enclosingObjectLiteral(source: string, index: number): string {
 }
 
 describe('themed text colour gate', () => {
-  it('every style object spreading t.text() sets an explicit color', () => {
+  it('every style object spreading t.text() or t.display() sets an explicit color', () => {
     const violations: string[] = [];
-    const spread = /\.\.\.t\.text\(/g;
+    const spread = /\.\.\.t\.(text|display)\(/g;
     for (const root of SCAN_ROOTS) {
       for (const file of walk(root)) {
         const source = readFileSync(file, 'utf8');

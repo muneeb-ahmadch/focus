@@ -32,7 +32,7 @@ describe('ActivityCalendar', () => {
   it('shows an empty state and zeroed summary before any activity', () => {
     render(<ActivityScreen />);
     expect(screen.getByText(/No activity yet/)).toBeTruthy();
-    expect(screen.getByText('🔥 0')).toBeTruthy();
+    expect(screen.getByLabelText('0-day streak')).toBeTruthy();
   });
 
   it('marks an active day and reflects streak + XP in the summary', () => {
@@ -41,8 +41,8 @@ describe('ActivityCalendar', () => {
     render(<ActivityScreen />);
 
     expect(screen.queryByText(/No activity yet/)).toBeNull();
-    expect(screen.getByText('🔥 1')).toBeTruthy();
-    expect(screen.getByText('⚡ 60')).toBeTruthy();
+    expect(screen.getByLabelText('1-day streak')).toBeTruthy();
+    expect(screen.getByLabelText('60 total XP')).toBeTruthy();
     expect(screen.getByLabelText(new RegExp(`${formatHumanDay(today)}, active, today`))).toBeTruthy();
   });
 

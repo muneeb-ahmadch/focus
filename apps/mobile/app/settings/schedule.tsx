@@ -1,17 +1,15 @@
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { ScheduleFields } from '@/components/ScheduleFields';
 import { getDb } from '@/db';
 import { getProfile, updateSchedule } from '@/db/repo/profile';
 import { queryClient } from '@/lib/queryClient';
 import { rescheduleAll } from '@/notifications/scheduler';
 import { type Theme } from '@/theme/tokens';
 import { useThemedStyles } from '@/theme/useTheme';
-
-const MINUTE_OPTIONS = [5, 10, 15, 20];
-const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 function parseStudyDays(json: string): number[] {
   let parsed: unknown;
@@ -49,45 +47,14 @@ export default function ScheduleEditorScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.screen}>
+    <SafeAreaView style={styles.screen} edges={['bottom']}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.section}>Daily study target</Text>
-        <View style={styles.chips}>
-          {MINUTE_OPTIONS.map((option) => (
-            <Pressable
-              key={option}
-              onPress={() => setMinutes(option)}
-              accessibilityRole="button"
-              accessibilityLabel={`${option} minutes`}
-              style={[styles.chip, minutes === option && styles.chipActive]}
-            >
-              <Text style={[styles.chipText, minutes === option && styles.chipTextActive]}>
-                {option} min
-              </Text>
-            </Pressable>
-          ))}
-        </View>
-
-        <Text style={styles.section}>Study days</Text>
-        <View style={styles.chips}>
-          {DAY_LABELS.map((label, i) => {
-            const day = i + 1;
-            const active = studyDays.includes(day);
-            return (
-              <Pressable
-                key={label}
-                onPress={() => toggleDay(day)}
-                accessibilityRole="button"
-                accessibilityState={{ selected: active }}
-                accessibilityLabel={label}
-                style={[styles.dayChip, active && styles.chipActive]}
-              >
-                <Text style={[styles.chipText, active && styles.chipTextActive]}>{label}</Text>
-              </Pressable>
-            );
-          })}
-        </View>
-
+        <ScheduleFields
+          minutes={minutes}
+          onMinutes={setMinutes}
+          studyDays={studyDays}
+          onToggleDay={toggleDay}
+        />
         {studyDays.length === 0 ? <Text style={styles.hint}>Pick at least one study day</Text> : null}
       </ScrollView>
       <View style={styles.footer}>
@@ -101,27 +68,6 @@ const makeStyles = (t: Theme) =>
   StyleSheet.create({
     screen: { flex: 1, backgroundColor: t.colors.bg },
     content: { padding: t.space.lg, gap: t.space.md },
-    section: { ...t.text(t.font.sm), fontWeight: '600', color: t.colors.text },
-    chips: { flexDirection: 'row', flexWrap: 'wrap', gap: t.space.sm },
-    chip: {
-      borderRadius: t.radius.pill,
-      borderWidth: 1,
-      borderColor: t.colors.border,
-      backgroundColor: t.colors.surface,
-      paddingVertical: t.space.sm,
-      paddingHorizontal: t.space.lg,
-    },
-    dayChip: {
-      borderRadius: t.radius.pill,
-      borderWidth: 1,
-      borderColor: t.colors.border,
-      backgroundColor: t.colors.surface,
-      paddingVertical: t.space.sm,
-      paddingHorizontal: t.space.md,
-    },
-    chipActive: { backgroundColor: t.colors.accent, borderColor: t.colors.accent },
-    chipText: { ...t.text(t.font.sm), color: t.colors.text },
-    chipTextActive: { color: t.colors.onAccent, fontWeight: '600' },
-    hint: { ...t.text(t.font.xs), color: t.colors.textMuted },
+    hint: { ...t.text(t.font.sm, 'bold'), color: t.colors.danger, textAlign: 'center' },
     footer: { padding: t.space.lg },
   });

@@ -6,7 +6,6 @@
     "scheme": "focus",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.focusapp.mobile"
@@ -19,7 +18,9 @@
       "expo-sqlite",
       "@react-native-community/datetimepicker",
       "expo-notifications",
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-font",
+      "expo-audio"
     ]
   }
 }

@@ -504,7 +504,8 @@ export const usePlayerStore = create<PlayerState>((set, get) => {
           }
         }
       } else {
-        const due = getDue(db, todayLocal()).slice(0, 10);
+        // one session clears the whole queue; 20 keeps it a few minutes long
+        const due = getDue(db, todayLocal()).slice(0, 20);
         for (const item of due) {
           const dq = drillQuestionFor(item.concept_id);
           if (dq) {

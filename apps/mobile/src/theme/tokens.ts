@@ -6,6 +6,21 @@ export interface ThemeInput {
   dyslexiaFont: boolean;
 }
 
+export type BodyWeight = 'regular' | 'bold';
+export type DisplayWeight = 'semibold' | 'bold' | 'extrabold';
+
+// Keys must match the fonts registered in app/_layout.tsx
+export const FONT_FAMILY = {
+  body: { regular: 'AtkinsonHyperlegible_400Regular', bold: 'AtkinsonHyperlegible_700Bold' },
+  display: {
+    semibold: 'BricolageGrotesque_600SemiBold',
+    bold: 'BricolageGrotesque_700Bold',
+    extrabold: 'BricolageGrotesque_800ExtraBold',
+  },
+} as const;
+
+type TextStyle = { fontSize: number; lineHeight: number; letterSpacing: number; fontFamily: string };
+
 export interface Theme {
   scheme: ColorScheme;
   colors: {
@@ -13,9 +28,14 @@ export interface Theme {
     surface: string;
     text: string;
     textMuted: string;
+    // foreground-safe interactive colour (links, selected borders, icons on surface)
     accent: string;
     onAccent: string;
     accentSoft: string;
+    // filled call-to-action (amber in every palette)
+    primary: string;
+    onPrimary: string;
+    primarySoft: string;
     success: string;
     successSoft: string;
     danger: string;
@@ -24,11 +44,19 @@ export interface Theme {
     border: string;
     lockedBg: string;
     overlay: string;
+    // navy header band used on Home and celebration screens
+    hero: string;
+    onHero: string;
+    heroMuted: string;
+    xp: string;
+    streak: string;
     signRed: string;
     signBlue: string;
   };
   space: { xs: 4; sm: 8; md: 12; lg: 16; xl: 24; xxl: 32 };
   radius: { card: 20; control: 12; pill: 999 };
+  corner: { option: 16; sheet: 28 };
+  shadow: { card: string; raised: string; primary: string; sheet: string };
   font: {
     xs: 13;
     sm: 15;
@@ -36,103 +64,203 @@ export interface Theme {
     lg: 22;
     xl: 28;
     xxl: 34;
-    family: string | undefined;
+    family: string;
     letterSpacing: number;
     lineHeightMultiplier: number;
   };
-  motion: { fast: 150; base: 300; slow: 800 };
-  text(size: number): {
-    fontSize: number;
-    lineHeight: number;
-    letterSpacing: number;
-    fontFamily?: string;
+  motion: {
+    fast: 120;
+    base: 240;
+    slow: 400;
+    celebrate: 1200;
+    // cubic-bezier control points for the house ease-out
+    easeOut: readonly [number, number, number, number];
+    spring: {
+      pop: { damping: number; stiffness: number; mass: number };
+      gentle: { damping: number; stiffness: number; mass: number };
+    };
   };
+  text(size: number, weight?: BodyWeight): TextStyle;
+  display(size: number, weight?: DisplayWeight): TextStyle;
 }
 
 type Palette = Theme['colors'];
 
+const SIGNS = { signRed: '#C0392B', signBlue: '#1B5FAA' };
+
+// Colours that stay the same in every theme (light, dark, high contrast).
+export const FIXED = {
+  // frames official sign images, whose pale backgrounds clash with dark cards
+  imageFrame: '#FFFFFF',
+  // toggle knob: a surface-coloured knob vanished on dark tracks
+  knob: '#FFFFFF',
+  knobShadow: '0px 1px 3px rgba(0,0,0,0.25)',
+  // faint pill on the navy hero panel
+  heroTint: 'rgba(255,255,255,0.08)',
+} as const;
+
+// Badger's character palette: he looks the same in every theme.
+export const MASCOT = {
+  outline: '#262A3D',
+  fur: '#7A7F96',
+  furDark: '#6C7189',
+  soft: '#5C6178',
+  stripe: '#3A3D52',
+  white: '#FFFFFF',
+  muzzle: '#EEF0F5',
+  toe: '#C6CAD7',
+  pink: '#F4A7B0',
+  tongue: '#F07F90',
+  mouth: '#5A1E2A',
+  amber: '#F2A516',
+  amberDark: '#C98505',
+  hivis: '#E6E9F0',
+  plateRed: '#D0312D',
+  eye: '#15161F',
+  goggleLens: '#9ED3F2',
+  goggleStrap: '#4A4F66',
+  wheel: '#3A3F57',
+} as const;
+
+// Mission-complete confetti, in the Night Drive palette.
+export const CONFETTI_COLORS = ['#F2A516', '#0F7C74', '#E8641B', '#F4F1EA', '#2FA398', '#FFD27A'] as const;
+
 const PALETTES: Record<'light' | 'dark' | 'hc-light' | 'hc-dark', Palette> = {
   light: {
-    bg: '#F7F7F5',
+    bg: '#F4F1EA',
     surface: '#FFFFFF',
-    text: '#17191C',
-    textMuted: '#565D66',
-    accent: '#2E5FD6',
-    onAccent: '#FFFFFF',
-    accentSoft: '#2E5FD614',
-    success: '#177A46',
-    successSoft: '#177A4614',
-    danger: '#C22F2F',
-    dangerSoft: '#C22F2F14',
-    warning: '#B77900',
-    border: '#E3E3DE',
-    lockedBg: '#EFEFEA',
-    overlay: 'rgba(0,0,0,0.4)',
-    signRed: '#C0392B',
-    signBlue: '#1B5FAA',
+    text: '#13203A',
+    textMuted: '#56607A',
+    accent: '#13203A',
+    onAccent: '#F4F1EA',
+    accentSoft: '#13203A14',
+    primary: '#F2A516',
+    onPrimary: '#13203A',
+    primarySoft: '#FCEBC8',
+    success: '#0F7C74',
+    successSoft: '#D9EFEC',
+    danger: '#C2410C',
+    dangerSoft: '#FBE4D8',
+    warning: '#B45309',
+    border: '#E4DFD4',
+    lockedBg: '#EDE8DD',
+    overlay: 'rgba(19,32,58,0.45)',
+    hero: '#13203A',
+    onHero: '#F4F1EA',
+    heroMuted: '#B9C1D6',
+    xp: '#F2A516',
+    streak: '#E8641B',
+    ...SIGNS,
   },
   dark: {
-    bg: '#14161A',
-    surface: '#1E2126',
-    text: '#F1F2F4',
-    textMuted: '#A8AFB9',
-    accent: '#7DA2F5',
-    onAccent: '#10131A',
-    accentSoft: '#7DA2F524',
-    success: '#4CC38A',
-    successSoft: '#4CC38A24',
-    danger: '#F17E7E',
-    dangerSoft: '#F17E7E24',
-    warning: '#E5B454',
-    border: '#2C3037',
-    lockedBg: '#23262C',
+    bg: '#0B1428',
+    surface: '#152139',
+    text: '#F4F1EA',
+    textMuted: '#B9C1D6',
+    accent: '#F2A516',
+    onAccent: '#13203A',
+    accentSoft: '#F2A51624',
+    primary: '#F2A516',
+    onPrimary: '#13203A',
+    primarySoft: '#F2A51629',
+    success: '#4FC3B5',
+    successSoft: '#4FC3B524',
+    danger: '#F08A5D',
+    dangerSoft: '#F08A5D24',
+    warning: '#F2C14E',
+    border: '#26345A',
+    lockedBg: '#1B2742',
     overlay: 'rgba(0,0,0,0.6)',
-    signRed: '#C0392B',
-    signBlue: '#1B5FAA',
+    hero: '#1B2A4D',
+    onHero: '#F4F1EA',
+    heroMuted: '#B9C1D6',
+    xp: '#F2A516',
+    streak: '#F07B3A',
+    ...SIGNS,
   },
   'hc-light': {
     bg: '#FFFFFF',
     surface: '#FFFFFF',
     text: '#000000',
-    textMuted: '#3A3F45',
-    accent: '#1D3FA8',
+    textMuted: '#2E3650',
+    accent: '#0B1530',
     onAccent: '#FFFFFF',
-    accentSoft: '#1D3FA814',
-    success: '#0E5D33',
-    successSoft: '#0E5D3314',
-    danger: '#A31D1D',
-    dangerSoft: '#A31D1D14',
-    warning: '#8A5B00',
-    border: '#55585C',
+    accentSoft: '#0B153014',
+    primary: '#F2A516',
+    onPrimary: '#000000',
+    primarySoft: '#FCEBC8',
+    success: '#0B5E57',
+    successSoft: '#0B5E5714',
+    danger: '#9A330A',
+    dangerSoft: '#9A330A14',
+    warning: '#7A3A00',
+    border: '#3A3F55',
     lockedBg: '#E8E8E8',
     overlay: 'rgba(0,0,0,0.5)',
-    signRed: '#C0392B',
-    signBlue: '#1B5FAA',
+    hero: '#0B1530',
+    onHero: '#FFFFFF',
+    heroMuted: '#D6DAE4',
+    xp: '#B45309',
+    streak: '#9A330A',
+    ...SIGNS,
   },
   'hc-dark': {
     bg: '#000000',
-    surface: '#0E1013',
+    surface: '#0B1020',
     text: '#FFFFFF',
-    textMuted: '#D6DAE0',
-    accent: '#9DB9FF',
+    textMuted: '#D6DAE4',
+    accent: '#FFC24A',
     onAccent: '#000000',
-    accentSoft: '#9DB9FF24',
-    success: '#5FD99C',
-    successSoft: '#5FD99C24',
-    danger: '#FF9C9C',
-    dangerSoft: '#FF9C9C24',
+    accentSoft: '#FFC24A24',
+    primary: '#FFC24A',
+    onPrimary: '#000000',
+    primarySoft: '#FFC24A29',
+    success: '#6FE0D2',
+    successSoft: '#6FE0D224',
+    danger: '#FFA07A',
+    dangerSoft: '#FFA07A24',
     warning: '#FFD27A',
-    border: '#9AA0A8',
-    lockedBg: '#1A1D22',
+    border: '#9AA3B8',
+    lockedBg: '#151B2B',
     overlay: 'rgba(0,0,0,0.7)',
-    signRed: '#C0392B',
-    signBlue: '#1B5FAA',
+    hero: '#0B1530',
+    onHero: '#FFFFFF',
+    heroMuted: '#D6DAE4',
+    xp: '#FFC24A',
+    streak: '#FFA07A',
+    ...SIGNS,
+  },
+};
+
+const SHADOWS: Record<ColorScheme, Theme['shadow']> = {
+  light: {
+    card: '0px 1px 2px rgba(19,32,58,0.06), 0px 8px 24px rgba(19,32,58,0.08)',
+    raised: '0px 2px 4px rgba(19,32,58,0.08), 0px 12px 32px rgba(19,32,58,0.12)',
+    primary: '0px 6px 16px rgba(242,165,22,0.35)',
+    sheet: '0px -4px 20px rgba(19,32,58,0.07)',
+  },
+  dark: {
+    card: '0px 1px 2px rgba(0,0,0,0.3), 0px 8px 24px rgba(0,0,0,0.35)',
+    raised: '0px 2px 4px rgba(0,0,0,0.35), 0px 12px 32px rgba(0,0,0,0.45)',
+    primary: '0px 6px 16px rgba(242,165,22,0.25)',
+    sheet: '0px -4px 20px rgba(0,0,0,0.35)',
   },
 };
 
 const SPACE = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 const RADIUS = { card: 20, control: 12, pill: 999 } as const;
-const MOTION = { fast: 150, base: 300, slow: 800 } as const;
+const CORNER = { option: 16, sheet: 28 } as const;
+const MOTION: Theme['motion'] = {
+  fast: 120,
+  base: 240,
+  slow: 400,
+  celebrate: 1200,
+  easeOut: [0.2, 0.8, 0.2, 1],
+  spring: {
+    pop: { damping: 12, stiffness: 260, mass: 1 },
+    gentle: { damping: 20, stiffness: 180, mass: 1 },
+  },
+};
 const FONT_SIZES = { xs: 13, sm: 15, md: 17, lg: 22, xl: 28, xxl: 34 } as const;
 
 function paletteKey(input: ThemeInput): keyof typeof PALETTES {
@@ -143,24 +271,42 @@ function paletteKey(input: ThemeInput): keyof typeof PALETTES {
 function buildTheme(input: ThemeInput): Theme {
   const colors = PALETTES[paletteKey(input)];
   const letterSpacing = input.dyslexiaFont ? 0.5 : 0;
-  const lineHeightMultiplier = input.dyslexiaFont ? 1.5 : 1.3;
-  const family = undefined;
+  const lineHeightMultiplier = input.dyslexiaFont ? 1.5 : 1.35;
+  // headings stay tighter than body copy; dyslexia mode opens them up too
+  const displayLineHeight = input.dyslexiaFont ? 1.35 : 1.15;
 
   return {
     scheme: input.scheme,
     colors,
     space: SPACE,
     radius: RADIUS,
-    font: { ...FONT_SIZES, family, letterSpacing, lineHeightMultiplier },
+    corner: CORNER,
+    // soft shadows vanish against high-contrast backgrounds: outline instead
+    shadow: input.highContrast
+      ? {
+          card: `0px 0px 0px 2px ${colors.border}`,
+          raised: `0px 0px 0px 2px ${colors.border}`,
+          primary: `0px 0px 0px 2px ${colors.text}`,
+          sheet: `0px -2px 0px 0px ${colors.border}`,
+        }
+      : SHADOWS[input.scheme],
+    font: { ...FONT_SIZES, family: FONT_FAMILY.body.regular, letterSpacing, lineHeightMultiplier },
     motion: MOTION,
-    text(size: number) {
-      const result: { fontSize: number; lineHeight: number; letterSpacing: number; fontFamily?: string } = {
+    text(size: number, weight: BodyWeight = 'regular') {
+      return {
         fontSize: size,
         lineHeight: Math.round(size * lineHeightMultiplier),
         letterSpacing,
+        fontFamily: FONT_FAMILY.body[weight],
       };
-      if (family !== undefined) result.fontFamily = family;
-      return result;
+    },
+    display(size: number, weight: DisplayWeight = 'bold') {
+      return {
+        fontSize: size,
+        lineHeight: Math.round(size * displayLineHeight),
+        letterSpacing: input.dyslexiaFont ? 0.3 : -0.2,
+        fontFamily: FONT_FAMILY.display[weight],
+      };
     },
   };
 }

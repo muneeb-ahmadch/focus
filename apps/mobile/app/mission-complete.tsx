@@ -1,18 +1,24 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { Badger } from "@/components/Badger";
 import { MasteryBar } from "@/components/MasteryBar";
+import { Confetti, CountUp, Flicker, RiseIn } from "@/components/motion";
 import { PrimaryButton } from "@/components/PrimaryButton";
+import { getMission } from "@/content";
 import { getDb } from "@/db";
+import { haptics } from "@/lib/haptics";
 import { getMeta } from "@/db/repo/meta";
 import { requestPermissionOnce } from "@/notifications/scheduler";
 import { usePlayerStore } from "@/stores/playerStore";
 import { type Theme } from "@/theme/tokens";
-import { useThemedStyles } from "@/theme/useTheme";
+import { useTheme, useThemedStyles } from "@/theme/useTheme";
 
 export default function MissionCompleteRoute() {
   const styles = useThemedStyles(makeStyles);
+  const t = useTheme();
   const params = useLocalSearchParams<{
     missionId?: string;
     score?: string;
@@ -35,6 +41,7 @@ export default function MissionCompleteRoute() {
   const newReviews = Number(params.newReviews ?? 0);
   const missed = (params.missed ?? "").split(",").filter(Boolean);
   const xp = Number(params.xp ?? 0);
+  const missionTitle = params.missionId ? getMission(params.missionId)?.title : undefined;
 
   const navGuardRef = useRef(false);
   const guardedNav = (fn: () => void) => {
@@ -51,6 +58,10 @@ export default function MissionCompleteRoute() {
   const onContinue = () => guardedNav(() => router.replace("/(tabs)"));
 
   useEffect(() => {
+    haptics.celebrate();
+  }, []);
+
+  useEffect(() => {
     const db = getDb();
     if (getMeta(db, "notif_asked") !== "1") {
       const timer = setTimeout(() => {
@@ -63,28 +74,37 @@ export default function MissionCompleteRoute() {
 
   return (
     <SafeAreaView style={styles.screen}>
-      <View style={styles.body}>
-        <Text style={styles.title}>Mission complete</Text>
-
-        <View style={styles.ring}>
-          <Text style={styles.ringScore}>{Math.round(score * 5)}/5</Text>
-          <Text style={styles.ringLabel}>{repaired ? "→ Repaired ✓" : "checkpoint"}</Text>
+      <ScrollView contentContainerStyle={styles.body}>
+        <View style={styles.hero}>
+          <Badger mood="cheer" size={170} />
+        </View>
+        <View style={styles.titleBlock}>
+          <Text style={styles.title}>Mission complete!</Text>
+          {missionTitle ? <Text style={styles.subtitle}>{missionTitle}</Text> : null}
         </View>
 
-        {xp > 0 ? <Text style={styles.xpLine}>⚡ +{xp} XP</Text> : null}
+        <View style={styles.tiles}>
+          <RiseIn delay={150} style={styles.tile}>
+            <Ionicons name="flash" size={24} color={t.colors.xp} />
+            <CountUp value={xp} style={styles.tileValue} />
+            <Text style={styles.tileLabel}>XP earned</Text>
+          </RiseIn>
+          <RiseIn delay={250} style={styles.tile}>
+            <Ionicons name="checkmark-circle" size={24} color={t.colors.success} />
+            <Text style={styles.tileValue}>{Math.round(score * 5)}/5</Text>
+            <Text style={styles.tileLabel}>{repaired ? "Repaired" : "Checkpoint"}</Text>
+          </RiseIn>
+          <RiseIn delay={350} style={styles.tile}>
+            <Flicker size={24} color={t.colors.streak} />
+            <Text style={styles.tileValue}>{milestone ?? streak}</Text>
+            <Text style={styles.tileLabel}>{milestone !== null ? "day milestone!" : "day streak"}</Text>
+          </RiseIn>
+        </View>
 
-        {milestone !== null ? (
-          <View style={styles.milestone}>
-            <Text style={styles.milestoneText}>🔥 {milestone}-day streak!</Text>
-          </View>
-        ) : (
-          <Text style={styles.streakLine}>🔥 {streak}-day streak</Text>
-        )}
-
-        <View style={styles.masteryBlock}>
+        <RiseIn delay={450} style={styles.masteryBlock}>
           <Text style={styles.masteryLabel}>Route mastery</Text>
           <MasteryBar value={masteryAfter} animateFrom={masteryBefore} />
-        </View>
+        </RiseIn>
 
         {newReviews > 0 ? (
           <Text style={styles.reviewLine}>
@@ -95,7 +115,7 @@ export default function MissionCompleteRoute() {
               : `${newReviews} item${newReviews === 1 ? "" : "s"} added to review`}
           </Text>
         ) : null}
-      </View>
+      </ScrollView>
 
       {newReviews > 0 ? (
         <View style={styles.actions}>
@@ -103,40 +123,37 @@ export default function MissionCompleteRoute() {
           <PrimaryButton title="Later" variant="secondary" onPress={onLater} />
         </View>
       ) : (
-        <PrimaryButton title="Continue" onPress={onContinue} />
+        <View style={styles.actions}>
+          <PrimaryButton title="Continue" onPress={onContinue} />
+        </View>
       )}
+      <Confetti />
     </SafeAreaView>
   );
 }
 
 const makeStyles = (t: Theme) =>
   StyleSheet.create({
-    screen: { flex: 1, backgroundColor: t.colors.bg, padding: t.space.xl },
-    actions: { gap: t.space.sm },
-    body: { flex: 1, alignItems: "center", justifyContent: "center", gap: t.space.lg },
-    title: { ...t.text(t.font.xl), fontWeight: "700", color: t.colors.text },
-    ring: {
-      width: 140,
-      height: 140,
-      borderRadius: t.radius.pill,
-      borderWidth: 10,
-      borderColor: t.colors.success,
-      backgroundColor: t.colors.surface,
+    screen: { flex: 1, backgroundColor: t.colors.bg },
+    body: { flexGrow: 1, justifyContent: "center", padding: t.space.xl, gap: t.space.xl },
+    hero: { alignItems: "center" },
+    titleBlock: { alignItems: "center", gap: t.space.xs },
+    title: { ...t.display(t.font.xxl, "extrabold"), color: t.colors.text, textAlign: "center" },
+    subtitle: { ...t.text(t.font.md), color: t.colors.textMuted, textAlign: "center" },
+    tiles: { flexDirection: "row", gap: t.space.sm },
+    tile: {
+      flex: 1,
       alignItems: "center",
-      justifyContent: "center",
+      gap: 2,
+      paddingVertical: t.space.md,
+      backgroundColor: t.colors.surface,
+      borderRadius: t.radius.card,
+      boxShadow: t.shadow.card,
     },
-    ringScore: { ...t.text(t.font.xxl), fontWeight: "700", color: t.colors.text },
-    ringLabel: { ...t.text(t.font.xs), color: t.colors.textMuted },
-    milestone: {
-      backgroundColor: t.colors.warning,
-      borderRadius: t.radius.pill,
-      paddingHorizontal: t.space.lg,
-      paddingVertical: t.space.sm,
-    },
-    milestoneText: { color: t.colors.onAccent, ...t.text(t.font.md), fontWeight: "700" },
-    streakLine: { ...t.text(t.font.md), color: t.colors.text },
-    xpLine: { ...t.text(t.font.md), fontWeight: "700", color: t.colors.accent },
-    masteryBlock: { alignSelf: "stretch", gap: t.space.sm },
-    masteryLabel: { ...t.text(t.font.sm), fontWeight: "600", color: t.colors.text },
-    reviewLine: { ...t.text(t.font.sm), color: t.colors.textMuted },
+    tileValue: { ...t.display(t.font.lg, "extrabold"), color: t.colors.text },
+    tileLabel: { ...t.text(t.font.xs), color: t.colors.textMuted, textAlign: "center" },
+    masteryBlock: { gap: t.space.sm },
+    masteryLabel: { ...t.text(t.font.sm, "bold"), color: t.colors.text },
+    reviewLine: { ...t.text(t.font.sm), color: t.colors.textMuted, textAlign: "center" },
+    actions: { gap: t.space.sm, paddingHorizontal: t.space.xl, paddingBottom: t.space.lg },
   });

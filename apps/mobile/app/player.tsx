@@ -1,7 +1,9 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Badger } from '@/components/Badger';
 import { PlayerScreen } from '@/components/player/PlayerScreen';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { getMission, ROUTES } from '@/content';
@@ -82,9 +84,10 @@ export default function PlayerRoute() {
         style={styles.close}
         accessibilityLabel="Close"
       >
-        <Text style={styles.closeText}>✕</Text>
+        <Ionicons name="close" size={28} color={styles.closeText.color} />
       </Pressable>
       <View style={styles.body}>
+        <Badger pose="drive" size={170} />
         <Text style={styles.routeLabel}>{routeTitle}</Text>
         <Text style={styles.title}>{mission.title}</Text>
         <View style={styles.metaRow}>
@@ -133,15 +136,20 @@ const makeStyles = (t: Theme) =>
       paddingHorizontal: t.space.xl,
       gap: t.space.md,
     },
-    routeLabel: { ...t.text(t.font.sm), fontWeight: '600', color: t.colors.accent },
-    title: { ...t.text(t.font.xxl), fontWeight: '700', color: t.colors.text, textAlign: 'center' },
+    routeLabel: {
+      ...t.text(t.font.xs, 'bold'),
+      color: t.colors.textMuted,
+      letterSpacing: 1,
+      textTransform: 'uppercase',
+      marginTop: t.space.sm,
+    },
+    title: { ...t.display(t.font.xxl, 'bold'), color: t.colors.text, textAlign: 'center' },
     metaRow: { flexDirection: 'row', gap: t.space.sm, marginTop: t.space.xs },
     metaChip: {
       ...t.text(t.font.xs),
       color: t.colors.textMuted,
       backgroundColor: t.colors.surface,
-      borderWidth: 1,
-      borderColor: t.colors.border,
+      boxShadow: t.shadow.card,
       borderRadius: t.radius.pill,
       paddingHorizontal: t.space.md,
       paddingVertical: t.space.xs,

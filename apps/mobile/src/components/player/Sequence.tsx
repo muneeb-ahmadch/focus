@@ -64,9 +64,9 @@ export function Sequence(props: {
 const makeStyles = (t: Theme) =>
   StyleSheet.create({
     card: { gap: t.space.lg },
-    title: { ...t.text(t.font.lg), fontWeight: '700', color: t.colors.text },
+    title: { ...t.display(t.font.lg, 'bold'), color: t.colors.text },
     promptRow: { flexDirection: 'row', alignItems: 'center', gap: t.space.sm },
-    prompt: { flex: 1, ...t.text(t.font.md), fontWeight: '600', color: t.colors.text },
+    prompt: { flex: 1, ...t.text(t.font.md, 'bold'), color: t.colors.text },
     list: { gap: t.space.sm },
     row: {
       flexDirection: 'row',
@@ -99,7 +99,7 @@ const makeStyles = (t: Theme) =>
       justifyContent: 'center',
     },
     chipFilled: { backgroundColor: t.colors.accent, borderColor: t.colors.accent },
-    chipText: { ...t.text(t.font.sm), fontWeight: '700', color: t.colors.textMuted },
+    chipText: { ...t.text(t.font.sm, 'bold'), color: t.colors.textMuted },
     chipTextFilled: { color: t.colors.onAccent },
     text: { flex: 1, ...t.text(t.font.sm), color: t.colors.text },
   });
