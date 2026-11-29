@@ -15,7 +15,12 @@ const h = vi.hoisted(() => ({ db: null as unknown, speak: vi.fn(), stop: vi.fn()
 
 vi.mock('@/db', () => ({ getDb: () => h.db as Db, initDb: async () => h.db as Db }));
 vi.mock('expo-router', () => ({ router: { replace: () => {}, back: () => {}, push: () => {} } }));
-vi.mock('@/lib/speech', () => ({ speak: h.speak, stopSpeech: h.stop, initNarrationVoice: async () => {} }));
+vi.mock('@/lib/speech', () => ({
+  speak: h.speak,
+  stopSpeech: h.stop,
+  initNarrationVoice: async () => {},
+  getNarrationVoice: () => ({ identifier: 'com.apple.voice.compact.en-GB.Daniel', name: 'Daniel', tier: 'basic' }),
+}));
 vi.mock('react-native-safe-area-context', () => ({
   SafeAreaView: ({ children }: { children?: ReactNode }) => <>{children}</>,
 }));
@@ -60,5 +65,10 @@ describe('AudioSettings', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Hear a sample' }));
     expect(h.speak).toHaveBeenCalledTimes(1);
     expect(h.speak.mock.calls[0][0].length).toBeGreaterThan(0);
+  });
+
+  it('names the voice in use', () => {
+    render(<AudioSettingsScreen />);
+    expect(screen.getByText('Voice: Daniel (basic)')).toBeTruthy();
   });
 });

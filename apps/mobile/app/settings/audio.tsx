@@ -1,10 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useEffect } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { SettingRow } from '@/components/SettingRow';
-import { speak, stopSpeech } from '@/lib/speech';
+import { getNarrationVoice, initNarrationVoice, speak, stopSpeech } from '@/lib/speech';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { type Theme } from '@/theme/tokens';
 import { useTheme, useThemedStyles } from '@/theme/useTheme';
@@ -17,7 +17,17 @@ export default function AudioSettingsScreen() {
   const autoPlayAudio = useSettingsStore((s) => s.autoPlayAudio);
   const setSetting = useSettingsStore((s) => s.setSetting);
 
-  useEffect(() => () => stopSpeech(), []);
+  const [voice, setVoice] = useState(getNarrationVoice);
+
+  useEffect(() => {
+    // re-scan: the learner may have just downloaded a better voice in iOS Settings
+    let live = true;
+    void initNarrationVoice().then(() => live && setVoice(getNarrationVoice()));
+    return () => {
+      live = false;
+      stopSpeech();
+    };
+  }, []);
 
   return (
     <SafeAreaView style={styles.screen} edges={['bottom']}>
@@ -41,9 +51,27 @@ export default function AudioSettingsScreen() {
             </View>
             <Text style={styles.sampleTitle}>UK English voice</Text>
           </View>
+          {voice ? (
+            <Text style={styles.voiceName}>
+              Voice: {voice.name.replace(/\s*\((Enhanced|Premium)\)/, '')}
+              {voice.tier === 'basic' ? ' (basic)' : ` (${voice.tier === 'premium' ? 'Premium' : 'Enhanced'})`}
+            </Text>
+          ) : null}
           <Text style={styles.sampleQuote}>“{SAMPLE}”</Text>
           <PrimaryButton title="Hear a sample" variant="secondary" onPress={() => speak(SAMPLE)} />
         </View>
+
+        {Platform.OS === 'ios' && voice?.tier !== 'premium' ? (
+          <View style={styles.tipCard}>
+            <Text style={styles.tipTitle}>Want a more natural voice?</Text>
+            <Text style={styles.tipBody}>
+              Your iPhone can download free, human-sounding voices. Open Settings, then
+              Accessibility, then Spoken Content (or Read &amp; Speak), then Voices, then English.
+              Pick a UK voice marked Premium or Enhanced and download it. Come back here and Focus
+              will use it.
+            </Text>
+          </View>
+        ) : null}
       </ScrollView>
     </SafeAreaView>
   );
@@ -72,4 +100,15 @@ const makeStyles = (t: Theme) =>
     },
     sampleTitle: { ...t.text(t.font.md, 'bold'), color: t.colors.text },
     sampleQuote: { ...t.text(t.font.sm), color: t.colors.textMuted, fontStyle: 'italic' },
+    voiceName: { ...t.text(t.font.sm, 'bold'), color: t.colors.text },
+    tipCard: {
+      backgroundColor: t.colors.surface,
+      borderRadius: t.radius.card,
+      padding: t.space.lg,
+      gap: t.space.sm,
+      borderLeftWidth: 4,
+      borderLeftColor: t.colors.accent,
+    },
+    tipTitle: { ...t.text(t.font.md, 'bold'), color: t.colors.text },
+    tipBody: { ...t.text(t.font.sm), color: t.colors.textMuted },
   });
