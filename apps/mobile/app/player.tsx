@@ -32,9 +32,17 @@ export default function PlayerRoute() {
   // A mount that names a mission owns the player: a session left active in the
   // store (rehab/drill/other mission abandoned without the exit confirm) must
   // not render under this URL. Abandon it (mission resume is persisted) and
-  // fall through to the requested mission's intro.
+  // fall through to the requested mission's intro. Checked once, at mount: a
+  // session this screen starts itself (CheckpointFailed's "Fix these now"
+  // drill) renders under the old params until the replace lands, and must not
+  // be mistaken for a leftover.
+  const [leftoverAttempt] = useState(() => {
+    const s = usePlayerStore.getState();
+    const leftover = s.active && !!missionId && !(s.mode === 'mission' && s.missionId === missionId);
+    return leftover ? s.attemptId : undefined;
+  });
   const hijacked = usePlayerStore(
-    (s) => s.active && !!missionId && !(s.mode === 'mission' && s.missionId === missionId),
+    (s) => s.active && leftoverAttempt !== undefined && s.attemptId === leftoverAttempt,
   );
   useEffect(() => {
     if (hijacked) usePlayerStore.getState().abandon();

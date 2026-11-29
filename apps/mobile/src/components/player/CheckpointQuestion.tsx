@@ -5,6 +5,7 @@ import { FIXED, type Theme } from '@/theme/tokens';
 import { useThemedStyles } from '@/theme/useTheme';
 import { AnswerOptions } from './AnswerOptions';
 import { AudioButton } from './AudioButton';
+import { SignView } from './SignView';
 
 export function CheckpointQuestion(props: {
   question: PlayerQuestion;
@@ -30,6 +31,12 @@ export function CheckpointQuestion(props: {
           />
         </View>
       ) : null}
+      {props.question.sign ? <SignView {...props.question.sign} /> : null}
+      {props.question.scene ? (
+        <View style={styles.scene}>
+          <Text style={styles.sceneText}>{props.question.scene}</Text>
+        </View>
+      ) : null}
       <View style={styles.promptRow}>
         <Text style={styles.prompt}>{props.question.prompt}</Text>
         <AudioButton text={props.question.prompt} />
@@ -48,6 +55,14 @@ export function CheckpointQuestion(props: {
 const makeStyles = (t: Theme) =>
   StyleSheet.create({
     card: { gap: t.space.lg },
+    scene: {
+      backgroundColor: t.colors.surface,
+      borderRadius: t.radius.card,
+      padding: t.space.lg,
+      borderLeftWidth: 4,
+      borderLeftColor: t.colors.accent,
+    },
+    sceneText: { ...t.text(t.font.md), color: t.colors.text, fontStyle: 'italic' },
     heading: {
       ...t.text(t.font.xs, 'bold'),
       color: t.colors.textMuted,
