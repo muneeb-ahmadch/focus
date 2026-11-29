@@ -143,7 +143,7 @@
     {
       "conceptId": "c.firstaid.aed",
       "misconceptionId": "m.firstaid.aed-trained-only",
-      "repairNote": "Anyone can use a public AED. It gives spoken and visual instructions.",
+      "repairNote": "Anyone can use a public AED. It gives you clear instructions.",
       "sourceRef": "DVSA-DES-s16",
       "wrongBelief": "Only trained first aiders are allowed to use a defibrillator."
     },
@@ -157,16 +157,16 @@
     {
       "conceptId": "c.firstaid.bleeding",
       "misconceptionId": "m.firstaid.let-it-bleed",
-      "repairNote": "Apply firm pressure over the wound to slow the bleeding.",
+      "repairNote": "If nothing is stuck in the wound, press firmly on it to slow the bleeding.",
       "sourceRef": "HC-annex7",
       "wrongBelief": "A bleeding wound should be left to bleed for a while to clean it."
     },
     {
       "conceptId": "c.firstaid.dont-move",
       "misconceptionId": "m.firstaid.move-to-comfort",
-      "repairNote": "Don't move a casualty unless they're in further danger. They may have injuries you can't see.",
+      "repairNote": "Don't move an injured person from their vehicle unless they're in further danger. They may have injuries you can't see.",
       "sourceRef": "HC-annex7",
-      "wrongBelief": "An injured person should be moved into a more comfortable position."
+      "wrongBelief": "An injured person should be taken out of their car so they're more comfortable."
     },
     {
       "conceptId": "c.firstaid.helmet",
@@ -178,7 +178,7 @@
     {
       "conceptId": "c.firstaid.danger-first",
       "misconceptionId": "m.firstaid.rush-in",
-      "repairNote": "Check for danger first. If you're hurt too, nobody gets help.",
+      "repairNote": "Check for danger first. If you're hurt too, there are two casualties.",
       "sourceRef": "HC-annex7",
       "wrongBelief": "At a crash, the most important thing is reaching the casualty as fast as you can."
     },
@@ -722,6 +722,13 @@
       "wrongBelief": "You can stay in an outside lane until the countdown markers, then move across."
     },
     {
+      "conceptId": "c.motorway.emergency-area-rejoin",
+      "misconceptionId": "m.motorway.emergency-area-own-gap",
+      "repairNote": "You must use the emergency phone first and follow the operator's advice. A lane may need to be closed for you.",
+      "sourceRef": "HC-278",
+      "wrongBelief": "To leave an emergency area, just wait for a gap in the traffic and pull out."
+    },
+    {
       "conceptId": "c.motorway.variable-limits",
       "misconceptionId": "m.motorway.gantry-limit-advisory",
       "repairNote": "A limit in a red ring is mandatory, and it's often enforced by cameras.",
@@ -759,8 +766,8 @@
     {
       "conceptId": "c.motorway.emergency-phone",
       "misconceptionId": "m.motorway.mobile-traces-you",
-      "repairNote": "An emergency phone tells them exactly where you are. On a mobile, give the number on the nearest marker post.",
-      "sourceRef": "HC-283",
+      "repairNote": "An emergency phone lets the emergency services find you easily. On a mobile, give the numbers and letters on the nearest marker post.",
+      "sourceRef": "HC-277",
       "wrongBelief": "Calling from a mobile is just as good — the emergency services can always trace you."
     },
     {
@@ -815,14 +822,14 @@
     {
       "conceptId": "c.motorway.rejoin-build-speed",
       "misconceptionId": "m.motorway.shoulder-rejoin",
-      "repairNote": "Build up speed on the hard shoulder first, then signal and merge into a safe gap. Watch for vehicles stopped ahead.",
+      "repairNote": "Build up speed on the hard shoulder, signal, then move into a safe gap. Watch for vehicles or debris ahead.",
       "sourceRef": "HC-278",
-      "wrongBelief": "Once your car is fixed, pull straight out and build up speed in the left-hand lane."
+      "wrongBelief": "When you leave the hard shoulder, pull straight out and build up speed in the left-hand lane."
     },
     {
       "conceptId": "c.motorway.live-lane-stop",
       "misconceptionId": "m.motorway.stand-behind-car",
-      "repairNote": "Hazard lights on. Get well clear only if it's safe — otherwise stay in, seatbelt on, and call 999.",
+      "repairNote": "Keep your hazard lights on. If you can't get out safely, stay in with your seatbelt on and call 999.",
       "sourceRef": "HC-277",
       "wrongBelief": "If you break down in a live lane, stand behind your car to warn other traffic."
     },
@@ -850,7 +857,7 @@
     {
       "conceptId": "c.motorway.wait-away",
       "misconceptionId": "m.motorway.wait-in-car",
-      "repairNote": "Wait well away from the carriageway and hard shoulder — behind the barrier if there is one.",
+      "repairNote": "Wait well away from your car and the traffic, behind the barrier if there is one. Don't go back to the car, even if it's cold.",
       "sourceRef": "HC-277",
       "wrongBelief": "After breaking down on the hard shoulder, the safest place to wait is in your car."
     },
@@ -7760,7 +7767,7 @@
           "title": "Smart motorways & red X"
         },
         {
-          "estimatedMinutes": 7,
+          "estimatedMinutes": 8,
           "missionId": "r5-m4",
           "reviewStatus": "draft",
           "routeId": "route-5",
@@ -7769,7 +7776,7 @@
               "conceptId": "c.motorway.puncture-no-repair",
               "id": "r5-m4-s1",
               "question": {
-                "explanation": "Traffic passes the hard shoulder at 70 mph, a metre or two away. Don't try even a simple repair there.",
+                "explanation": "A hard shoulder is very close to high-speed traffic. Never try repairs on a motorway, not even a quick wheel change.",
                 "options": [
                   {
                     "correct": false,
@@ -7785,12 +7792,12 @@
                   {
                     "correct": true,
                     "id": "c",
-                    "text": "Get clear of the car and phone for help"
+                    "text": "Get out on the left, away from the car, and call for help"
                   }
                 ],
                 "prompt": "What should you do?"
               },
-              "scene": "You get a puncture on the motorway and stop safely on the hard shoulder. There's a spare wheel in the boot and you know how to fit it.",
+              "scene": "You get a puncture on the motorway and stop on the hard shoulder. There's a spare wheel in the boot and you know how to fit it.",
               "sourceRef": "HC-277",
               "type": "scene_decision"
             },
@@ -7802,58 +7809,58 @@
                 "i3",
                 "i4"
               ],
-              "explanation": "Left doors keep you out of the traffic. Once you're clear of the car, stay clear of it.",
+              "explanation": "Stop with room to get out on the left, and only get out if it's safe. Once out, keep well away from your car and the traffic.",
               "id": "r5-m4-s2",
               "items": [
                 {
                   "id": "i1",
-                  "text": "Pull onto the hard shoulder and stop as far left as you can"
+                  "text": "Move into the left lane, then into an emergency area or onto the hard shoulder"
                 },
                 {
                   "id": "i2",
-                  "text": "Switch on your hazard warning lights"
+                  "text": "Stop far left, just past an emergency phone if you can, and switch on hazard lights"
                 },
                 {
                   "id": "i3",
-                  "text": "Get everyone out through the left-hand doors"
+                  "text": "If it's safe, get everyone out on the side away from the traffic"
                 },
                 {
                   "id": "i4",
-                  "text": "Wait behind the barrier, well away from the traffic"
+                  "text": "Get behind a barrier if there is one, well away from your car, and call for help"
                 }
               ],
-              "prompt": "Your car is failing and you can't reach an exit or services. Put what you do in order.",
+              "prompt": "Your car develops a problem on the motorway and you can't reach an exit or services. Put what you do in order.",
               "sourceRef": "HC-277",
-              "title": "Breaking down on a motorway",
+              "title": "Go left, get safe, get help",
               "type": "sequence"
             },
             {
-              "body": "An emergency roadside phone tells the control centre exactly where you are. Arrows on the marker posts point you to the nearest one.",
+              "body": "If you've stopped near an emergency phone, use it. If not, call 999 and ask for the police, or press your car's SOS button.",
               "conceptId": "c.motorway.emergency-phone",
               "id": "r5-m4-s3",
               "question": {
-                "explanation": "If you do use a mobile, read the location number off the nearest marker post so help can find you.",
+                "explanation": "The emergency phone lets them find you easily. On a mobile, give the numbers and letters on the nearest marker post.",
                 "options": [
                   {
                     "correct": true,
                     "id": "a",
-                    "text": "It lets the emergency services find you easily"
+                    "text": "Use the emergency phone"
                   },
                   {
                     "correct": false,
                     "id": "b",
                     "misconceptionId": "m.motorway.mobile-traces-you",
-                    "text": "It doesn't matter — they can always trace a mobile"
+                    "text": "Use your mobile — they can always trace where you are"
                   },
                   {
                     "correct": false,
                     "id": "c",
-                    "text": "It puts you through to a local garage"
+                    "text": "Wave down another driver to call for you"
                   }
                 ],
-                "prompt": "Why is an emergency roadside phone better than your mobile?"
+                "prompt": "You've stopped on the hard shoulder right next to an emergency phone. How should you call for help?"
               },
-              "sourceRef": "HC-283",
+              "sourceRef": "HC-277",
               "title": "Emergency phone or mobile?",
               "type": "rule_card"
             },
@@ -7861,7 +7868,7 @@
               "conceptId": "c.motorway.face-traffic",
               "id": "r5-m4-s4",
               "question": {
-                "explanation": "Facing the traffic, you see a lorry coming and can brace for its draught, which could knock you off balance.",
+                "explanation": "Facing the traffic, you can see vehicles or debris coming, and be ready for a lorry's draught, which could knock you off balance.",
                 "options": [
                   {
                     "correct": false,
@@ -7877,12 +7884,12 @@
                   {
                     "correct": false,
                     "id": "c",
-                    "text": "Towards your car, so you can watch it"
+                    "text": "It doesn't matter which way you face"
                   }
                 ],
                 "prompt": "Which way should you face?"
               },
-              "scene": "You're using an emergency phone beside the hard shoulder. Lorries are thundering past just a few metres away.",
+              "scene": "You're using an emergency phone beside the hard shoulder. Lorries are passing at speed just a few metres away.",
               "sourceRef": "HC-277",
               "type": "hazard_cue"
             },
@@ -7890,13 +7897,13 @@
               "conceptId": "c.motorway.wait-away",
               "id": "r5-m4-s5",
               "question": {
-                "explanation": "Vehicles do crash into cars on the hard shoulder. Being well clear of it, and of the traffic, is what keeps you safe.",
+                "explanation": "If traffic hits your car, it could be pushed into you. Don't go back to it, even if it's cold, dark or raining. Watch for drops or uneven ground.",
                 "options": [
                   {
                     "correct": false,
                     "id": "a",
                     "misconceptionId": "m.motorway.wait-in-car",
-                    "text": "In the car with your seatbelt on — it's warmer"
+                    "text": "Back in the car with your seatbelt on — it's warmer"
                   },
                   {
                     "correct": false,
@@ -7906,7 +7913,7 @@
                   {
                     "correct": true,
                     "id": "c",
-                    "text": "Well away from the carriageway, behind the barrier"
+                    "text": "Well away from your car and the traffic, behind a barrier if there is one"
                   }
                 ],
                 "prompt": "Where's the safest place to wait?"
@@ -7916,11 +7923,11 @@
               "type": "scene_decision"
             },
             {
-              "body": "Hazard lights on. Get out and well clear only if it's safe — otherwise stay in with your seatbelt on and call 999. Never stand near the car.",
+              "body": "If you can't get out and well away from the car safely, stay in it. Keep your seatbelt and hazard lights on.",
               "conceptId": "c.motorway.live-lane-stop",
               "id": "r5-m4-s6",
               "question": {
-                "explanation": "Hazard lights warn traffic behind. Don't try repairs, and don't put anything on the carriageway to warn others.",
+                "explanation": "Call 999 and ask for the police, or press your car's SOS button and ask for the police. Never use a warning triangle on a motorway.",
                 "options": [
                   {
                     "correct": false,
@@ -7931,25 +7938,55 @@
                   {
                     "correct": true,
                     "id": "b",
-                    "text": "Switch on your hazard warning lights"
+                    "text": "Stay in with your seatbelt on and call 999"
                   },
                   {
                     "correct": false,
                     "id": "c",
-                    "text": "Try to fix the fault quickly"
+                    "text": "Put a warning triangle on the road behind the car"
                   }
                 ],
-                "prompt": "You break down and can't get onto the hard shoulder. What should you do?"
+                "prompt": "You break down in a live lane and can't get out safely. What should you do?"
               },
               "sourceRef": "HC-277",
-              "title": "Stopped in a live lane",
+              "title": "Stuck in a live lane",
+              "type": "rule_card"
+            },
+            {
+              "body": "Before you rejoin the motorway from an emergency area, you must use its emergency phone. The operator tells you how to rejoin safely.",
+              "conceptId": "c.motorway.emergency-area-rejoin",
+              "id": "r5-m4-s7",
+              "question": {
+                "explanation": "Sometimes a lane has to be closed before you can pull out safely, so wait for the operator's go-ahead.",
+                "options": [
+                  {
+                    "correct": true,
+                    "id": "a",
+                    "text": "Call on the emergency phone and do what the operator says"
+                  },
+                  {
+                    "correct": false,
+                    "id": "b",
+                    "misconceptionId": "m.motorway.emergency-area-own-gap",
+                    "text": "Wait for a gap in the traffic, then pull straight out"
+                  },
+                  {
+                    "correct": false,
+                    "id": "c",
+                    "text": "Flash your headlights so drivers let you out"
+                  }
+                ],
+                "prompt": "You've stopped in an emergency area. What must you do before you rejoin the motorway?"
+              },
+              "sourceRef": "HC-278",
+              "title": "Leaving an emergency area",
               "type": "rule_card"
             },
             {
               "conceptId": "c.motorway.rejoin-build-speed",
-              "id": "r5-m4-s7",
+              "id": "r5-m4-s8",
               "question": {
-                "explanation": "Pulling out slowly into 70 mph traffic forces drivers to brake hard. Get up to speed first.",
+                "explanation": "Don't make traffic in the left lane change speed or swerve to let you in. Get up to speed first.",
                 "options": [
                   {
                     "correct": false,
@@ -7968,20 +8005,17 @@
                     "text": "Build up speed on the hard shoulder, then move into a safe gap"
                   }
                 ],
-                "prompt": "Your car's been repaired on the hard shoulder. How should you rejoin the motorway?"
+                "prompt": "You're ready to rejoin the motorway after stopping on the hard shoulder. How should you do it?"
               },
-              "repairNote": "Build up speed on the hard shoulder first, then signal and merge into a safe gap. Watch for vehicles stopped ahead of you.",
+              "repairNote": "Build up speed on the hard shoulder, signal, then move into a safe gap. Watch for vehicles or debris on the hard shoulder ahead.",
               "sourceRef": "HC-278",
               "type": "misconception",
-              "wrongBelief": "Once your car is fixed, pull straight out and build up speed in the left-hand lane."
+              "wrongBelief": "When you leave the hard shoulder, pull straight out and build up speed in the left-hand lane."
             },
             {
               "conceptId": "c.checkpoint",
-              "id": "r5-m4-s8",
+              "id": "r5-m4-s9",
               "questions": [
-                {
-                  "bankRef": "c.motorway.puncture-no-repair"
-                },
                 {
                   "bankRef": "c.motorway.emergency-phone"
                 },
@@ -7990,6 +8024,9 @@
                 },
                 {
                   "bankRef": "c.motorway.wait-away"
+                },
+                {
+                  "bankRef": "c.motorway.live-lane-stop"
                 },
                 {
                   "bankRef": "c.motorway.rejoin-build-speed"
@@ -10706,7 +10743,7 @@
               "conceptId": "c.firstaid.danger-first",
               "id": "r7-m6-s1",
               "question": {
-                "explanation": "If you get hurt too, there are two casualties and no helper. Make the scene safe before you go in.",
+                "explanation": "Check for danger first: switch on your hazard lights and warn other traffic. If you get hurt too, there are two casualties.",
                 "options": [
                   {
                     "correct": false,
@@ -10722,7 +10759,7 @@
                   {
                     "correct": false,
                     "id": "c",
-                    "text": "Drag them onto the pavement"
+                    "text": "Start CPR straight away"
                   }
                 ],
                 "prompt": "What should you do first?"
@@ -10739,7 +10776,7 @@
                 "i3",
                 "i4"
               ],
-              "explanation": "Then C: if they're not breathing normally, start chest compressions.",
+              "explanation": "No response? Check the airway first. Not breathing normally? Start CPR. C is Circulation: if they respond and are breathing, check for bleeding.",
               "id": "r7-m6-s2",
               "items": [
                 {
@@ -10759,23 +10796,23 @@
                   "text": "Breathing — check it's normal"
                 }
               ],
-              "prompt": "Put the first checks on an unconscious casualty in order.",
+              "prompt": "Put the first checks on a casualty in order.",
               "sourceRef": "HC-annex7",
               "title": "DR ABC",
               "type": "sequence"
             },
             {
-              "body": "Don't move a casualty unless they're in further danger, such as from traffic or fire. They may have injuries you can't see.",
+              "body": "Don't move an injured person out of their vehicle unless they're in further danger, such as from traffic or fire. They may have injuries you can't see.",
               "conceptId": "c.firstaid.dont-move",
               "id": "r7-m6-s3",
               "question": {
-                "explanation": "Moving someone with a neck or back injury can make it much worse.",
+                "explanation": "Moving an injured person when you don't need to could make their injuries worse.",
                 "options": [
                   {
                     "correct": false,
                     "id": "a",
                     "misconceptionId": "m.firstaid.move-to-comfort",
-                    "text": "Yes — straight away, into a more comfortable position"
+                    "text": "Yes — get them somewhere more comfortable"
                   },
                   {
                     "correct": false,
@@ -10785,40 +10822,40 @@
                   {
                     "correct": true,
                     "id": "c",
-                    "text": "Only if they're in further danger"
+                    "text": "No — not unless they're in further danger"
                   }
                 ],
-                "prompt": "The casualty you're helping is unconscious but breathing. Should you move them?"
+                "prompt": "An injured driver is still in their car. There's no fire and no danger from traffic. Should you get them out?"
               },
               "sourceRef": "HC-annex7",
               "title": "Leave them where they are",
               "type": "rule_card"
             },
             {
-              "body": "Leave an injured motorcyclist's helmet on unless it's essential to remove it — for example, to keep their airway open.",
+              "body": "Leave an injured motorcyclist's helmet on unless it's essential to remove it.",
               "conceptId": "c.firstaid.helmet",
               "id": "r7-m6-s4",
               "question": {
-                "explanation": "Pulling off a helmet can move the head and neck. Leave it to the paramedics unless there's no other way.",
+                "explanation": "Any movement that isn't needed could make their injuries worse. That's why the helmet stays on unless removing it is essential.",
                 "options": [
                   {
                     "correct": true,
                     "id": "a",
-                    "text": "Only when it's essential"
+                    "text": "Leave it on unless taking it off is essential"
                   },
                   {
                     "correct": false,
                     "id": "b",
                     "misconceptionId": "m.firstaid.remove-helmet",
-                    "text": "Straight away, to help them breathe"
+                    "text": "Take it off straight away so they can breathe"
                   },
                   {
                     "correct": false,
                     "id": "c",
-                    "text": "Once they've been moved to the kerb"
+                    "text": "Take it off once they've been moved to the kerb"
                   }
                 ],
-                "prompt": "A motorcyclist is injured after a crash. When should their helmet be removed?"
+                "prompt": "An injured rider is lying in the road with their helmet on. What should you do about the helmet?"
               },
               "sourceRef": "HC-annex7",
               "title": "A rider's helmet",
@@ -10830,13 +10867,13 @@
                 "label": "Adult CPR"
               },
               "b": {
-                "body": "One hand may be enough. Press 4–5 cm, at the same rate.",
+                "body": "One hand may be enough. Don't press as far: about 4–5 cm.",
                 "label": "Child CPR"
               },
               "conceptId": "c.firstaid.cpr-depth",
               "id": "r7-m6-s5",
               "question": {
-                "explanation": "Compressions must be hard and fast to keep blood moving. Don't stop unless they start breathing or help takes over.",
+                "explanation": "Press hard and fast to keep their blood moving. Keep going until they breathe normally, a healthcare professional takes over or the AED tells you to stop.",
                 "options": [
                   {
                     "correct": false,
@@ -10847,7 +10884,7 @@
                   {
                     "correct": true,
                     "id": "b",
-                    "text": "5 to 6 centimetres"
+                    "text": "About 5–6 cm"
                   },
                   {
                     "correct": false,
@@ -10861,7 +10898,7 @@
               "type": "contrast"
             },
             {
-              "body": "Anyone can use a public defibrillator (AED). It talks you through every step, and the 999 operator can tell you where the nearest one is.",
+              "body": "Anyone can use a public defibrillator (AED). It gives you clear instructions, and the 999 operator can tell you where the nearest one is.",
               "conceptId": "c.firstaid.aed",
               "id": "r7-m6-s6",
               "question": {
@@ -10894,7 +10931,7 @@
               "conceptId": "c.firstaid.bleeding",
               "id": "r7-m6-s7",
               "question": {
-                "explanation": "Firm pressure slows the bleeding. Protect yourself from their blood if you can, and keep the pressure on until help arrives.",
+                "explanation": "Protect yourself from their blood if you can. Press firmly to slow the bleeding, then tie a pad over the wound with a bandage or cloth.",
                 "options": [
                   {
                     "correct": false,
@@ -10910,12 +10947,12 @@
                   {
                     "correct": true,
                     "id": "c",
-                    "text": "Apply firm pressure over the wound"
+                    "text": "Press firmly on the wound"
                   }
                 ],
-                "prompt": "How could you help?"
+                "prompt": "What should you do?"
               },
-              "scene": "A pedestrian has a deep cut to their leg and is bleeding heavily. The leg isn't broken and there's nothing in the wound.",
+              "scene": "A cyclist has a deep cut on their arm and it's bleeding badly. You can't see anything stuck in the wound.",
               "sourceRef": "HC-annex7",
               "type": "scene_decision"
             },
@@ -10923,12 +10960,12 @@
               "conceptId": "c.firstaid.shock",
               "id": "r7-m6-s8",
               "question": {
-                "explanation": "Shock can be serious and isn't always obvious. Stay with them and watch for changes until help arrives.",
+                "explanation": "Someone in shock may have injuries you can't see. Call 999, then stay with them and reassure them until help arrives.",
                 "options": [
                   {
                     "correct": true,
                     "id": "a",
-                    "text": "Reassure them confidently and keep them warm"
+                    "text": "Keep them warm and reassure them"
                   },
                   {
                     "correct": false,
@@ -10942,7 +10979,7 @@
                     "text": "Walk them around to calm them down"
                   }
                 ],
-                "prompt": "A driver seems to be in shock after a crash. How can you help?"
+                "prompt": "A driver is in shock after a crash. What's the best way to help?"
               },
               "repairNote": "Keep them warm and reassure them. Don't give them anything to eat or drink.",
               "sourceRef": "HC-annex7",
