@@ -11,18 +11,19 @@ import Animated, {
 import { BENNY_ART, type BennyArt } from '@/mascot/art';
 import { useMotion } from '@/theme/useMotion';
 
-// Benny the Badger. The artwork is the hand-drawn character sheet, cut into
-// one transparent PNG per pose (scripts/benny/cut.py), so he looks exactly
-// like the sheet in every theme.
-export type BadgerMood = 'happy' | 'cheer' | 'think' | 'oops' | 'hero';
+// Benny the Badger. Each pose is a transparent PNG cut from the character
+// sheet or from single-pose art drawn to match it (scripts/benny/cut.py), so
+// he looks the same in every theme.
+export type BadgerMood = 'happy' | 'cheer' | 'think' | 'oops' | 'hero' | 'lookout';
 export type BadgerPose = 'stand' | 'drive';
 
 const ART_FOR_MOOD: Record<BadgerMood, BennyArt> = {
   happy: 'thumbsUp', // warning triangle + thumbs up
   cheer: 'quizMaster', // clipboard + rosette: correct answers, mission complete
-  think: 'hazardSpotter', // binoculars: looking ahead
-  oops: 'thumbsUp', // no "oops" art yet: a kind thumbs-up keeps stress down
+  think: 'thinking', // paw on chin: repair intros
+  oops: 'oops', // sheepish head-scratch: wrong answers, failed checkpoint
   hero: 'roadHero', // flexing: streaks and motivation
+  lookout: 'hazardSpotter', // binoculars: looking ahead to the test
 };
 
 // Standing art is drawn about 1.2× taller than `size`; the car is wide, so it

@@ -89,7 +89,7 @@ export default function ProgressScreen() {
             </>
           ) : (
             <View style={styles.lockedRow}>
-              <Badger mood="think" size={76} />
+              <Badger mood="lookout" size={76} />
               <View style={styles.lockedInfo}>
                 <Text style={styles.cardLabel}>Readiness</Text>
                 <Text style={styles.lockedLine}>

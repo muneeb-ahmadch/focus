@@ -1,6 +1,9 @@
-"""Cut Benny the Badger's poses out of the character sheet.
+"""Cut Benny the Badger's poses out of the character sheet and single-pose art.
 
-Usage: python3 scripts/benny/cut.py path/to/benny-sheet.png
+Usage: python3 scripts/benny/cut.py path/to/benny-sheet.png [path/to/pose-dir]
+
+The pose dir holds one picture per extra pose (see POSE_FILES), each a single
+Benny on a white background.
 
 Each pose is cropped from a rough region of the sheet (fractions of its size,
 chosen to leave out the text labels), the white background that touches the
@@ -29,11 +32,20 @@ REGIONS = {
     "hazardSpotter": ("hazard-spotter", 0.68, 0.665, 1.00, 0.905),
 }
 
-# White gaps the outline closes off (under the car, between legs), as sheet pixels.
+# key -> (file name in the pose dir, output file name)
+POSE_FILES = {
+    "oops": ("oops.png", "oops"),
+    "thinking": ("thinking.png", "thinking"),
+}
+
+# White gaps the outline closes off (under the car, between legs), in the
+# source picture's pixels (the sheet, or the pose's own file).
 HOLES = {
     "car": [(300, 297)],
     "roadHero": [(544, 1386)],
     "hazardSpotter": [(910, 1386)],
+    "oops": [(462, 952)],
+    "thinking": [(481, 964)],
 }
 
 WHITE_TOLERANCE = 40  # how far from pure white still counts as background
@@ -92,13 +104,19 @@ def cut(sheet: Image.Image, box: tuple[float, float, float, float], holes: list[
 
 
 def main() -> None:
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         raise SystemExit(__doc__)
     sheet = Image.open(sys.argv[1])
+    pose_dir = Path(sys.argv[2]) if len(sys.argv) == 3 else None
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     sizes: dict[str, tuple[str, int, int]] = {}
     for key, (name, *box) in REGIONS.items():
         img = cut(sheet, tuple(box), HOLES.get(key, []))
+        img.save(OUT_DIR / f"{name}.png", optimize=True)
+        sizes[key] = (name, img.width, img.height)
+        print(f"{name}.png  {img.width}x{img.height}")
+    for key, (src, name) in POSE_FILES.items() if pose_dir else ():
+        img = cut(Image.open(pose_dir / src), (0, 0, 1, 1), HOLES.get(key, []))
         img.save(OUT_DIR / f"{name}.png", optimize=True)
         sizes[key] = (name, img.width, img.height)
         print(f"{name}.png  {img.width}x{img.height}")
