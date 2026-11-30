@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";
+import { useEffect } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -11,8 +12,10 @@ import { PrimaryButton } from "@/components/PrimaryButton";
 import { getRouteMissions, ROUTES } from "@/content";
 import { getDb } from "@/db";
 import { getMissionState } from "@/db/repo/missions";
+import { openAutoOffer } from "@/lib/premiumOffer";
 import { buildStats, testDateLine } from "@/lib/stats";
 import { usePlayerStore } from "@/stores/playerStore";
+import { usePremiumStore } from "@/stores/premiumStore";
 import { FIXED, type Theme } from "@/theme/tokens";
 import { useTheme, useThemedStyles } from "@/theme/useTheme";
 import type { PlanItem, ReadinessComponentKey } from "@focus/engine";
@@ -81,9 +84,19 @@ function resolveMissionByRoute(
   return byRoute;
 }
 
+// Home is the first screen of a launch: offers due since last time (a 7-day
+// streak, the test getting close) get one look per launch, after Home settles
+let offeredThisLaunch = false;
+
 export default function HomeScreen() {
   const styles = useThemedStyles(makeStyles);
   const t = useTheme();
+  const isPremium = usePremiumStore((s) => s.isPremium);
+  useEffect(() => {
+    if (offeredThisLaunch) return undefined;
+    offeredThisLaunch = true;
+    return openAutoOffer(getDb(), usePremiumStore.getState().isPremium, 1200);
+  }, []);
   const { data } = useQuery({
     queryKey: ["home"],
     queryFn: () => {
@@ -254,13 +267,17 @@ export default function HomeScreen() {
               <Text style={styles.tipText}>{biggestLever(stats.readiness.components)}</Text>
             </View>
             <Pressable
-              onPress={() => router.push("/readiness")}
+              onPress={() =>
+                isPremium
+                  ? router.push("/readiness")
+                  : router.push({ pathname: "/premium", params: { trigger: "readiness" } })
+              }
               accessibilityRole="button"
-              accessibilityLabel="See readiness breakdown"
+              accessibilityLabel={isPremium ? "See readiness breakdown" : "See your exact readiness score"}
               hitSlop={8}
               style={styles.breakdownLink}
             >
-              <Text style={styles.listLinkText}>See breakdown</Text>
+              <Text style={styles.listLinkText}>{isPremium ? "See breakdown" : "See your exact score"}</Text>
               <Ionicons name="chevron-forward" size={16} color={t.colors.accent} />
             </Pressable>
           </>

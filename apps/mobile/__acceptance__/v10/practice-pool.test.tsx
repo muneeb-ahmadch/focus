@@ -17,6 +17,7 @@ import { snoozeItem, upsertMiss } from '@/db/repo/reviews';
 import { getPracticePool, getPracticeTopics, getWeakConceptIds } from '@/lib/practicePool';
 import { getMockPool } from '@/lib/mockPool';
 import { usePlayerStore } from '@/stores/playerStore';
+import { usePremiumStore } from '@/stores/premiumStore';
 
 const START_MS = 1_780_000_000_000;
 
@@ -62,6 +63,7 @@ beforeEach(() => {
   h.nowMs = START_MS;
   h.push.mockClear();
   h.back.mockClear();
+  usePremiumStore.setState({ isPremium: true });
   h.params = {};
   usePlayerStore.setState(usePlayerStore.getInitialState());
 });

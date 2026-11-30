@@ -11,12 +11,14 @@ import { getRouteMissions, ROUTES } from "@/content";
 import { getDb } from "@/db";
 import { getMissionState, type MissionState } from "@/db/repo/missions";
 import { getRouteState } from "@/db/repo/routes";
+import { canOpenMission } from "@/lib/premium";
+import { usePremiumStore } from "@/stores/premiumStore";
 import { type Theme } from "@/theme/tokens";
 import { useTheme, useThemedStyles } from "@/theme/useTheme";
 import { useMotion } from "@/theme/useMotion";
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
-type NodeKind = "done" | "retry" | "current" | "locked";
+type NodeKind = "done" | "retry" | "current" | "locked" | "premium";
 
 // Missions sit as stops along a winding road, zig-zagging down the screen.
 const X_PATTERN = [0.5, 0.27, 0.73, 0.3, 0.7, 0.5, 0.27, 0.73];
@@ -75,6 +77,7 @@ export default function RouteOverviewScreen() {
   // first frame uses the window estimate; onLayout then gives the exact width
   const width = measured || Math.max(window.width - t.space.lg * 2, 320);
   const { routeId } = useLocalSearchParams<{ routeId: string }>();
+  const isPremium = usePremiumStore((s) => s.isPremium);
   const route = ROUTES.find((r) => r.routeId === routeId);
   const { data } = useQuery({
     queryKey: ["route", routeId],
@@ -114,6 +117,7 @@ export default function RouteOverviewScreen() {
 
   const nodeFor = (state: MissionState | undefined, i: number): { kind: NodeKind; locked: boolean } => {
     const status = state?.status ?? "not_started";
+    if (!canOpenMission(isPremium, routeId!, i)) return { kind: "premium", locked: true };
     if (status === "completed") return { kind: "done", locked: false };
     if (status === "failed_checkpoint") return { kind: "retry", locked: false };
     if (i === firstIncomplete) return { kind: "current", locked: false };
@@ -124,6 +128,7 @@ export default function RouteOverviewScreen() {
     retry: { bg: t.colors.danger, fg: t.colors.surface, icon: "refresh" },
     current: { bg: t.colors.primary, fg: t.colors.onPrimary, icon: "play" },
     locked: { bg: t.colors.lockedBg, fg: t.colors.textMuted, icon: "lock-closed" },
+    premium: { bg: t.colors.lockedBg, fg: t.colors.accent, icon: "star" },
   };
   const points = data.missions.map((_, i) => ({
     x: (X_PATTERN[i % X_PATTERN.length] ?? 0.5) * width,
@@ -194,6 +199,10 @@ export default function RouteOverviewScreen() {
                   ) : null}
                   <Pressable
                     onPress={() => {
+                      if (node.kind === "premium") {
+                        router.push({ pathname: "/premium", params: { trigger: "locked_mission" } });
+                        return;
+                      }
                       if (node.locked) {
                         Alert.alert("Locked", `Finish Mission ${firstIncomplete + 1} first`);
                         return;
@@ -204,7 +213,9 @@ export default function RouteOverviewScreen() {
                       });
                     }}
                     accessibilityRole="button"
-                    accessibilityLabel={`Mission ${i + 1}, ${mission.title}`}
+                    accessibilityLabel={`Mission ${i + 1}, ${mission.title}${
+                      node.kind === "premium" ? ", part of Focus Lifetime" : ""
+                    }`}
                     style={[
                       styles.node,
                       {

@@ -13,6 +13,7 @@ import { TabScreen } from "@/components/TabScreen";
 import { getDb } from "@/db";
 import { getActivity } from "@/db/repo/activity";
 import { buildStats, testDateLine } from "@/lib/stats";
+import { usePremiumStore } from "@/stores/premiumStore";
 import { type Theme } from "@/theme/tokens";
 import { useTheme, useThemedStyles } from "@/theme/useTheme";
 
@@ -30,6 +31,7 @@ const plural = (n: number, word: string) => ` ${word}${n === 1 ? "" : "s"}`;
 
 export default function ProgressScreen() {
   const styles = useThemedStyles(makeStyles);
+  const isPremium = usePremiumStore((s) => s.isPremium);
   const t = useTheme();
   const { data } = useQuery({
     queryKey: ["progress"],
@@ -50,6 +52,11 @@ export default function ProgressScreen() {
   if (!data) return <View style={styles.screen} />;
   const { stats, totals } = data;
   const { score, band, provisional } = stats.readiness;
+  const breakdownLabel = isPremium ? "See breakdown" : "See your exact score";
+  const openBreakdown = () =>
+    isPremium
+      ? router.push("/readiness")
+      : router.push({ pathname: "/premium", params: { trigger: "readiness" } });
 
   // number and unit share one text node so a total never reads as a bare score
   const totalRows: { icon: IconName; color: string; bg: string; value: number; suffix: string; caption: string }[] = [
@@ -67,7 +74,7 @@ export default function ProgressScreen() {
           {score !== null && band !== null ? (
             <>
               <View style={styles.readinessRow}>
-                <ReadinessRing score={score} band={band} />
+                <ReadinessRing score={score} band={band} hideScore={!isPremium} />
                 <View style={styles.readinessInfo}>
                   <Text style={styles.cardLabel}>Readiness</Text>
                   <View style={styles.bandRow}>
@@ -78,12 +85,12 @@ export default function ProgressScreen() {
                 </View>
               </View>
               <Pressable
-                onPress={() => router.push("/readiness")}
+                onPress={openBreakdown}
                 accessibilityRole="button"
-                accessibilityLabel="See breakdown"
+                accessibilityLabel={breakdownLabel}
                 style={styles.linkRow}
               >
-                <Text style={styles.linkText}>See breakdown</Text>
+                <Text style={styles.linkText}>{breakdownLabel}</Text>
                 <Ionicons name="chevron-forward" size={18} color={t.colors.accent} />
               </Pressable>
             </>

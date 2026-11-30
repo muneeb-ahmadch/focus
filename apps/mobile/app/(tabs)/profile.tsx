@@ -1,14 +1,22 @@
 import { Ionicons } from "@expo/vector-icons";
 import Constants from "expo-constants";
 import { router } from "expo-router";
-import type { ComponentProps } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useState, type ComponentProps } from "react";
+import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
 import { TabScreen } from "@/components/TabScreen";
+import { usePremiumStore } from "@/stores/premiumStore";
 import { type Theme } from "@/theme/tokens";
 import { useThemedStyles, useTheme } from "@/theme/useTheme";
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
-type Row = { label: string; hint: string; icon: IconName; route: string; danger?: boolean };
+type Row = {
+  label: string;
+  hint: string;
+  icon: IconName;
+  route?: string;
+  onPress?: () => void;
+  danger?: boolean;
+};
 
 const SECTIONS: { title: string; rows: Row[] }[] = [
   {
@@ -41,10 +49,49 @@ export default function ProfileScreen() {
   const styles = useThemedStyles(makeStyles);
   const t = useTheme();
   const version = Constants.expoConfig?.version ?? "";
+  const isPremium = usePremiumStore((s) => s.isPremium);
+  const preview = usePremiumStore((s) => s.providerKind === "preview");
+  const [restoring, setRestoring] = useState(false);
+
+  const onRestore = async () => {
+    if (restoring) return;
+    setRestoring(true);
+    const result = await usePremiumStore.getState().restore();
+    setRestoring(false);
+    if (result === "restored") Alert.alert("Restored", "Focus Lifetime is unlocked on this phone.");
+    else if (result === "nothing") Alert.alert("Nothing to restore", "We couldn't find an earlier purchase on this account.");
+    else
+      Alert.alert(
+        "Couldn't restore",
+        preview
+          ? "Restoring only works in the installed app, not in Expo Go."
+          : "Couldn't reach the store. Check your connection and try again.",
+      );
+  };
+
+  const lifetime: { title: string; rows: Row[] } = {
+    title: "Focus Lifetime",
+    rows: isPremium
+      ? [{ label: "Unlocked", hint: "Every route, unlimited mocks, full readiness", icon: "star" }]
+      : [
+          {
+            label: "Unlock everything",
+            hint: "All routes, unlimited mocks, exact readiness",
+            icon: "star",
+            route: "/premium?trigger=profile",
+          },
+          {
+            label: restoring ? "Checking…" : "Restore purchase",
+            hint: "Bought Focus before? Get it back here",
+            icon: "refresh",
+            onPress: () => void onRestore(),
+          },
+        ],
+  };
 
   return (
     <TabScreen title="Profile">
-      {SECTIONS.map((section) => (
+      {[lifetime, ...SECTIONS].map((section) => (
         <View key={section.title} style={styles.section}>
           <Text style={styles.sectionTitle}>{section.title}</Text>
           <View style={styles.group}>
@@ -61,8 +108,12 @@ export default function ProfileScreen() {
                     i === 0 && styles.rowFirst,
                     i === section.rows.length - 1 && styles.rowLast,
                   ]}
-                  accessibilityRole="button"
-                  onPress={() => router.push(row.route)}
+                  accessibilityRole={row.route || row.onPress ? "button" : "text"}
+                  disabled={!row.route && !row.onPress}
+                  onPress={() => {
+                    if (row.onPress) row.onPress();
+                    else if (row.route) router.push(row.route);
+                  }}
                 >
                   <View
                     style={[
@@ -76,11 +127,13 @@ export default function ProfileScreen() {
                     <Text style={[styles.rowLabel, row.danger && styles.dangerLabel]}>{row.label}</Text>
                     <Text style={styles.rowHint}>{row.hint}</Text>
                   </View>
-                  <Ionicons
-                    name="chevron-forward"
-                    size={20}
-                    color={row.danger ? t.colors.danger : t.colors.textMuted}
-                  />
+                  {row.route ? (
+                    <Ionicons
+                      name="chevron-forward"
+                      size={20}
+                      color={row.danger ? t.colors.danger : t.colors.textMuted}
+                    />
+                  ) : null}
                 </Pressable>
               );
             })}

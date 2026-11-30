@@ -1,5 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "@tanstack/react-query";
+import { router } from "expo-router";
+import { useEffect } from "react";
 import type { ComponentProps } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -10,6 +12,7 @@ import { RiseIn } from "@/components/motion";
 import { ReadinessRing } from "@/components/ReadinessRing";
 import { getDb } from "@/db";
 import { buildStats } from "@/lib/stats";
+import { usePremiumStore } from "@/stores/premiumStore";
 import { type Theme } from "@/theme/tokens";
 import { useTheme, useThemedStyles } from "@/theme/useTheme";
 
@@ -45,12 +48,16 @@ const COMPONENT_ICON: Record<ReadinessComponentKey, IconName> = {
 export default function ReadinessBreakdownScreen() {
   const styles = useThemedStyles(makeStyles);
   const t = useTheme();
+  const isPremium = usePremiumStore((s) => s.isPremium);
   const { data: stats } = useQuery({
     queryKey: ["readiness-breakdown"],
     queryFn: () => buildStats(getDb()),
   });
+  useEffect(() => {
+    if (!isPremium) router.replace({ pathname: "/premium", params: { trigger: "readiness" } });
+  }, [isPremium]);
 
-  if (!stats) return <View style={styles.screen} />;
+  if (!stats || !isPremium) return <View style={styles.screen} />;
 
   const { score, band, provisional, components } = stats.readiness;
 

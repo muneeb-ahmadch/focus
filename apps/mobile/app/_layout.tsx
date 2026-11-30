@@ -16,6 +16,7 @@ import { bootAnalytics } from "@/lib/analytics";
 import { queryClient } from "@/lib/queryClient";
 import { initNarrationVoice } from "@/lib/speech";
 import { rescheduleAll } from "@/notifications/scheduler";
+import { usePremiumStore } from "@/stores/premiumStore";
 import { useSettingsStore } from "@/stores/settingsStore";
 import { useTheme } from "@/theme/useTheme";
 
@@ -67,6 +68,14 @@ function Gate() {
         name="practice/mini-mock"
         options={{ headerShown: false, gestureEnabled: false }}
       />
+      <Stack.Screen
+        name="premium"
+        options={{ headerShown: false, presentation: "modal" }}
+      />
+      <Stack.Screen
+        name="premium-success"
+        options={{ headerShown: false, presentation: "modal", gestureEnabled: false }}
+      />
       <Stack.Screen name="review-queue" options={{ title: "Review queue" }} />
       <Stack.Screen name="readiness" options={{ title: "Readiness" }} />
       <Stack.Screen
@@ -112,6 +121,8 @@ export default function RootLayout() {
       .then(() => {
         if (cancelled) return;
         useSettingsStore.getState().hydrate();
+        usePremiumStore.getState().hydrate();
+        void usePremiumStore.getState().connect();
         bootAnalytics();
         setReady(true); // open + migrate + sync route content + settings before first render
       })
