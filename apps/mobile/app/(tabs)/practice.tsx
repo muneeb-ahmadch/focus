@@ -5,6 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { PressableScale, RiseIn } from '@/components/motion';
 import { TabScreen } from '@/components/TabScreen';
 import { haptics } from '@/lib/haptics';
+import { usePremiumStore } from '@/stores/premiumStore';
 import { type Theme } from '@/theme/tokens';
 import { useTheme, useThemedStyles } from '@/theme/useTheme';
 
@@ -16,11 +17,16 @@ interface Tile {
   icon: IconName;
   tint: 'success' | 'accent' | 'danger';
   onPress: () => void;
+  paid?: boolean;
 }
+
+// the question bank is part of Focus Lifetime; fixing your own weak areas stays free
+const openPaywall = () => router.push({ pathname: '/premium', params: { trigger: 'practice' } });
 
 export default function PracticeHubScreen() {
   const styles = useThemedStyles(makeStyles);
   const t = useTheme();
+  const isPremium = usePremiumStore((s) => s.isPremium);
   const tints = {
     success: { fg: t.colors.success, bg: t.colors.successSoft },
     accent: { fg: t.colors.accent, bg: t.colors.accentSoft },
@@ -33,6 +39,7 @@ export default function PracticeHubScreen() {
       sublabel: 'Practice one concept family at a time',
       icon: 'layers',
       tint: 'accent',
+      paid: true,
       onPress: () => router.push({ pathname: '/practice/config', params: { kind: 'topic' } }),
     },
     {
@@ -40,6 +47,7 @@ export default function PracticeHubScreen() {
       sublabel: 'Practice questions from one route',
       icon: 'map',
       tint: 'success',
+      paid: true,
       onPress: () => router.push({ pathname: '/practice/config', params: { kind: 'route' } }),
     },
     {
@@ -60,13 +68,14 @@ export default function PracticeHubScreen() {
           accessibilityLabel="Mini mock"
           onPress={() => {
             haptics.tap();
-            router.push('/practice/mini-mock');
+            if (isPremium) router.push('/practice/mini-mock');
+            else openPaywall();
           }}
         >
           <View style={styles.featuredText}>
             <View style={styles.chip}>
-              <Ionicons name="stopwatch" size={14} color={t.colors.onPrimary} />
-              <Text style={styles.chipText}>Timed</Text>
+              <Ionicons name={isPremium ? 'stopwatch' : 'star'} size={14} color={t.colors.onPrimary} />
+              <Text style={styles.chipText}>{isPremium ? 'Timed' : 'Focus Lifetime'}</Text>
             </View>
             <Text style={styles.featuredTitle}>Mini mock</Text>
             <Text style={styles.featuredSub}>10 questions, timed, pass mark 9</Text>
@@ -86,7 +95,8 @@ export default function PracticeHubScreen() {
             accessibilityLabel={tile.title}
             onPress={() => {
               haptics.tap();
-              tile.onPress();
+              if (tile.paid && !isPremium) openPaywall();
+              else tile.onPress();
             }}
           >
             <View style={[styles.iconCircle, { backgroundColor: tints[tile.tint].bg }]}>
@@ -96,7 +106,11 @@ export default function PracticeHubScreen() {
               <Text style={styles.tileTitle}>{tile.title}</Text>
               <Text style={styles.tileSublabel}>{tile.sublabel}</Text>
             </View>
-            <Ionicons name="chevron-forward" size={20} color={t.colors.textMuted} />
+            <Ionicons
+              name={tile.paid && !isPremium ? 'star' : 'chevron-forward'}
+              size={20}
+              color={tile.paid && !isPremium ? t.colors.accent : t.colors.textMuted}
+            />
           </PressableScale>
         </RiseIn>
       ))}

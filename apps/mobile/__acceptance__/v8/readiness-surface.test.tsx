@@ -16,6 +16,7 @@ import { migrate } from '@/db/migrations';
 import { finishAttempt, recordAnswer, startAttempt } from '@/db/repo/attempts';
 import { createProfile } from '@/db/repo/profile';
 import { openTestDb } from '@/db/testing/adapter.node';
+import { usePremiumStore } from '@/stores/premiumStore';
 
 const START_MS = 1_780_000_000_000;
 
@@ -56,6 +57,8 @@ beforeEach(() => {
   h.nowMs = START_MS;
   h.push.mockClear();
   createProfile(db, { testDate: '2026-09-01', dailyMinutesTarget: 10 });
+  // these surfaces are the paid readiness view; the free view is pinned in paywall.test.tsx
+  usePremiumStore.setState({ isPremium: true });
 });
 
 afterEach(() => {

@@ -11,8 +11,10 @@ import { getMission } from "@/content";
 import { getDb } from "@/db";
 import { haptics } from "@/lib/haptics";
 import { getMeta } from "@/db/repo/meta";
+import { openAutoOffer } from "@/lib/premiumOffer";
 import { requestPermissionOnce } from "@/notifications/scheduler";
 import { usePlayerStore } from "@/stores/playerStore";
+import { usePremiumStore } from "@/stores/premiumStore";
 import { type Theme } from "@/theme/tokens";
 import { useTheme, useThemedStyles } from "@/theme/useTheme";
 
@@ -54,8 +56,14 @@ export default function MissionCompleteRoute() {
       usePlayerStore.getState().startDrill(missed);
       router.replace("/player");
     });
-  const onLater = () => guardedNav(() => router.replace("/(tabs)"));
-  const onContinue = () => guardedNav(() => router.replace("/(tabs)"));
+  // finishing Route 1 or reaching a 7-day streak happens here: offer once, on the way home
+  const goHome = () =>
+    guardedNav(() => {
+      router.replace("/(tabs)");
+      openAutoOffer(getDb(), usePremiumStore.getState().isPremium, 400);
+    });
+  const onLater = goHome;
+  const onContinue = goHome;
 
   useEffect(() => {
     haptics.celebrate();

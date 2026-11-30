@@ -6,10 +6,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Badger } from '@/components/Badger';
 import { PlayerScreen } from '@/components/player/PlayerScreen';
 import { PrimaryButton } from '@/components/PrimaryButton';
-import { getMission, ROUTES } from '@/content';
+import { getMission, getRouteMissions, ROUTES } from '@/content';
 import { getDb } from '@/db';
 import { getMissionState } from '@/db/repo/missions';
+import { canOpenMission } from '@/lib/premium';
 import { usePlayerStore, type ResumePayload } from '@/stores/playerStore';
+import { usePremiumStore } from '@/stores/premiumStore';
 import { parseResumePayload } from '@/stores/resumePayload';
 import { type Theme } from '@/theme/tokens';
 import { useThemedStyles } from '@/theme/useTheme';
@@ -21,6 +23,7 @@ export default function PlayerRoute() {
   const startMission = usePlayerStore((s) => s.startMission);
   const startDrill = usePlayerStore((s) => s.startDrill);
   const [started, setStarted] = useState(false);
+  const isPremium = usePremiumStore((s) => s.isPremium);
 
   const isDrill = params.mode === 'drill';
   useEffect(() => {
@@ -76,6 +79,10 @@ export default function PlayerRoute() {
   if (isDrill || started || !mission) return <View style={styles.blank} />;
 
   const routeTitle = ROUTES.find((r) => r.routeId === mission.routeId)?.title ?? '';
+  const missionIndex = getRouteMissions(mission.routeId).findIndex(
+    (m) => m.missionId === mission.missionId,
+  );
+  const locked = !canOpenMission(isPremium, mission.routeId, missionIndex);
   const teachSteps = mission.steps.filter((s) => s.type !== 'checkpoint');
   const conceptCount = new Set(teachSteps.map((s) => s.conceptId)).size;
 
@@ -108,13 +115,22 @@ export default function PlayerRoute() {
           </Text>
         </View>
         <Text style={styles.explainer}>
-          {resume
-            ? 'You left part-way through — pick up right where you stopped.'
-            : 'Work through the cards, then pass a 5-question checkpoint to complete the mission.'}
+          {locked
+            ? 'This mission is part of Focus Lifetime. Unlock it to keep going on this route.'
+            : resume
+              ? 'You left part-way through — pick up right where you stopped.'
+              : 'Work through the cards, then pass a 5-question checkpoint to complete the mission.'}
         </Text>
       </View>
       <View style={styles.footer}>
-        {resume ? (
+        {locked ? (
+          <PrimaryButton
+            title="Unlock Focus Lifetime"
+            onPress={() =>
+              router.push({ pathname: '/premium', params: { trigger: 'locked_mission' } })
+            }
+          />
+        ) : resume ? (
           <>
             <PrimaryButton title="Resume mission" onPress={() => begin(resume)} />
             <PrimaryButton title="Start over" variant="secondary" onPress={() => begin()} />

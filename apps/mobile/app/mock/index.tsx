@@ -5,8 +5,12 @@ import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { CloseButton, IntroPanel } from '@/components/ScreenIntro';
+import { getDb } from '@/db';
+import { countMocksTaken } from '@/db/repo/premium';
+import { freeMocksLeft } from '@/lib/premium';
 import { peekDanglingMock, useMockStore } from '@/stores/mockStore';
 import { usePlayerStore } from '@/stores/playerStore';
+import { usePremiumStore } from '@/stores/premiumStore';
 import { type Theme } from '@/theme/tokens';
 import { useThemedStyles } from '@/theme/useTheme';
 
@@ -17,6 +21,7 @@ export default function MockStartScreen() {
   const [recheck, setRecheck] = useState(0);
   const [unavailable, setUnavailable] = useState(false);
   const startGuardRef = useRef(false);
+  const isPremium = usePremiumStore((s) => s.isPremium);
   const discardGuardRef = useRef(false);
 
   // every return to this screen (fresh mount OR hardware-back into a stacked
@@ -43,6 +48,11 @@ export default function MockStartScreen() {
     if (phase === 'expired' || phase === 'submitted') return null;
     return peekDanglingMock();
   }, [inSession, phase, recheck]);
+
+  const mocksLeft = useMemo(() => {
+    void recheck;
+    return freeMocksLeft(isPremium, countMocksTaken(getDb()));
+  }, [isPremium, recheck]);
 
   // no unburn on variant change: an immediate reset would let a fast
   // double-tap push a second runner; refocus (above) is the unburn point
@@ -125,11 +135,26 @@ export default function MockStartScreen() {
               { icon: 'time', label: `${MOCK_DURATION_MS / 60_000} minutes` },
               { icon: 'ribbon', label: `Pass mark ${MOCK_PASS_MARK}` },
             ]}
-            body={`Includes ${MOCK_VIDEO_COUNT} silent video questions. Answer every question in one sitting — nothing is revealed until you submit.`}
+            body={`Includes ${MOCK_VIDEO_COUNT} silent video questions. Answer every question in one sitting — nothing is revealed until you submit.${
+              mocksLeft === null
+                ? ''
+                : mocksLeft === 0
+                  ? "\n\nYou've used your 3 free mock tests."
+                  : `\n\n${mocksLeft} of 3 free mock tests left.`
+            }`}
             error={unavailable ? 'Not enough questions available yet.' : null}
           />
           <View style={styles.footer}>
-            <PrimaryButton title="Start mock" onPress={onStart} />
+            {mocksLeft === 0 ? (
+              <PrimaryButton
+                title="Unlock unlimited mocks"
+                onPress={() =>
+                  router.push({ pathname: '/premium', params: { trigger: 'mock_limit' } })
+                }
+              />
+            ) : (
+              <PrimaryButton title="Start mock" onPress={onStart} />
+            )}
           </View>
         </>
       )}
