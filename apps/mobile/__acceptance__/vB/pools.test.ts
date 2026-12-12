@@ -9,6 +9,23 @@ import { BANK } from '@/content/bank';
 import { getMockPool, MOCK_BLUEPRINT } from '@/lib/mockPool';
 import { getPracticePool, getPracticeTopics } from '@/lib/practicePool';
 
+const DVSA_TOPICS = [
+  'Alertness',
+  'Attitude',
+  'Road and traffic signs',
+  'Hazard awareness',
+  'Safety margins',
+  'Vehicle handling',
+  'Rules of the road',
+  'Motorway rules',
+  'Vulnerable road users',
+  'Other types of vehicle',
+  'Safety and your vehicle',
+  'Essential documents',
+  'Incidents, accidents and emergencies',
+  'Vehicle loading',
+];
+
 function lcg(seed: number): () => number {
   let s = seed >>> 0;
   return () => {
@@ -72,13 +89,21 @@ describe('mock pool derives from the bank', () => {
 });
 
 describe('practice pool derives from the bank', () => {
-  it('excludes video questions and carries the topic-map slug as its topic', () => {
+  it('excludes video questions and groups by the DVSA topic, not the conceptId family', () => {
     const pool = getPracticePool();
     const videoItems = new Set(BANK.questions.filter((q) => q.clipId).map((q) => q.item));
     expect(pool.some((q) => videoItems.has(q.id))).toBe(false);
+    const labelBySlug = new Map(getPracticeTopics().map((t) => [t.topic, t.label]));
+    const bankByItem = new Map(BANK.questions.map((q) => [q.item, q]));
     for (const q of pool) {
-      expect(q.topic).toBe(q.conceptId.split('.')[1]);
+      const label = labelBySlug.get(q.topic);
+      if (label) expect(bankByItem.get(q.id)!.topic).toBe(label);
     }
+    // the fixture files Vehicle handling under the `hazard` concept family
+    const handling = pool.filter((q) => q.topic === 'vehicle-handling');
+    expect(handling.length).toBeGreaterThan(0);
+    expect(handling.every((q) => q.conceptId.startsWith('c.hazard.'))).toBe(true);
+    expect(pool.some((q) => q.topic === 'hazard')).toBe(false);
     // every non-video bank question is present
     expect(pool.length).toBe(BANK.questions.filter((q) => !q.clipId).length);
   });
@@ -97,5 +122,17 @@ describe('practice pool derives from the bank', () => {
     expect(topics.some((t) => t.topic === 'signs')).toBe(true);
     expect(topics.some((t) => t.topic === 'essential-documents')).toBe(false); // only 3 — thin
     expect(topics.some((t) => t.topic === 'video')).toBe(false); // video is mock-only
+    expect(topics.find((t) => t.topic === 'vehicle-handling')?.label).toBe('Vehicle handling');
+  });
+
+  it('topic picker only ever shows an official DVSA topic name, never a slug or id', () => {
+    const topics = getPracticeTopics();
+    expect(topics.length).toBeGreaterThan(0);
+    for (const t of topics) {
+      expect(DVSA_TOPICS).toContain(t.label);
+      expect(t.label).not.toBe(t.topic);
+    }
+    const labels = topics.map((t) => t.label);
+    expect(labels).toEqual([...labels].sort((a, b) => a.localeCompare(b)));
   });
 });

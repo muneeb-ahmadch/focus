@@ -22,7 +22,7 @@ export function CheckpointQuestion(props: {
       {props.question.stemImage ? (
         // official images carry their own pale backgrounds; a white frame makes that read as intended
         <View style={styles.stemFrame}>
-          <Image
+          <Image fadeDuration={0}
             source={bankAsset(props.question.stemImage)}
             accessibilityRole="image"
             accessibilityLabel="Question image"

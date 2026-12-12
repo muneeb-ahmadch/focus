@@ -10,28 +10,28 @@
       "type": "scene_decision",
       "conceptId": "c.motorway.join-match-speed",
       "sourceRef": "HC-259",
-      "scene": "You're on a slip road joining a busy motorway. The left-hand lane is full of traffic doing about 60 mph.",
+      "scene": "You're on a slip road. The motorway's left-hand lane is busy with cars and lorries at about 60 mph, and nobody has moved over for you.",
       "question": {
         "prompt": "How should you join?",
         "options": [
           {
             "id": "a",
-            "text": "Stop at the end of the slip road and wait for a big gap",
+            "text": "Pull up where the slip road ends and wait for the lane to clear",
             "correct": false,
             "misconceptionId": "m.motorway.stop-at-slip-end"
           },
           {
             "id": "b",
-            "text": "Match your speed to the left lane and filter into a safe gap",
+            "text": "Adjust your speed on the slip road until a safe gap lines up, then merge",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Carry on along the hard shoulder until a gap appears",
+            "text": "Keep going and expect a driver to move over for you",
             "correct": false
           }
         ],
-        "explanation": "Traffic on the motorway has priority. The slip road is there so you can reach its speed and slot in without making anyone brake."
+        "explanation": "Traffic already on the motorway has priority. Don't count on it moving over, and never use the hard shoulder. Match its speed and slot into a safe gap."
       }
     },
     {
@@ -48,7 +48,7 @@
         { "id": "i4", "text": "Stay in the left-hand lane while you get used to the speed" }
       ],
       "correctOrder": ["i1", "i2", "i3", "i4"],
-      "explanation": "Look, match, merge, settle. Never force your way in — adjust your speed until the gap is safe."
+      "explanation": "Look, match, merge, settle. Never force your way in or cross solid white lines. If the slip road carries on as an extra lane, just stay in it."
     },
     {
       "id": "r5-m1-s3",
@@ -56,28 +56,28 @@
       "conceptId": "c.motorway.settle-left",
       "sourceRef": "HC-259",
       "title": "Settle in before you overtake",
-      "body": "Once you've joined, stay in the left-hand lane long enough to get used to the speed of the traffic before you think about overtaking.",
+      "body": "After joining, keep left until the pace of motorway traffic feels normal to you. Only then start thinking about overtaking.",
       "question": {
-        "prompt": "You've just merged from the slip road. What's your next move?",
+        "prompt": "You've just merged in behind a lorry, and the lane to your right is clear. What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Move out a lane so you're not stuck behind lorries",
+            "text": "Pull out and pass it straight away while the lane is clear",
             "correct": false,
             "misconceptionId": "m.motorway.overtake-after-joining"
           },
           {
             "id": "b",
-            "text": "Readjust your mirrors for motorway driving",
+            "text": "Stay close behind it so other cars can't cut in",
             "correct": false
           },
           {
             "id": "c",
-            "text": "Stay in the left-hand lane for a while",
+            "text": "Keep to the left-hand lane until you're used to the speed",
             "correct": true
           }
         ],
-        "explanation": "Motorway speeds feel different at first. Give yourself time in the left lane to judge them before you change lanes."
+        "explanation": "Motorway speeds feel different at first. Settle in the left lane, well back from the lorry, before you think about overtaking."
       }
     },
     {
@@ -103,7 +103,7 @@
           },
           {
             "id": "b",
-            "text": "70 mph",
+            "text": "Up to 70 mph",
             "correct": true
           },
           {
@@ -127,7 +127,7 @@
         "options": [
           {
             "id": "a",
-            "text": "Much further ahead than you'd look on slower roads",
+            "text": "Far up the road, further ahead than on slower roads",
             "correct": true
           },
           {
@@ -142,7 +142,7 @@
             "correct": false
           }
         ],
-        "explanation": "At motorway speed a hazard reaches you far sooner. Looking well ahead gives you time to react to it."
+        "explanation": "At motorway speed hazards reach you far sooner. Look well ahead and check your mirrors earlier, so you have time to react."
       }
     },
     {
@@ -151,7 +151,7 @@
       "conceptId": "c.motorway.separation",
       "sourceRef": "HC-126",
       "title": "Your gap at 70 mph",
-      "body": "Leave at least a two-second gap to the vehicle ahead — at least double that on a wet road. At motorway speed, that gap is your only thinking time.",
+      "body": "Leave at least a two-second gap to the vehicle ahead — at least double that on a wet road. It gives you time to react if the traffic ahead brakes.",
       "question": {
         "prompt": "It's raining hard on the motorway. What gap should you leave?",
         "options": [
@@ -182,26 +182,26 @@
       "sourceRef": "HC-253",
       "wrongBelief": "Any vehicle that's legal on the road is allowed on a motorway.",
       "question": {
-        "prompt": "Which of these must not use a motorway?",
+        "prompt": "Your neighbour's mobility scooter is the kind that's allowed on roads. Can she use it on a motorway?",
         "options": [
           {
             "id": "a",
-            "text": "A double-deck bus",
+            "text": "Yes, if she keeps to the hard shoulder",
             "correct": false
           },
           {
             "id": "b",
-            "text": "None of them — if it's road legal, it can go on",
+            "text": "Yes — if it's road legal, it can go on",
             "correct": false,
             "misconceptionId": "m.motorway.any-road-legal"
           },
           {
             "id": "c",
-            "text": "A powered mobility scooter",
+            "text": "No — mobility scooters are banned from motorways",
             "correct": true
           }
         ],
-        "explanation": "Motorways are for fast traffic. Slow or vulnerable users are kept off them."
+        "explanation": "Even scooters allowed on roads must never use a motorway. They're limited to 8 mph, and motorway traffic is far faster."
       },
       "repairNote": "Pedestrians, cyclists, horse riders, motorcycles under 50 cc and mobility scooters are among those banned."
     },

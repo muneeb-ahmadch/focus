@@ -20,6 +20,9 @@ export default function MockStartScreen() {
   const attemptType = useMockStore((s) => s.runConfig.attemptType);
   const [recheck, setRecheck] = useState(0);
   const [unavailable, setUnavailable] = useState(false);
+  // Start creates the session before the runner slides in; without this the screen
+  // briefly redrew itself as "Resume mock test" during that hand-off
+  const [launching, setLaunching] = useState(false);
   const startGuardRef = useRef(false);
   const isPremium = usePremiumStore((s) => s.isPremium);
   const discardGuardRef = useRef(false);
@@ -30,6 +33,7 @@ export default function MockStartScreen() {
   useFocusEffect(
     useCallback(() => {
       startGuardRef.current = false;
+      setLaunching(false);
       setRecheck((n) => n + 1);
     }, []),
   );
@@ -68,10 +72,12 @@ export default function MockStartScreen() {
     if (store.phase !== 'idle' && store.runConfig.attemptType === 'practice') {
       store.discard();
     }
+    setLaunching(true);
     try {
       useMockStore.getState().startMock();
     } catch {
       startGuardRef.current = false;
+      setLaunching(false);
       setUnavailable(true);
       return;
     }
@@ -97,11 +103,13 @@ export default function MockStartScreen() {
     discardGuardRef.current = false;
   }, []);
 
+  const shown = launching ? null : dangling;
+
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
       <CloseButton />
 
-      {dangling === 'live' ? (
+      {shown === 'live' ? (
         <>
           <IntroPanel
             icon="play"
@@ -113,7 +121,7 @@ export default function MockStartScreen() {
             <PrimaryButton title="Discard" variant="secondary" onPress={onDiscard} />
           </View>
         </>
-      ) : dangling === 'expired' ? (
+      ) : shown === 'expired' ? (
         <>
           <IntroPanel
             icon="alarm"

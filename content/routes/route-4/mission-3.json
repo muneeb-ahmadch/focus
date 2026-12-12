@@ -10,28 +10,28 @@
       "type": "scene_decision",
       "conceptId": "c.crossings.pelican-flashing-amber",
       "sourceRef": "HC-196",
-      "scene": "You're stopped at a pelican crossing. The red light changes to flashing amber, and one person is still walking across.",
+      "scene": "You're driving up to a pelican crossing. Its amber light is flashing, and a man pushing a buggy is still halfway across.",
       "question": {
         "prompt": "What must you do?",
         "options": [
           {
             "id": "a",
-            "text": "Move off — flashing amber means go",
+            "text": "Keep going — flashing amber means go",
             "correct": false,
             "misconceptionId": "m.crossings.flashing-amber-go"
           },
           {
             "id": "b",
-            "text": "Give way until they're clear, then go if nobody else is crossing",
+            "text": "Give way until he's clear, then go with care if nobody else is crossing",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Sound your horn to hurry them along",
+            "text": "Sound your horn to hurry him along",
             "correct": false
           }
         ],
-        "explanation": "Flashing amber means give way to anyone on the crossing. You move off only once it's clear."
+        "explanation": "Flashing amber means you must give way to anyone on the crossing. Go on, with care, only once it's clear."
       }
     },
     {
@@ -41,14 +41,14 @@
       "sourceRef": "HC-199",
       "a": {
         "label": "Pelican",
-        "body": "Has a flashing amber phase: give way to anyone still on the crossing, then go."
+        "body": "Has a flashing amber phase: give way to anyone still on the crossing, then go with care."
       },
       "b": {
         "label": "Puffin",
         "body": "Sensors watch the crossing and hold the red. Steady amber follows green, as at normal lights."
       },
       "question": {
-        "prompt": "At a puffin crossing, what comes straight after the green light?",
+        "prompt": "At a puffin crossing, the last person has crossed and your red light is about to change. What comes next?",
         "options": [
           {
             "id": "a",
@@ -58,30 +58,30 @@
           },
           {
             "id": "b",
-            "text": "Steady amber",
+            "text": "Red and amber together, then green",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Red, straight away",
+            "text": "Green, straight away",
             "correct": false
           }
         ],
-        "explanation": "A puffin holds its red while people are still crossing, so it never needs a flashing-amber phase."
+        "explanation": "Puffins follow the normal traffic-light order: red, red and amber, green, steady amber. Sensors hold the red while people cross."
       }
     },
     {
       "id": "r4-m3-s3",
       "type": "contrast",
       "conceptId": "c.crossings.toucan",
-      "sourceRef": "HC-199",
+      "sourceRef": "HC-82",
       "a": {
         "label": "Pelican & puffin",
-        "body": "For people on foot. A cyclist has to get off and push across."
+        "body": "For people on foot. A cyclist should get off and wheel the bike across."
       },
       "b": {
         "label": "Toucan",
-        "body": "A wider crossing shared by people and cyclists — cyclists may ride straight across."
+        "body": "Pedestrians and cyclists share it and get the green together. Cyclists may ride across."
       },
       "question": {
         "prompt": "Which crossing may cyclists ride across without getting off?",
@@ -103,7 +103,7 @@
             "correct": false
           }
         ],
-        "explanation": "Two can cross a toucan. Expect bikes arriving much faster than walking pace, from either side."
+        "explanation": "'Two can' cross a toucan: walkers and cyclists get the green together, so watch for both."
       }
     },
     {
@@ -112,28 +112,28 @@
       "conceptId": "c.crossings.zebra-waiting",
       "sourceRef": "HC-195",
       "title": "Someone waiting at a zebra",
-      "body": "A zebra has no lights to protect it. Slow down and be ready to stop as soon as you see someone waiting to cross.",
+      "body": "A zebra has flashing beacons but no traffic lights. Watch for anyone waiting and be prepared to ease off and stop.",
       "question": {
-        "prompt": "Someone is waiting at the kerb of a zebra crossing. What should you do?",
+        "prompt": "It's raining. A woman is standing at the kerb by a zebra crossing ahead, looking across. What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Be ready to slow down and stop to let them cross",
+            "text": "Ease off early and be prepared to stop for her",
             "correct": true
           },
           {
             "id": "b",
-            "text": "Carry on — they don't count until they've stepped out",
+            "text": "Keep going — she only counts once she steps onto it",
             "correct": false,
             "misconceptionId": "m.crossings.zebra-only-when-stepped"
           },
           {
             "id": "c",
-            "text": "Stop only if they raise a hand to you",
+            "text": "Stop only if she signals to you",
             "correct": false
           }
         ],
-        "explanation": "Once someone is on a zebra you MUST give way — and you should give way to anyone waiting to cross."
+        "explanation": "You should give way to anyone waiting at a zebra, and you MUST once they're on it. In the wet, you'll need more time to stop."
       }
     },
     {
@@ -143,7 +143,7 @@
       "sourceRef": "HC-195",
       "wrongBelief": "Waving a pedestrian across a crossing is the polite thing to do.",
       "question": {
-        "prompt": "Why should you never wave someone across?",
+        "prompt": "You've stopped at a zebra. A teenager is hesitating at the kerb. Why shouldn't you wave him across?",
         "options": [
           {
             "id": "a",
@@ -153,7 +153,7 @@
           },
           {
             "id": "b",
-            "text": "Another vehicle may be coming that you can't see or stop",
+            "text": "Traffic you can't see, from behind or the other way, may not stop",
             "correct": true
           },
           {
@@ -162,9 +162,9 @@
             "correct": false
           }
         ],
-        "explanation": "Your wave can send someone into the path of a vehicle overtaking you. Wait, and let them decide when to go."
+        "explanation": "Your wave could send him into the path of a vehicle you can't see, such as one overtaking you. Wait, and let him decide when to go."
       },
-      "repairNote": "Never wave or flash anyone across. Wait quietly — they, not you, can judge the whole road."
+      "repairNote": "Never wave, flash or hoot anyone across. A vehicle you haven't seen might not stop. Wait patiently and let them choose when to go."
     },
     {
       "id": "r4-m3-s6",
@@ -174,7 +174,7 @@
       "title": "Never overtake at a crossing",
       "body": "On the zigzag approach you must not overtake the vehicle nearest the crossing, or one that has stopped to let people cross.",
       "question": {
-        "prompt": "The car ahead has stopped to let someone cross. What should you do?",
+        "prompt": "The car ahead has stopped at a zebra to let someone cross. What should you do?",
         "options": [
           {
             "id": "a",
@@ -193,7 +193,7 @@
             "correct": false
           }
         ],
-        "explanation": "You can't see what the stopped driver can see. Overtaking there is how people on crossings get hit."
+        "explanation": "The stopped car can hide someone on the crossing from you. Overtaking it could put you straight into their path."
       }
     },
     {
@@ -222,7 +222,7 @@
             "correct": false
           }
         ],
-        "explanation": "Never queue onto a crossing. Anyone trying to use it would have to step out into the traffic beside you."
+        "explanation": "Blocking a crossing forces people to squeeze between stopped cars, which is hard and dangerous. Only go on when you can clear it completely."
       }
     },
     {

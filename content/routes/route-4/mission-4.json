@@ -10,13 +10,13 @@
       "type": "scene_decision",
       "conceptId": "c.lanes.wrong-lane-late",
       "sourceRef": "HC-134",
-      "scene": "You're in a queue at a busy junction. At the last moment you realise you're in the wrong lane for where you want to go.",
+      "scene": "Traffic is crawling towards some lights. Near the stop line you see the arrow in your lane points left, but you want to go straight on.",
       "question": {
         "prompt": "What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Cut into the correct lane while there's still a gap",
+            "text": "Nudge across into the other lane: someone will have to let you in",
             "correct": false,
             "misconceptionId": "m.lanes.late-lane-change"
           },
@@ -31,7 +31,7 @@
             "correct": false
           }
         ],
-        "explanation": "A last-moment lane change is how side-swipes happen. Go where your lane takes you: it costs you a minute."
+        "explanation": "Cutting across late can force other drivers to brake or swerve. Follow your lane, then find a safe way back to your route."
       }
     },
     {
@@ -40,28 +40,28 @@
       "conceptId": "c.lanes.dual-right-lane",
       "sourceRef": "HC-137",
       "title": "The right-hand lane",
-      "body": "On a dual carriageway the right-hand lane is for overtaking or turning right. Move back to the left once you're past.",
+      "body": "On a dual carriageway, keep to the left-hand lane. Use the right-hand lane to overtake or turn right, then move back left when it's safe.",
       "question": {
-        "prompt": "You're on a dual carriageway. What's the lane on the right there for?",
+        "prompt": "You're on a dual carriageway. What is the right-hand lane for?",
         "options": [
           {
             "id": "a",
-            "text": "When you're overtaking or turning right",
+            "text": "Overtaking, or moving over to turn right",
             "correct": true
           },
           {
             "id": "b",
-            "text": "Whenever you want to travel faster than the traffic on your left",
+            "text": "Staying in whenever you're in a hurry",
             "correct": false,
             "misconceptionId": "m.lanes.right-is-fast-lane"
           },
           {
             "id": "c",
-            "text": "As soon as the road widens to three lanes",
+            "text": "Slow vehicles, so they keep out of the way",
             "correct": false
           }
         ],
-        "explanation": "There's no 'fast lane'. The right-hand lane is for overtaking or turning right — the left-hand lane is where you belong."
+        "explanation": "Your normal place is the left-hand lane. Use the right-hand lane to overtake or turn right, not to cruise in."
       }
     },
     {
@@ -70,28 +70,28 @@
       "conceptId": "c.lanes.one-way-overtaking",
       "sourceRef": "HC-143",
       "title": "One-way streets",
-      "body": "In a one-way street every vehicle is going the same way, so you may pass on the right or on the left.",
+      "body": "In a one-way street you may pass on the right or the left. Get into the lane for your exit in good time.",
       "question": {
-        "prompt": "You're in a one-way street. Which side may you pass slower traffic on?",
+        "prompt": "A slow van is in the right-hand lane of a one-way street. May you pass it on the left?",
         "options": [
           {
             "id": "a",
-            "text": "On either the right or the left",
+            "text": "Yes, if it's safe: here you may pass on either side",
             "correct": true
           },
           {
             "id": "b",
-            "text": "On the right only, as on any other road",
+            "text": "No, you may only ever pass on the right",
             "correct": false,
             "misconceptionId": "m.lanes.oneway-right-only"
           },
           {
             "id": "c",
-            "text": "Nowhere — overtaking is banned in one-way streets",
+            "text": "No, overtaking isn't allowed in a one-way street",
             "correct": false
           }
         ],
-        "explanation": "Nothing is coming the other way, so either side is legal. Pick the lane your exit needs, early, and stay in it."
+        "explanation": "Either side is allowed, so others may pass you on both sides too. Some one-way streets have a bus or cycle lane running the other way."
       }
     },
     {
@@ -101,33 +101,33 @@
       "sourceRef": "HC-140",
       "a": {
         "label": "Solid white line",
-        "body": "The cycle lane is in operation. You must not drive or park in it during its hours."
+        "body": "Mandatory. While it's operating, keep out of it: no driving along it and no parking in it."
       },
       "b": {
         "label": "Broken white line",
-        "body": "Advisory: keep out unless it's unavoidable, and never park in it."
+        "body": "Advisory. Use it only if you can't avoid it, and don't park there while waiting restrictions apply."
       },
       "question": {
-        "prompt": "A cycle lane beside you is marked with a solid white line. What does that mean for you?",
+        "prompt": "You're in a queue. The cycle lane on your left has a solid white line, is in operation and is empty. Can you use it?",
         "options": [
           {
             "id": "a",
-            "text": "You must not drive or park in it",
+            "text": "No, not while it's in operation, even if it's empty",
             "correct": true
           },
           {
             "id": "b",
-            "text": "You may use it while the traffic beside it is slow",
+            "text": "Yes, as long as no cyclist is using it",
             "correct": false,
             "misconceptionId": "m.lanes.cycle-lane-when-empty"
           },
           {
             "id": "c",
-            "text": "It's advice only, so you may drive in it",
+            "text": "Yes, because a cycle lane is only advice",
             "correct": false
           }
         ],
-        "explanation": "A solid line makes it compulsory: that strip of road isn't yours while the lane is operating."
+        "explanation": "A solid line makes the lane mandatory. While it's in operation you must keep out of it, even when it's empty."
       }
     },
     {
@@ -136,13 +136,13 @@
       "conceptId": "c.lanes.bus-lane-hours",
       "sourceRef": "HC-141",
       "title": "Bus lanes",
-      "body": "The sign at the start of a bus lane shows who may use it and when. Outside those times, other traffic may use it too.",
+      "body": "Signs show who may use a bus lane and when. Outside those times anyone may drive in it. If no times are shown, it operates at all times.",
       "question": {
-        "prompt": "A bus lane runs alongside you and there's no bus in it. When can you use it?",
+        "prompt": "The sign for a bus lane beside you shows its times of operation. There's no bus in it. When may you drive in it?",
         "options": [
           {
             "id": "a",
-            "text": "Outside its hours of operation, as shown on the sign",
+            "text": "Outside the times shown on the sign",
             "correct": true
           },
           {
@@ -157,21 +157,21 @@
             "correct": false
           }
         ],
-        "explanation": "Read the plate. Some bus lanes run only at peak times, some run all day. Empty is not the same as allowed."
+        "explanation": "Check the sign. Some bus lanes run only at peak times. During its hours an empty bus lane is still not yours to use."
       }
     },
     {
       "id": "r4-m4-s6",
       "type": "scene_decision",
       "conceptId": "c.lanes.left-turn-position",
-      "sourceRef": "HC-182",
-      "scene": "You're on a main road, about to turn left into a side road. There's a cyclist somewhere behind you.",
+      "sourceRef": "HC-183",
+      "scene": "You're driving along a town street and will turn left into a car park just ahead. A cyclist is a little way behind you.",
       "question": {
-        "prompt": "How should you position the car on the approach?",
+        "prompt": "How should you approach the turn?",
         "options": [
           {
             "id": "a",
-            "text": "Keep well to the left, so nobody can come up your inside",
+            "text": "Signal left, keep close to the left, and give way to the cyclist if they come alongside",
             "correct": true
           },
           {
@@ -182,11 +182,11 @@
           },
           {
             "id": "c",
-            "text": "Straddle both lanes so drivers know you're slowing",
+            "text": "Straddle the centre line so drivers know you're slowing",
             "correct": false
           }
         ],
-        "explanation": "Keeping left closes the gap a cyclist or moped could ride into, and it shows everyone behind exactly what you're doing."
+        "explanation": "Check your left mirror before you turn. Keeping left shows others what you're doing; swinging out could put you in the path of oncoming traffic."
       }
     },
     {
@@ -211,7 +211,7 @@
           },
           {
             "id": "c",
-            "text": "Signals aren't needed when you change lane",
+            "text": "You should only signal once you've moved across",
             "correct": false
           }
         ],

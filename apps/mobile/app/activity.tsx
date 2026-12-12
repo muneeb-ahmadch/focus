@@ -66,6 +66,9 @@ export default function ActivityScreen() {
   }, [year, month]);
 
   const atCurrentMonth = offset >= 0;
+  const monthPrefix = `${year}-${pad(month)}-`;
+  let monthActive = 0;
+  for (const day of activeSet) if (day.startsWith(monthPrefix)) monthActive += 1;
 
   return (
     <SafeAreaView style={styles.screen}>
@@ -91,66 +94,107 @@ export default function ActivityScreen() {
           </View>
         </View>
 
-        <View style={styles.monthHeader}>
-          <Pressable
-            onPress={() => setOffset((o) => o - 1)}
-            hitSlop={12}
-            accessibilityRole="button"
-            accessibilityLabel="Previous month"
-          >
-            <Ionicons name="chevron-back" size={22} color={t.colors.text} />
-          </Pressable>
-          <Text style={styles.monthLabel}>
-            {MONTHS[month - 1]} {year}
-          </Text>
-          <Pressable
-            onPress={() => setOffset((o) => Math.min(0, o + 1))}
-            disabled={atCurrentMonth}
-            hitSlop={12}
-            accessibilityRole="button"
-            accessibilityLabel="Next month"
-          >
-            <Ionicons
-              name="chevron-forward"
-              size={22}
-              color={atCurrentMonth ? t.colors.border : t.colors.text}
-            />
-          </Pressable>
-        </View>
-
-        <View style={styles.weekRow}>
-          {WEEKDAYS.map((d, i) => (
-            <Text key={i} style={styles.weekday}>
-              {d}
-            </Text>
-          ))}
-        </View>
-
-        {weeks.map((row, ri) => (
-          <View key={ri} style={styles.weekRow}>
-            {row.map((d, ci) => {
-              if (d === null) return <View key={ci} style={styles.cell} />;
-              const dayStr = `${year}-${pad(month)}-${pad(d)}`;
-              const active = activeSet.has(dayStr);
-              const isToday = dayStr === today;
-              return (
-                <View
-                  key={ci}
-                  style={styles.cell}
-                  accessibilityLabel={`${formatHumanDay(dayStr)}${active ? ', active' : ''}${
-                    isToday ? ', today' : ''
-                  }`}
-                >
-                  <View
-                    style={[styles.dayDot, active && styles.dayActive, isToday && styles.dayToday]}
-                  >
-                    <Text style={[styles.dayNum, active && styles.dayNumActive]}>{d}</Text>
-                  </View>
-                </View>
-              );
-            })}
+        <View style={styles.calendarCard}>
+          <View style={styles.monthHeader}>
+            <Pressable
+              onPress={() => setOffset((o) => o - 1)}
+              hitSlop={12}
+              style={styles.navBtn}
+              accessibilityRole="button"
+              accessibilityLabel="Previous month"
+            >
+              <Ionicons name="chevron-back" size={20} color={t.colors.text} />
+            </Pressable>
+            <View style={styles.monthTitle}>
+              <Text style={styles.monthLabel}>
+                {MONTHS[month - 1]} {year}
+              </Text>
+              <Text style={styles.monthSub}>
+                {monthActive === 0
+                  ? 'No active days'
+                  : `${monthActive} active ${monthActive === 1 ? 'day' : 'days'}`}
+              </Text>
+            </View>
+            <Pressable
+              onPress={() => setOffset((o) => Math.min(0, o + 1))}
+              disabled={atCurrentMonth}
+              hitSlop={12}
+              style={[styles.navBtn, atCurrentMonth && styles.navBtnOff]}
+              accessibilityRole="button"
+              accessibilityLabel="Next month"
+            >
+              <Ionicons
+                name="chevron-forward"
+                size={20}
+                color={atCurrentMonth ? t.colors.textMuted : t.colors.text}
+              />
+            </Pressable>
           </View>
-        ))}
+
+          <View style={styles.weekRow}>
+            {WEEKDAYS.map((d, i) => (
+              <Text key={i} style={styles.weekday}>
+                {d}
+              </Text>
+            ))}
+          </View>
+
+          {/* keyed by the real date, so a month change mounts fresh cells: Android dropped the
+            rounded corners when it reused a cell whose style changed */}
+          {weeks.map((row, ri) => (
+            <View key={`${year}-${month}-${ri}`} style={styles.weekRow}>
+              {row.map((d, ci) => {
+                if (d === null) return <View key={`${year}-${month}-${ri}-${ci}`} style={styles.cell} />;
+                const dayStr = `${year}-${pad(month)}-${pad(d)}`;
+                const active = activeSet.has(dayStr);
+                const isToday = dayStr === today;
+                const future = dayStr > today;
+                return (
+                  <View
+                    key={dayStr}
+                    style={styles.cell}
+                    accessible
+                    accessibilityLabel={`${formatHumanDay(dayStr)}${active ? ', active' : ''}${
+                      isToday ? ', today' : ''
+                    }`}
+                  >
+                    <View
+                      style={
+                        active
+                          ? styles.dayActive
+                          : isToday
+                            ? styles.dayToday
+                            : styles.dayPlain
+                      }
+                    >
+                      <Text
+                        style={[
+                          styles.dayNum,
+                          future && styles.dayNumFuture,
+                          (active || isToday) && styles.dayNumStrong,
+                          active && styles.dayNumActive,
+                        ]}
+                      >
+                        {d}
+                      </Text>
+                    </View>
+                  </View>
+                );
+              })}
+            </View>
+          ))}
+
+          <View style={styles.legend}>
+            <View style={styles.legendItem}>
+              <View style={[styles.legendDot, { backgroundColor: t.colors.streak }]} />
+              <Text style={styles.legendText}>Practised</Text>
+            </View>
+            <View style={styles.legendItem}>
+              <View style={[styles.legendDot, styles.legendToday]} />
+              <Text style={styles.legendText}>Today</Text>
+            </View>
+          </View>
+        </View>
 
         {activeSet.size === 0 ? (
           <Text style={styles.empty}>
@@ -178,32 +222,75 @@ const makeStyles = (t: Theme) =>
     statTop: { flexDirection: 'row', alignItems: 'center', gap: 4 },
     statValue: { ...t.display(t.font.lg, 'bold'), color: t.colors.text },
     statLabel: { ...t.text(t.font.xs), color: t.colors.textMuted },
+    calendarCard: {
+      backgroundColor: t.colors.surface,
+      boxShadow: t.shadow.card,
+      borderRadius: t.radius.card,
+      padding: t.space.md,
+      gap: t.space.xs,
+    },
     monthHeader: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      marginTop: t.space.sm,
+      marginBottom: t.space.sm,
     },
-    monthLabel: { ...t.text(t.font.md, 'bold'), color: t.colors.text },
+    navBtn: {
+      width: 36,
+      height: 36,
+      borderRadius: 18,
+      backgroundColor: t.colors.lockedBg,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    navBtnOff: { opacity: 0.4 },
+    monthTitle: { alignItems: 'center', gap: 2 },
+    monthLabel: { ...t.display(t.font.md, 'bold'), color: t.colors.text },
+    monthSub: { ...t.text(t.font.xs), color: t.colors.textMuted },
     weekRow: { flexDirection: 'row' },
     weekday: {
       flex: 1,
       textAlign: 'center',
       ...t.text(t.font.xs, 'bold'),
       color: t.colors.textMuted,
+      paddingVertical: t.space.xs,
     },
-    cell: { flex: 1, aspectRatio: 1, alignItems: 'center', justifyContent: 'center' },
-    dayDot: {
-      width: 36,
-      height: 36,
-      borderRadius: 18,
+    cell: { flex: 1, height: 46, alignItems: 'center', justifyContent: 'center' },
+    dayPlain: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
+    dayActive: {
+      width: 38,
+      height: 38,
+      borderRadius: 19,
       alignItems: 'center',
       justifyContent: 'center',
+      backgroundColor: t.colors.streak,
     },
-    dayActive: { backgroundColor: t.colors.accent },
-    dayToday: { borderWidth: 2, borderColor: t.colors.accent },
+    dayToday: {
+      width: 38,
+      height: 38,
+      borderRadius: 19,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderWidth: 2,
+      borderColor: t.colors.primary,
+    },
     dayNum: { ...t.text(t.font.sm), color: t.colors.text },
-    dayNumActive: { ...t.text(t.font.sm, 'bold'), color: t.colors.onAccent },
+    dayNumFuture: { color: t.colors.textMuted },
+    dayNumStrong: { ...t.text(t.font.sm, 'bold'), color: t.colors.text },
+    dayNumActive: { color: t.colors.surface },
+    legend: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      gap: t.space.lg,
+      marginTop: t.space.sm,
+      paddingTop: t.space.sm,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: t.colors.border,
+    },
+    legendItem: { flexDirection: 'row', alignItems: 'center', gap: t.space.xs },
+    legendDot: { width: 12, height: 12, borderRadius: 6 },
+    legendToday: { borderWidth: 2, borderColor: t.colors.primary },
+    legendText: { ...t.text(t.font.xs), color: t.colors.textMuted },
     empty: {
       ...t.text(t.font.sm),
       color: t.colors.textMuted,

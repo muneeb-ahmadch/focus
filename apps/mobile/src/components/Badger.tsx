@@ -87,7 +87,7 @@ export function Badger(props: {
       importantForAccessibility="no-hide-descendants"
       aria-hidden
     >
-      <Image source={art.source} style={{ width, height }} resizeMode="contain" />
+      <Image fadeDuration={0} source={art.source} style={{ width, height }} resizeMode="contain" />
     </Animated.View>
   );
 }

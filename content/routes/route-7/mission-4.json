@@ -10,24 +10,24 @@
       "type": "scene_decision",
       "conceptId": "c.load.child-restraint",
       "sourceRef": "HC-99",
-      "scene": "You're giving a friend's 11-year-old a lift. They're small for their age, well under 1.35 metres, and want the front seat.",
+      "scene": "You're taking your 10-year-old nephew to football in the back of your car. He's about 1.25 metres tall and says booster seats are for babies.",
       "question": {
-        "prompt": "What must be in place?",
+        "prompt": "What does he need to use?",
         "options": [
           {
             "id": "a",
-            "text": "A suitable child restraint",
+            "text": "A child restraint that suits his size and weight",
             "correct": true
           },
           {
             "id": "b",
-            "text": "An adult seat belt — at 11 they're old enough",
+            "text": "An adult seat belt — at 10 he's old enough",
             "correct": false,
             "misconceptionId": "m.load.age-not-height"
           },
           {
             "id": "c",
-            "text": "Nothing extra, as long as they sit in the back",
+            "text": "Nothing, as long as it's a short trip",
             "correct": false
           }
         ],
@@ -42,7 +42,7 @@
       "title": "Children are your job",
       "body": "As the driver, you're legally responsible for making sure every passenger under 14 wears a seat belt or the right child restraint.",
       "question": {
-        "prompt": "You're driving a neighbour's children, both under 14. Who must make sure they're belted in?",
+        "prompt": "You're driving a 9-year-old and a 15-year-old to a match. Who's legally responsible for them being belted in?",
         "options": [
           {
             "id": "a",
@@ -52,12 +52,12 @@
           },
           {
             "id": "b",
-            "text": "The children themselves",
+            "text": "You, for both of them",
             "correct": false
           },
           {
             "id": "c",
-            "text": "You, the driver",
+            "text": "You for the 9-year-old; the 15-year-old for themselves",
             "correct": true
           }
         ],
@@ -72,62 +72,62 @@
       "title": "Baby seats and airbags",
       "body": "Never fit a rear-facing baby seat in front of an active airbag. Deactivate the airbag first, or put the seat in the back.",
       "question": {
-        "prompt": "The front passenger seat has an airbag. What must you do before fitting a rear-facing baby seat there?",
+        "prompt": "Your car's front passenger airbag can't be switched off. Where should your baby's rear-facing seat go?",
         "options": [
           {
             "id": "a",
-            "text": "Deactivate the airbag",
+            "text": "In a back seat instead",
             "correct": true
           },
           {
             "id": "b",
-            "text": "Push the passenger seat as far back as it goes",
+            "text": "In the front, with the seat pushed right back",
             "correct": false,
             "misconceptionId": "m.load.airbag-distance-ok"
           },
           {
             "id": "c",
-            "text": "Nothing — the airbag will protect the baby",
+            "text": "In the front — the airbag will protect the baby",
             "correct": false
           }
         ],
-        "explanation": "An airbag inflates with enough force to cause serious injury to a baby in a rear-facing seat."
+        "explanation": "In a crash, an active airbag can seriously injure or even kill a baby in a rear-facing seat."
       }
     },
     {
       "id": "r7-m4-s4",
       "type": "contrast",
       "conceptId": "c.load.roof-stability",
-      "sourceRef": "HC-98",
+      "sourceRef": "DVSA-DES-s2",
       "a": {
         "label": "Heavy load on the roof",
-        "body": "Raises the centre of gravity. The car is less stable, especially on bends and in wind."
+        "body": "Raises the centre of gravity, so the car is less stable, especially on bends."
       },
       "b": {
-        "label": "Load secured",
-        "body": "Strapped down with suitable restraints — ideally in a purpose-made roof box."
+        "label": "Heavy load in the boot",
+        "body": "Still affects handling, more so the heavier it is. Secure it so it can't hit anyone in the car in a crash."
       },
       "question": {
-        "prompt": "You've loaded heavy bags onto the roof rack. How will the car feel?",
+        "prompt": "You're off camping with heavy kit on the roof bars. What will you notice on bends?",
         "options": [
           {
             "id": "a",
-            "text": "Less stable, especially on bends",
+            "text": "The car feels less stable",
             "correct": true
           },
           {
             "id": "b",
-            "text": "Grippier — the weight presses the tyres down",
+            "text": "Better grip, as the weight presses the tyres down",
             "correct": false,
             "misconceptionId": "m.load.weight-adds-grip"
           },
           {
             "id": "c",
-            "text": "No different, as long as it's tied on",
+            "text": "No difference, as long as it's tied on",
             "correct": false
           }
         ],
-        "explanation": "Weight high up makes the car lean and sway. Keep heavy items low, inside the car where you can."
+        "explanation": "Roof weight shifts the car's centre of gravity. Turn sharply at speed and you could lose control, so take bends with care."
       }
     },
     {
@@ -152,11 +152,11 @@
           },
           {
             "id": "c",
-            "text": "The hire company, if it's a hire van",
+            "text": "The hire company, as it owns the van",
             "correct": false
           }
         ],
-        "explanation": "An overloaded vehicle steers and brakes badly. The law holds the person driving it responsible."
+        "explanation": "Overloading makes a vehicle harder to control, and the law puts that on the person driving it."
       },
       "repairNote": "The driver is responsible. Check the load and the vehicle's limits before you set off."
     },
@@ -165,7 +165,7 @@
       "type": "scene_decision",
       "conceptId": "c.load.trailer-snaking",
       "sourceRef": "HC-98",
-      "scene": "You're towing a caravan on a windy dual carriageway. A lorry overtakes and the caravan starts swinging from side to side.",
+      "scene": "You're towing a caravan on a windy dual carriageway. A lorry overtakes, and the caravan starts to sway left and right behind you.",
       "question": {
         "prompt": "What should you do?",
         "options": [
@@ -182,11 +182,11 @@
           },
           {
             "id": "c",
-            "text": "Ease off the accelerator and let your speed fall",
+            "text": "Ease off and let your speed drop gently",
             "correct": true
           }
         ],
-        "explanation": "Snaking gets worse with speed. Easing off gently lets the caravan settle; harsh braking or steering can make it worse."
+        "explanation": "That sway is called snaking. Slow down gently to regain control; harsh braking, sharp steering or more speed can make it worse."
       }
     },
     {
@@ -195,7 +195,7 @@
       "conceptId": "c.load.trailer-weight-axle",
       "sourceRef": "HC-98",
       "title": "Loading a trailer",
-      "body": "Spread the weight evenly, with the heaviest items over the trailer's axle. It cuts the risk of the trailer swerving or snaking.",
+      "body": "Spread the weight evenly, heaviest over the axles, with some pressing down on the tow ball. Stay within the maker's weight and tow ball limits.",
       "question": {
         "prompt": "You're packing a trailer for a trip. Where do the heaviest things go?",
         "options": [
@@ -216,7 +216,7 @@
             "correct": false
           }
         ],
-        "explanation": "Weight in the wrong place upsets the balance of the car and trailer together, and makes snaking far more likely."
+        "explanation": "Weight in the wrong place upsets the balance of the car and trailer together, and makes snaking more likely."
       }
     },
     {

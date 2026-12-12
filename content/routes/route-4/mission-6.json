@@ -1,0 +1,238 @@
+{
+  "missionId": "r4-m6",
+  "routeId": "route-4",
+  "title": "Parking, waiting & reversing",
+  "estimatedMinutes": 6,
+  "reviewStatus": "draft",
+  "steps": [
+    {
+      "id": "r4-m6-s1",
+      "type": "scene_decision",
+      "conceptId": "c.parking.junction-10m",
+      "sourceRef": "HC-243",
+      "scene": "You're looking for somewhere to park on a residential street. There's a free stretch of kerb right beside the corner of a side road.",
+      "question": {
+        "prompt": "How far from that junction should you park, if there's no marked bay?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Right by the corner is fine if there are no yellow lines",
+            "correct": false,
+            "misconceptionId": "m.parking.no-lines-near-junction"
+          },
+          {
+            "id": "b",
+            "text": "At least 10 metres away, so drivers at the junction can see",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Just a car's length away is enough",
+            "correct": false
+          }
+        ],
+        "explanation": "Don't park on, opposite or within 10 metres of a junction unless it's a marked space. Drivers turning in or out need a clear view."
+      }
+    },
+    {
+      "id": "r4-m6-s2",
+      "type": "sign_meaning",
+      "conceptId": "c.parking.clearway",
+      "sourceRef": "KYTS-parking",
+      "sign": {
+        "shape": "no-stopping",
+        "label": "Blue disc, red ring, red cross"
+      },
+      "question": {
+        "prompt": "You see this sign, with no times shown, on a rural main road. What does it mean?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No waiting, but you can stop briefly to drop someone off",
+            "correct": false,
+            "misconceptionId": "m.parking.clearway-drop-off"
+          },
+          {
+            "id": "b",
+            "text": "No entry for any vehicle",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "No stopping on the main road, not even to let a passenger out",
+            "correct": true
+          }
+        ],
+        "explanation": "With no times shown, this is a 24-hour clearway: no stopping on the main road or its slip roads, not even to set down. A lay-by is fine unless signed."
+      }
+    },
+    {
+      "id": "r4-m6-s3",
+      "type": "contrast",
+      "conceptId": "c.parking.yellow-lines",
+      "sourceRef": "HC-238",
+      "a": {
+        "label": "Single yellow line",
+        "body": "No waiting during the times on a nearby plate, or on the zone entry sign in a controlled parking zone."
+      },
+      "b": {
+        "label": "Double yellow lines",
+        "body": "No waiting at any time, even if there's no sign nearby."
+      },
+      "question": {
+        "prompt": "In a controlled parking zone, a single yellow line has no time plate beside it. Where are its hours shown?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nowhere, so there's no limit on waiting there",
+            "correct": false,
+            "misconceptionId": "m.parking.no-plate-no-limit"
+          },
+          {
+            "id": "b",
+            "text": "Nowhere, because it means no waiting at any time",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "On the zone entry sign you passed on the way in",
+            "correct": true
+          }
+        ],
+        "explanation": "In a controlled zone, single yellow lines follow the entry sign's hours unless a plate shows others. Double yellows still mean no waiting at any time."
+      }
+    },
+    {
+      "id": "r4-m6-s4",
+      "type": "rule_card",
+      "conceptId": "c.parking.blue-badge",
+      "sourceRef": "HC-241",
+      "title": "Disabled bays need a Blue Badge",
+      "body": "Use a disabled bay only with a Blue Badge holder on board, or when collecting or dropping them off. Show the badge in the windscreen.",
+      "question": {
+        "prompt": "Your dad has a Blue Badge, but today you're driving to the shops on your own. Can you use a disabled bay?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, as long as his badge is on show in the car",
+            "correct": false,
+            "misconceptionId": "m.parking.badge-stays-in-car"
+          },
+          {
+            "id": "b",
+            "text": "No. He isn't travelling with you, so his badge doesn't count",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Yes, if you're only parked there for a few minutes",
+            "correct": false
+          }
+        ],
+        "explanation": "The badge is for its holder, not the car. Use it only when the holder travels with you, or you're picking them up or dropping them off."
+      }
+    },
+    {
+      "id": "r4-m6-s5",
+      "type": "scene_decision",
+      "conceptId": "c.parking.night-lights",
+      "sourceRef": "HC-249",
+      "scene": "A friend leaves their car overnight in a lay-by on a 50 mph country road, with every light switched off.",
+      "question": {
+        "prompt": "Is that legal?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, because a lay-by is off the road",
+            "correct": false,
+            "misconceptionId": "m.parking.layby-no-lights"
+          },
+          {
+            "id": "b",
+            "text": "No. Over 30 mph, a car parked at night must show parking lights",
+            "correct": true
+          },
+          {
+            "id": "c",
+            "text": "Yes, as long as it faces the same way as the traffic",
+            "correct": false
+          }
+        ],
+        "explanation": "Over 30 mph, a car parked at night on the road or in a lay-by must show parking lights, whichever way it faces. Unlit parking is only for 30 mph roads or less."
+      }
+    },
+    {
+      "id": "r4-m6-s6",
+      "type": "rule_card",
+      "conceptId": "c.reversing.not-into-main-road",
+      "sourceRef": "HC-200",
+      "title": "Turning round? Find a quiet road",
+      "body": "Turn round in a quiet side road, not a busy one. Never reverse out of a side road into a main road: you can't see enough.",
+      "question": {
+        "prompt": "You've missed your turning on a busy main road. How should you get back?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Turn into a side road, then reverse back out into the main road",
+            "correct": false,
+            "misconceptionId": "m.reversing.back-out-to-main"
+          },
+          {
+            "id": "b",
+            "text": "Do a U-turn across the main road as soon as there's a gap",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "Turn round in a quiet side road, or drive round the block",
+            "correct": true
+          }
+        ],
+        "explanation": "Reversing out into a main road leaves you with a poor view of busy, faster traffic. Turn round somewhere quiet instead."
+      }
+    },
+    {
+      "id": "r4-m6-s7",
+      "type": "misconception",
+      "conceptId": "c.reversing.no-further",
+      "sourceRef": "HC-203",
+      "wrongBelief": "On an empty road, it's fine to reverse all the way back to a turning you've just missed.",
+      "question": {
+        "prompt": "Why is that wrong?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It's right: with no traffic about, the distance doesn't matter",
+            "correct": false,
+            "misconceptionId": "m.reversing.as-far-as-you-like"
+          },
+          {
+            "id": "b",
+            "text": "It's fine, as long as your hazard lights are on",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "text": "The law limits reversing to what you need. Drive on and turn round safely",
+            "correct": true
+          }
+        ],
+        "explanation": "Keep it short and go slowly, checking all round as you go. A small child could be hidden right behind you."
+      },
+      "repairNote": "You mustn't reverse further than you need to. Check all round first, blind spot and children included. Can't see clearly? Get someone to guide you."
+    },
+    {
+      "id": "r4-m6-s8",
+      "type": "checkpoint",
+      "conceptId": "c.checkpoint",
+      "sourceRef": "HC-243",
+      "questions": [
+        { "bankRef": "c.parking.junction-10m" },
+        { "bankRef": "c.parking.clearway" },
+        { "bankRef": "c.parking.night-lights" },
+        { "bankRef": "c.reversing.not-into-main-road" },
+        { "bankRef": "c.reversing.no-further" }
+      ]
+    }
+  ]
+}

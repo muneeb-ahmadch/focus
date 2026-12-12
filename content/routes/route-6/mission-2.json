@@ -10,29 +10,28 @@
       "type": "scene_decision",
       "conceptId": "c.vru.ball-in-road",
       "sourceRef": "HC-205",
-      "scene": "You're driving along a line of parked cars near a park. A football bounces out into the road ahead of you.",
+      "scene": "You're driving past a park with a low hedge. A football flies over the hedge and lands in the road just ahead of you.",
       "question": {
-        "prompt": "What should you do?",
+        "prompt": "What does the ball warn you about?",
         "options": [
           {
             "id": "a",
-            "text": "Slow right down and be ready to stop for a child",
+            "text": "A child could run out after it at any moment",
             "correct": true
           },
           {
             "id": "b",
-            "text": "Hold your speed and sound the horn as a warning",
+            "text": "Any child nearby has seen your car and will wait",
             "correct": false,
             "misconceptionId": "m.hazard.children-will-look"
           },
           {
             "id": "c",
-            "text": "Stop and wave whoever comes out across the road",
-            "correct": false,
-            "misconceptionId": "m.crossings.waving-is-polite"
+            "text": "Nothing, once the ball has stopped rolling",
+            "correct": false
           }
         ],
-        "explanation": "Where a ball goes, a child follows — and they won't be looking. Cover the brake before you see them."
+        "explanation": "A child may run out after the ball without looking for traffic. Slow down and be ready to stop before you even see them."
       }
     },
     {
@@ -41,28 +40,28 @@
       "conceptId": "c.vru.school-patrol",
       "sourceRef": "HC-210",
       "title": "School crossing patrol",
-      "body": "A patrol steps into the road holding a 'stop' sign. You must stop, and stay stopped until they and the children are clear of the road.",
+      "body": "A school crossing patrol's 'Stop for children' sign is a legal order: you must stop. Don't drive past it while it's held out.",
       "question": {
-        "prompt": "A school crossing patrol steps out ahead of you. What will they hold up?",
+        "prompt": "A patrol is still showing their 'Stop for children' sign, but the children are on the pavement. What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "An arm, raised from the kerb",
+            "text": "Creep forward, since the children are clear",
             "correct": false,
             "misconceptionId": "m.vru.patrol-is-advisory"
           },
           {
             "id": "b",
-            "text": "A 'stop' sign",
+            "text": "Stay stopped while the sign is still shown",
             "correct": true
           },
           {
             "id": "c",
-            "text": "A red light on a pole",
+            "text": "Sound your horn to hurry them back to the kerb",
             "correct": false
           }
         ],
-        "explanation": "The 'stop' sign is an order, not a request. Wait — and never wave children across yourself."
+        "explanation": "The sign is an order, not a request. Don't move until it's no longer shown, and don't rev or hurry the patrol."
       }
     },
     {
@@ -72,29 +71,30 @@
       "sourceRef": "HC-208",
       "sign": {
         "shape": "warning-triangle",
-        "label": "Children crossing"
+        "label": "Red triangle, two children",
+        "imageRef": "AB2347d.gif"
       },
       "question": {
-        "prompt": "Amber lights are flashing under this sign. What should you do?",
+        "prompt": "Amber lights are flashing under this sign. What are they telling you?",
         "options": [
           {
             "id": "a",
-            "text": "Speed up to clear the area before the children reach it",
+            "text": "Stop and wait until the lights go out",
             "correct": false
           },
           {
             "id": "b",
-            "text": "Wait at the lights until they stop flashing",
+            "text": "Only that there's a school somewhere nearby",
             "correct": false,
             "misconceptionId": "m.vru.school-amber-advisory"
           },
           {
             "id": "c",
-            "text": "Cut your speed until you're clear of the area",
+            "text": "Children could be crossing the road ahead",
             "correct": true
           }
         ],
-        "explanation": "The lights are switched on when children may be crossing. Slow down and be ready to stop."
+        "explanation": "They warn that children may be crossing. Slow right down and keep it slow until you're past the area, ready to stop."
       }
     },
     {
@@ -103,24 +103,24 @@
       "conceptId": "c.vru.school-zigzag",
       "sourceRef": "HC-238",
       "title": "Yellow zigzags outside a school",
-      "body": "Don't wait or park on them, even for a moment. A parked car hides the school entrance and hides the children stepping out of it.",
+      "body": "Don't stop on them, not even for a quick drop-off. Where an upright sign shows times, stopping then is illegal. A stopped car hides children crossing.",
       "question": {
-        "prompt": "What do the yellow zigzag lines outside a school mean?",
+        "prompt": "You're dropping your child at school and the only free space is on the yellow zigzags. What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "You may stop on them to drop off or pick up children",
+            "text": "Stop there just long enough for them to get out",
             "correct": false,
             "misconceptionId": "m.vru.school-zigzag-dropoff"
           },
           {
             "id": "b",
-            "text": "You should not wait or park your vehicle here",
+            "text": "Find somewhere else to stop, away from the markings",
             "correct": true
           },
           {
             "id": "c",
-            "text": "You may park here if you stay with the vehicle",
+            "text": "Park there, as long as you stay in the car",
             "correct": false
           }
         ],
@@ -134,7 +134,7 @@
       "sourceRef": "HC-202",
       "wrongBelief": "If the mirrors look clear behind you, it's safe to start reversing.",
       "question": {
-        "prompt": "You can't be sure the area behind your car is clear. What should you do?",
+        "prompt": "You want to reverse into a space near a playground but can't see clearly behind you. What should you do?",
         "options": [
           {
             "id": "a",
@@ -144,18 +144,18 @@
           },
           {
             "id": "b",
-            "text": "Get out and check before you move",
+            "text": "Get out and look, or have someone guide you back",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Carry on, assuming it's clear behind you",
+            "text": "Reverse anyway, as anyone behind will move",
             "correct": false
           }
         ],
-        "explanation": "Mirrors leave a blind area right behind the car. If you cannot tell, the only safe check is on foot."
+        "explanation": "Mirrors leave a blind area behind the car that can hide a small child. If you can't see clearly, look on foot or get someone to guide you."
       },
-      "repairNote": "Mirrors don't see everything. Where there might be children or a low obstruction, get out and look before you reverse."
+      "repairNote": "Mirrors don't show everything behind you. If you can't be sure it's clear, get out and look, or get someone to guide you."
     },
     {
       "id": "r6-m2-s6",
@@ -165,55 +165,55 @@
       "title": "Who disappears behind your car",
       "body": "A small child can stand right behind your boot and be invisible through the rear window. They're the road users you're least likely to see.",
       "question": {
-        "prompt": "Which road users are hardest to see while you're reversing?",
+        "prompt": "Who could stand right behind your car and not show up in the rear window?",
         "options": [
           {
             "id": "a",
-            "text": "Children",
+            "text": "A small child",
             "correct": true
           },
           {
             "id": "b",
-            "text": "Motorcyclists",
+            "text": "The driver of a car waiting behind you",
             "correct": false
           },
           {
             "id": "c",
-            "text": "Car drivers behind you",
+            "text": "No one: anyone there would show in the window",
             "correct": false,
             "misconceptionId": "m.vru.reverse-children-visible"
           }
         ],
-        "explanation": "Anyone short enough to sit below the rear window vanishes. Check on foot when children may be about."
+        "explanation": "A small child can be too short to show in the rear window. If children may be about, get out and check first."
       }
     },
     {
       "id": "r6-m2-s7",
       "type": "scene_decision",
       "conceptId": "c.vru.reverse-give-way",
-      "sourceRef": "HC-202",
-      "scene": "You're about to reverse into a side road. Someone is standing on the kerb waiting to cross behind your car.",
+      "sourceRef": "HC-206",
+      "scene": "You're turning round by reversing into a side road. A parent pushing a buggy steps off the kerb to cross the side road behind you.",
       "question": {
         "prompt": "What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Reverse before they start to cross",
+            "text": "Keep reversing: they'll wait for you to finish",
             "correct": false,
             "misconceptionId": "m.vru.reverse-pedestrian-waits"
           },
           {
             "id": "b",
-            "text": "Give way and let them cross first",
+            "text": "Stop and let them cross before you carry on",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Sound your horn to warn them you're reversing",
+            "text": "Reverse slowly round them, leaving plenty of room",
             "correct": false
           }
         ],
-        "explanation": "Stop and let anyone waiting cross behind you. Don't wave or signal them past — you can't see the whole road."
+        "explanation": "Look all round, stop and let them cross first. Don't wave them on or sound your horn: a signal could mislead them into danger."
       }
     },
     {
@@ -222,11 +222,21 @@
       "conceptId": "c.checkpoint",
       "sourceRef": "HC-205",
       "questions": [
-        { "bankRef": "c.vru.ball-in-road" },
-        { "bankRef": "c.vru.school-patrol" },
-        { "bankRef": "c.vru.school-flashing-amber" },
-        { "bankRef": "c.vru.school-zigzag" },
-        { "bankRef": "c.vru.reverse-give-way" }
+        {
+          "bankRef": "c.vru.ball-in-road"
+        },
+        {
+          "bankRef": "c.vru.school-patrol"
+        },
+        {
+          "bankRef": "c.vru.school-flashing-amber"
+        },
+        {
+          "bankRef": "c.vru.school-zigzag"
+        },
+        {
+          "bankRef": "c.vru.reverse-give-way"
+        }
       ]
     }
   ]

@@ -11,9 +11,9 @@
       "conceptId": "c.markings.double-white",
       "sourceRef": "HC-129",
       "title": "Solid line nearest you",
-      "body": "Double white lines, nearest line solid: you must not cross or straddle it except in a few specific cases.",
+      "body": "Double white lines, solid on your side: keep wholly on your side of it, apart from a few listed cases.",
       "question": {
-        "prompt": "You may cross a solid white centre line to…",
+        "prompt": "Double white lines, solid on your side. You may cross them to…",
         "options": [
           {
             "id": "a",
@@ -28,11 +28,11 @@
           },
           {
             "id": "c",
-            "text": "Pass a pedal cycle moving at 10 mph or less",
+            "text": "Pass a cyclist doing 10 mph or less, if the road is clear",
             "correct": true
           }
         ],
-        "explanation": "Exceptions: entering premises or a side road, or passing a cycle, horse or works vehicle at 10 mph or less."
+        "explanation": "If safe, you may cross to enter premises or a side road, pass a stationary vehicle blocking your lane, or a cycle, horse or works vehicle at 10 mph or less."
       }
     },
     {
@@ -46,7 +46,7 @@
       },
       "b": {
         "label": "Nearest line broken",
-        "body": "You may cross to overtake if it's safe and you finish before a solid line starts."
+        "body": "You may cross to overtake if it's safe and you can finish before the line on your side turns solid."
       },
       "question": {
         "prompt": "Double white lines with a broken line on your side. You may…",
@@ -64,7 +64,7 @@
           },
           {
             "id": "c",
-            "text": "Cross to overtake if safe, finishing before the solid line starts",
+            "text": "Cross to overtake if safe, finishing before your line turns solid",
             "correct": true
           }
         ],
@@ -81,11 +81,11 @@
         "body": "Don't enter the hatched area unless it's necessary and safe."
       },
       "b": {
-        "label": "Solid border",
-        "body": "Must not enter except in an emergency."
+        "label": "Chevrons, solid border",
+        "body": "Stay off them unless there's an emergency."
       },
       "question": {
-        "prompt": "A hatched area bordered by solid white lines — you may enter…",
+        "prompt": "White chevrons bordered by a solid white line. You may drive onto them…",
         "options": [
           {
             "id": "a",
@@ -104,7 +104,7 @@
             "misconceptionId": "m.markings.hatched-is-spare-lane"
           }
         ],
-        "explanation": "Solid borders mean keep out except in an emergency; broken borders mean only if necessary and safe."
+        "explanation": "Chevrons with a solid border: emergencies only. Broken border: only if necessary and safe. Hatching inside double white lines: the lines' exceptions apply."
       }
     },
     {
@@ -131,11 +131,11 @@
           },
           {
             "id": "c",
-            "text": "Turning right, blocked only by oncoming traffic or other right-turners",
+            "text": "Turning right with your exit clear, held up only by oncoming traffic or right-turners",
             "correct": true
           }
         ],
-        "explanation": "The right-turn wait is the one exception to keeping the box clear."
+        "explanation": "You may wait to turn right if your exit is clear and only oncoming or right-turning traffic stops you. Never at signalled roundabouts."
       }
     },
     {
@@ -272,12 +272,12 @@
               "correct": true
             }
           ],
-          "explanation": "Broken border: don't enter unless necessary and safe. Solid border: emergencies only."
+          "explanation": "Broken border: don't enter unless necessary and safe. Chevrons with a solid border: emergencies only."
         },
         {
           "conceptId": "c.markings.box-junction",
           "sourceRef": "HC-174",
-          "prompt": "Going straight ahead, you may enter a box junction only when…",
+          "prompt": "You're heading straight on towards a yellow criss-cross box. You may drive into it once…",
           "options": [
             {
               "id": "a",
@@ -287,7 +287,7 @@
             },
             {
               "id": "b",
-              "text": "Your exit road is clear",
+              "text": "There's room for your car on the far side",
               "correct": true
             },
             {

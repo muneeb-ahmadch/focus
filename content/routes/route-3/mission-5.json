@@ -10,24 +10,24 @@
       "type": "scene_decision",
       "conceptId": "c.hazard.alcohol-none",
       "sourceRef": "HC-95",
-      "scene": "You're invited to a pub lunch. You know you'll have to drive that evening.",
+      "scene": "It's a family barbecue at lunchtime and there's beer on offer. You'll be driving home this evening.",
       "question": {
         "prompt": "What should you do about alcohol?",
         "options": [
           {
             "id": "a",
-            "text": "Have a hot meal alongside your drinks",
+            "text": "Eat plenty of food with your drinks",
             "correct": false,
             "misconceptionId": "m.hazard.food-soaks-alcohol"
           },
           {
             "id": "b",
-            "text": "Don't drink any alcohol at all",
+            "text": "Have no alcohol at all",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Stick to one type of drink",
+            "text": "Have strong coffee before you drive home",
             "correct": false
           }
         ],
@@ -39,29 +39,29 @@
       "type": "rule_card",
       "conceptId": "c.hazard.alcohol-judgement",
       "sourceRef": "HC-95",
-      "title": "It takes the judgement first",
+      "title": "Alcohol clouds your judgement",
       "body": "Alcohol slows reactions, blunts your sense of danger and reduces your ability to judge speed — while making you feel more confident.",
       "question": {
-        "prompt": "You've had a drink or two. What's the effect behind the wheel?",
+        "prompt": "Your friend has had two drinks and says they feel sharp enough to drive. What's really going on?",
         "options": [
           {
             "id": "a",
-            "text": "Your ability to judge speed is reduced",
+            "text": "Their judgement of speed and distance is worse",
             "correct": true
           },
           {
             "id": "b",
-            "text": "Your reactions get faster",
+            "text": "They're fine as long as they're under the limit",
             "correct": false
           },
           {
             "id": "c",
-            "text": "You drive worse but you know you're doing it",
+            "text": "They'd notice any problem and make up for it",
             "correct": false,
             "misconceptionId": "m.hazard.alcohol-self-aware"
           }
         ],
-        "explanation": "The cruel part is the confidence: judgement falls while your belief in your own driving rises."
+        "explanation": "Alcohol brings false confidence while judgement of speed and distance falls, even below the legal limit."
       }
     },
     {
@@ -70,28 +70,28 @@
       "conceptId": "c.hazard.drowsy-stop",
       "sourceRef": "HC-91",
       "title": "Drowsy means stop",
-      "body": "If you begin to feel drowsy, stop and rest as soon as you safely can. Plan rest stops into any long journey before you set off.",
+      "body": "If you start to feel sleepy, pull over somewhere safe and rest. On long trips, plan breaks: at least 15 minutes every two hours.",
       "question": {
-        "prompt": "You start to feel drowsy at the wheel. What do you do?",
+        "prompt": "Driving home late on a dark A-road, you catch yourself yawning and drifting. What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Open the window and press on more slowly",
+            "text": "Turn the music up and push on home",
             "correct": false,
             "misconceptionId": "m.hazard.push-through-tiredness"
           },
           {
             "id": "b",
-            "text": "Stop and rest as soon as possible",
+            "text": "Find a safe place to stop and rest",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Turn the heater up to stay comfortable",
+            "text": "Have a snack and carry on",
             "correct": false
           }
         ],
-        "explanation": "Fresh air and radios buy you seconds, not alertness. The only fix for tiredness is stopping."
+        "explanation": "Loud music or a snack won't fix tiredness. If you feel sleepy, pull over somewhere safe and rest."
       }
     },
     {
@@ -99,28 +99,28 @@
       "type": "scene_decision",
       "conceptId": "c.hazard.motorway-tiredness",
       "sourceRef": "HC-91",
-      "scene": "You're an hour into a motorway journey and your eyes are getting heavy. The hard shoulder is right there.",
+      "scene": "You're feeling sleepy on the motorway. A sign shows the next services are 30 miles away; the next exit is in a mile.",
       "question": {
-        "prompt": "What do you do?",
+        "prompt": "Where should you stop to rest?",
         "options": [
           {
             "id": "a",
-            "text": "Pull onto the hard shoulder for a nap",
+            "text": "On the hard shoulder, with hazard lights on",
             "correct": false,
             "misconceptionId": "m.hazard.hard-shoulder-rest"
           },
           {
             "id": "b",
-            "text": "Leave at the next exit or services and rest",
+            "text": "Somewhere safe off the motorway, via the next exit",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Speed up to finish the journey sooner",
+            "text": "At the services, even though they're 30 miles on",
             "correct": false
           }
         ],
-        "explanation": "The hard shoulder is for emergencies only. Leave at the next exit or services, then rest properly."
+        "explanation": "Never rest on a hard shoulder or in an emergency area. If services are far off, leave at the next exit and find a safe place to stop."
       }
     },
     {
@@ -130,16 +130,16 @@
       "sourceRef": "HC-96",
       "wrongBelief": "Medicine you can buy without a prescription can't affect your driving.",
       "question": {
-        "prompt": "You've taken a medicine that makes you drowsy. What now?",
+        "prompt": "Your hay fever tablets from the chemist warn they may cause drowsiness. What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Drive only on quiet roads",
+            "text": "Drive, but keep to short local trips",
             "correct": false
           },
           {
             "id": "b",
-            "text": "Avoid driving and check with your doctor",
+            "text": "Don't drive; ask a pharmacist or doctor for advice",
             "correct": true
           },
           {
@@ -149,9 +149,9 @@
             "misconceptionId": "m.hazard.otc-medicine-safe"
           }
         ],
-        "explanation": "Drowsiness is drowsiness whatever caused it. Read the label, and ask your doctor if you're unsure."
+        "explanation": "Medicines from a shop can cause drowsiness too. If one might, don't drive, and check with a pharmacist or doctor."
       },
-      "repairNote": "Cough and cold remedies can make you drowsy too. Check the label before driving, and ask your doctor if unsure."
+      "repairNote": "Cough and cold remedies can make you drowsy too. Check the label before driving, and ask a pharmacist or doctor if unsure."
     },
     {
       "id": "r3-m5-s6",
@@ -161,33 +161,33 @@
       "title": "Glasses are not optional",
       "body": "If you need glasses or lenses to read a number plate at the required distance, you MUST wear them every time you drive.",
       "question": {
-        "prompt": "When must you wear the glasses you need to read a number plate?",
+        "prompt": "You need glasses for the eyesight rule. It's a bright afternoon and you're just driving to the local shop. What applies?",
         "options": [
           {
             "id": "a",
-            "text": "Whenever you're driving",
+            "text": "You must wear them, even for this trip",
             "correct": true
           },
           {
             "id": "b",
-            "text": "Only at night and in bad weather",
+            "text": "You can leave them off in good light",
             "correct": false,
             "misconceptionId": "m.hazard.glasses-when-needed"
           },
           {
             "id": "c",
-            "text": "Whenever you think it's necessary",
+            "text": "You can skip them on short, familiar trips",
             "correct": false
           }
         ],
-        "explanation": "It's a legal requirement, not a judgement call — and tinted lenses make night driving harder still."
+        "explanation": "It's the law on every journey, day or night. The standard: read a number plate from 20 metres in good daylight (20.5 m for old-style plates)."
       }
     },
     {
       "id": "r3-m5-s7",
       "type": "hazard_cue",
       "conceptId": "c.hazard.distraction",
-      "sourceRef": "HC-148",
+      "sourceRef": "HC-150",
       "scene": "You're unsure of your route. The map is on the passenger seat and the next junction is coming up fast.",
       "question": {
         "prompt": "What's the safe move?",
@@ -205,7 +205,7 @@
           },
           {
             "id": "c",
-            "text": "Take the junction and work it out after",
+            "text": "Slow right down and read the map as you go",
             "correct": false
           }
         ],

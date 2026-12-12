@@ -6,6 +6,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Badger, type BadgerMood } from '@/components/Badger';
 import { NextUpCard } from '@/components/NextUpCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { preloadBankImages } from '@/content/bankAssets';
+import { cardImageRefs } from '@/lib/cardImages';
 import { haptics } from '@/lib/haptics';
 import { cardNarration } from '@/lib/narration';
 import { speak, stopSpeech } from '@/lib/speech';
@@ -43,6 +45,10 @@ export function PlayerScreen() {
   }, [autoPlay]);
 
   useEffect(() => () => stopSpeech(), []);
+
+  useEffect(() => {
+    preloadBankImages(store.queue.flatMap(cardImageRefs));
+  }, [store.queue]);
 
   const feedbackCorrect = store.phase === 'feedback' ? store.lastAnswer?.correct : undefined;
   useEffect(() => {

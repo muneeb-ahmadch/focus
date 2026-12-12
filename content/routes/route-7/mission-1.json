@@ -10,28 +10,28 @@
       "type": "scene_decision",
       "conceptId": "c.docs.insured-to-drive",
       "sourceRef": "HC-annex3",
-      "scene": "You've just passed your test. A friend offers to let you drive their car home after a party.",
+      "scene": "You've just passed your test. A friend offers to lend you their car for the weekend and says it's insured.",
       "question": {
-        "prompt": "What must you check before you drive it?",
+        "prompt": "Can you drive it?",
         "options": [
           {
             "id": "a",
-            "text": "Nothing — their insurance covers anyone who drives it",
+            "text": "Yes — if a car is insured, anyone can drive it",
             "correct": false,
             "misconceptionId": "m.docs.car-insured-anyone-drives"
           },
           {
             "id": "b",
-            "text": "That the car is insured for you to drive",
+            "text": "Only once you've checked a policy covers you to drive it",
             "correct": true
           },
           {
             "id": "c",
-            "text": "That it has enough fuel to get you home",
+            "text": "Yes, as long as your friend is in the car with you",
             "correct": false
           }
         ],
-        "explanation": "Insurance covers named drivers, not the car itself. Check you're covered on their policy or your own before you drive."
+        "explanation": "A car being insured doesn't mean you are. Before you drive, make sure their policy or your own covers you."
       }
     },
     {
@@ -42,22 +42,22 @@
       "title": "The legal minimum",
       "body": "By law you need at least third-party insurance. It pays for damage and injury you cause to others — not for your own car.",
       "question": {
-        "prompt": "You're choosing car insurance. What's the least cover the law allows?",
+        "prompt": "A friend says the law makes you buy fully comprehensive cover. What's the least the law actually requires?",
         "options": [
           {
             "id": "a",
-            "text": "Third party only",
+            "text": "Third-party cover",
             "correct": true
           },
           {
             "id": "b",
-            "text": "Fully comprehensive",
+            "text": "Fully comprehensive cover",
             "correct": false,
             "misconceptionId": "m.docs.comprehensive-required"
           },
           {
             "id": "c",
-            "text": "Third party, fire and theft",
+            "text": "Third party plus fire and theft cover",
             "correct": false
           }
         ],
@@ -71,18 +71,18 @@
       "sourceRef": "HC-annex3",
       "a": {
         "label": "No valid MOT",
-        "body": "Illegal to drive, and it may invalidate your insurance."
+        "body": "Most cars need one from 3 years old. If yours does, driving without one is illegal, even for a short trip."
       },
       "b": {
-        "label": "Driving to a booked MOT",
-        "body": "Allowed if it's booked in advance and the car is otherwise roadworthy."
+        "label": "The exceptions",
+        "body": "You may drive to a test booked in advance, or to a garage for repairs the test needs."
       },
       "question": {
-        "prompt": "Your car needs an MOT. When may you drive it without a current certificate?",
+        "prompt": "Your MOT ran out yesterday and you've booked a test for Friday. When may you drive the car before then?",
         "options": [
           {
             "id": "a",
-            "text": "For a month after it runs out, as a grace period",
+            "text": "Any time this month — there's a grace period",
             "correct": false,
             "misconceptionId": "m.docs.mot-grace-period"
           },
@@ -93,7 +93,7 @@
           },
           {
             "id": "c",
-            "text": "When driving to a booked MOT appointment",
+            "text": "Only to the test, or to a garage for repairs needed to pass it",
             "correct": true
           }
         ],
@@ -127,7 +127,7 @@
             "correct": false
           }
         ],
-        "explanation": "DVLA uses the V5C to reach you — for tax reminders, and for fines. An old address doesn't excuse you."
+        "explanation": "Keeping the V5C up to date is the registered keeper's legal duty. Tell DVLA promptly about a new address or name."
       }
     },
     {
@@ -165,28 +165,28 @@
       "conceptId": "c.docs.health-dvla",
       "sourceRef": "HC-90",
       "title": "Your health and DVLA",
-      "body": "You must tell DVLA about any medical condition that could affect your driving — it's your duty, not your doctor's.",
+      "body": "Only drive when you're fit to. If your health may affect your driving, the law says you must tell DVLA yourself. Don't leave it to your doctor.",
       "question": {
-        "prompt": "When must you contact DVLA?",
+        "prompt": "Your doctor tells you a new condition may affect your driving. Who must tell DVLA?",
         "options": [
           {
             "id": "a",
-            "text": "Only if your doctor says you must stop driving",
+            "text": "Your doctor — it's their job, not yours",
             "correct": false,
             "misconceptionId": "m.docs.doctor-tells-dvla"
           },
           {
             "id": "b",
-            "text": "Whenever you change your insurer",
+            "text": "Your insurer, at your next renewal",
             "correct": false
           },
           {
             "id": "c",
-            "text": "When a health condition could affect your driving",
+            "text": "You must tell DVLA yourself",
             "correct": true
           }
         ],
-        "explanation": "Some conditions, and some treatments, affect your fitness to drive. Telling DVLA is the law."
+        "explanation": "The law puts this duty on the driver. DVLA needs to know about any condition that could make your driving unsafe."
       }
     },
     {

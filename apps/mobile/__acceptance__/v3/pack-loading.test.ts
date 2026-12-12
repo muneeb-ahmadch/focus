@@ -28,7 +28,7 @@ const AUTHORED: Record<string, number> = {
   'route-1': 5,
   'route-2': 5,
   'route-3': 5,
-  'route-4': 5,
+  'route-4': 6,
   'route-5': 5,
   'route-6': 5,
   'route-7': 6,

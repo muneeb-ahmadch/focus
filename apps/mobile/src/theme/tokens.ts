@@ -97,6 +97,26 @@ export const FIXED = {
   knobShadow: '0px 1px 3px rgba(0,0,0,0.25)',
   // faint pill on the navy hero panel
   heroTint: 'rgba(255,255,255,0.08)',
+  // road signs keep their real colours in every theme
+  signFace: '#FFFFFF',
+  signInk: '#111111',
+  // letterbox behind a DVSA video clip, black like any video player in every theme
+  videoBg: '#000000',
+} as const;
+
+// Night Drive colours for the opening animation, which plays before the theme and settings load.
+export const SPLASH = {
+  navy: '#13203A',
+  navyDeep: '#0B1428',
+  skyline: '#1B2A4D',
+  kerb: '#2A3A5E',
+  amber: '#F2A516',
+  paper: '#F4F1EA',
+  muted: '#B9C1D6',
+  // amber mixed into navy reads as grey, so the moon's halo is a cool moonlight blue
+  moonlight: '#A9BCEB',
+  lamp: '#FFD27A',
+  crater: '#E8B34A',
 } as const;
 
 // Mission-complete confetti, in the Night Drive palette.

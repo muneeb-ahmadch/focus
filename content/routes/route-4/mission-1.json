@@ -10,29 +10,29 @@
       "type": "scene_decision",
       "conceptId": "c.junction.unmarked-crossroads",
       "sourceRef": "HC-146",
-      "scene": "A quiet residential crossroads. There are no signs, no give-way lines and no markings on any of the four roads.",
+      "scene": "Two quiet side roads cross each other. There are no signs or road markings at all, and a van is coming from the road on your right.",
       "question": {
-        "prompt": "Who has priority here?",
+        "prompt": "What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "You do, because your road is wider",
+            "text": "Go first — your road is the wider one",
             "correct": false,
             "misconceptionId": "m.junction.wider-road-wins"
           },
           {
             "id": "b",
-            "text": "No-one — you both have to be sure before you go",
+            "text": "Slow down, look all around and be ready to give way",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Whoever gets there first",
+            "text": "Go first if you'll reach the junction before the van",
             "correct": false,
             "misconceptionId": "m.junction.first-to-arrive"
           }
         ],
-        "explanation": "At an unmarked crossroads nobody has priority. Slow right down, look both ways, and be ready to give way."
+        "explanation": "At an unmarked crossroads nobody has priority. Slow right down, look in every direction and be ready to give way."
       }
     },
     {
@@ -41,29 +41,29 @@
       "conceptId": "c.junction.box-clear-exit",
       "sourceRef": "HC-174",
       "title": "Keep the box clear",
-      "body": "Enter a yellow box junction only when your exit road is clear, so you can drive straight across without stopping in it.",
+      "body": "Only enter a yellow box junction when your exit road or lane is clear, so you won't end up stopped inside the box.",
       "question": {
-        "prompt": "Traffic is queuing on the far side of a yellow box junction. When can you drive into the box?",
+        "prompt": "You're going straight on. The lights are green, but traffic is queuing just past the box junction. What do you do?",
         "options": [
           {
             "id": "a",
-            "text": "As soon as the lights turn green",
+            "text": "Go — a green light means you can enter the box",
             "correct": false,
             "misconceptionId": "m.markings.green-overrides-box"
           },
           {
             "id": "b",
-            "text": "When your exit road is clear",
+            "text": "Wait outside the box until there's room for you past it",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Whenever the traffic ahead is queuing slowly",
+            "text": "Edge into the box, as the queue is moving slowly",
             "correct": false,
             "misconceptionId": "m.markings.box-queueing-ok"
           }
         ],
-        "explanation": "The box exists to keep the junction flowing. If you would have to stop inside it, wait outside it."
+        "explanation": "Green isn't enough. The box stops queues blocking the junction, so if you'd have to stop inside it, wait outside it."
       }
     },
     {
@@ -77,10 +77,10 @@
       },
       "b": {
         "label": "Turning right",
-        "body": "You may wait in the box when the only thing stopping you is oncoming traffic."
+        "body": "You may wait in the box if your exit is clear and only oncoming traffic or other right-turners hold you up."
       },
       "question": {
-        "prompt": "You're turning right and oncoming traffic is holding you up. What may you do?",
+        "prompt": "You're turning right at a box junction and oncoming traffic is holding you up. What may you do?",
         "options": [
           {
             "id": "a",
@@ -99,7 +99,7 @@
             "correct": false
           }
         ],
-        "explanation": "The right-turn wait is the one exception to keeping the box clear — and your exit still has to be clear."
+        "explanation": "Turning right is the one time you may wait in the box, and only with your exit clear. At signalled roundabouts, never stop in it."
       }
     },
     {
@@ -107,28 +107,28 @@
       "type": "scene_decision",
       "conceptId": "c.junction.turn-right-crossroads",
       "sourceRef": "HC-181",
-      "scene": "You're turning right at a crossroads. A driver coming the other way is turning right too, and you meet in the middle.",
+      "scene": "You and an oncoming van both want to turn right at a crossroads. There are no markings to show you how to turn.",
       "question": {
-        "prompt": "Why is it usually better to pass behind each other?",
+        "prompt": "Which way of turning is generally safer?",
         "options": [
           {
             "id": "a",
-            "text": "It gets both of you through more quickly",
+            "text": "In front of each other — it gets you both through faster",
             "correct": false
           },
           {
             "id": "b",
-            "text": "You each get a clearer view of the traffic coming towards you",
+            "text": "Behind each other — you can see traffic coming towards you",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Once you've started to turn, oncoming traffic must wait for you",
+            "text": "Either — once you've started to turn, oncoming traffic has to wait for you",
             "correct": false,
             "misconceptionId": "m.junction.right-turn-priority"
           }
         ],
-        "explanation": "Passing behind each other keeps your view along the road open. Nose to nose, you each hide what the other needs to see."
+        "explanation": "Passing behind keeps your view of oncoming traffic clear; turning in front, the van can hide bikes. Layout, markings or the van's position may decide it."
       }
     },
     {
@@ -137,9 +137,9 @@
       "conceptId": "c.junction.obstruction-give-way",
       "sourceRef": "HC-163",
       "title": "Whose side is blocked?",
-      "body": "When parked cars or roadworks block your side of the road, the gap belongs to oncoming traffic. Wait until it's clear.",
+      "body": "If parked cars or roadworks block your side of the road, give way to oncoming traffic. Only pass when there's room to do it safely.",
       "question": {
-        "prompt": "Parked cars block your side and a car is coming the other way. What do you do?",
+        "prompt": "Parked cars block your side of a narrow street, and a bus is coming the other way. What do you do?",
         "options": [
           {
             "id": "a",
@@ -159,7 +159,7 @@
             "misconceptionId": "m.junction.flash-means-go"
           }
         ],
-        "explanation": "The obstruction is yours to deal with, so the road is theirs. Hold back where you can see and be seen."
+        "explanation": "The obstruction is on your side, so oncoming traffic goes first. Wait until there's room to pass safely."
       }
     },
     {
@@ -167,7 +167,7 @@
       "type": "scene_decision",
       "conceptId": "c.junction.narrow-central-reservation",
       "sourceRef": "HC-173",
-      "scene": "You're waiting to turn right onto a dual carriageway. The gap in the central reservation is shorter than your car.",
+      "scene": "You're waiting to turn right onto a dual carriageway. The central reservation isn't deep enough for the whole length of your car.",
       "question": {
         "prompt": "What should you do?",
         "options": [
@@ -184,7 +184,7 @@
           },
           {
             "id": "c",
-            "text": "Turn left and make a U-turn further along",
+            "text": "Go when the near side is clear — far-side traffic will slow for you",
             "correct": false
           }
         ],
@@ -195,10 +195,10 @@
       "id": "r4-m1-s7",
       "type": "misconception",
       "conceptId": "c.junction.headlight-flash",
-      "sourceRef": "HC-110",
+      "sourceRef": "HC-111",
       "wrongBelief": "A driver flashing their headlights at a junction is telling you it's safe to pull out.",
       "question": {
-        "prompt": "What does a flash of headlights actually tell you?",
+        "prompt": "What can you safely take a flash of headlights to mean?",
         "options": [
           {
             "id": "a",
@@ -217,7 +217,7 @@
             "correct": false
           }
         ],
-        "explanation": "Flashing headlights means the same as the horn: 'I am here.' It is never a signal that the road is safe."
+        "explanation": "Like the horn, a flash should only tell others you're there. It is never a signal that the road is safe."
       },
       "repairNote": "A flash only says someone is there. Whether it's safe to emerge is still your judgement, not theirs."
     },

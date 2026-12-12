@@ -80,7 +80,7 @@
           },
           {
             "id": "b",
-            "text": "One car length",
+            "text": "About one car length",
             "correct": false,
             "misconceptionId": "m.stopping.car-length-rule"
           },
@@ -135,9 +135,9 @@
       "conceptId": "c.stopping.distances",
       "sourceRef": "HC-126",
       "title": "Know your distances",
-      "body": "Typical overall stopping distances: about 23 m at 30 mph, 53 m at 50 mph, 96 m at 70 mph.",
+      "body": "Typical overall stopping distances on a dry road: about 23 m at 30 mph, 53 m at 50 mph, 96 m at 70 mph.",
       "question": {
-        "prompt": "The typical overall stopping distance at 70 mph is about…",
+        "prompt": "On a dry road, the typical overall stopping distance at 70 mph is about…",
         "options": [
           {
             "id": "a",
@@ -163,7 +163,7 @@
       "id": "r1-m2-s6",
       "type": "scene_decision",
       "conceptId": "c.stopping.tailgating",
-      "sourceRef": "HC-168",
+      "sourceRef": "HC-126",
       "scene": "On a main road, the car behind is tailgating you — far too close for comfort.",
       "question": {
         "prompt": "What should you do?",
@@ -256,7 +256,7 @@
           "options": [
             {
               "id": "a",
-              "text": "One car length",
+              "text": "About one car length",
               "correct": false,
               "misconceptionId": "m.stopping.car-length-rule"
             },
@@ -300,7 +300,7 @@
         {
           "conceptId": "c.stopping.distances",
           "sourceRef": "HC-126",
-          "prompt": "The typical overall stopping distance at 30 mph is about…",
+          "prompt": "On a dry road, the typical overall stopping distance at 30 mph is about…",
           "options": [
             {
               "id": "a",
@@ -322,7 +322,7 @@
         },
         {
           "conceptId": "c.stopping.tailgating",
-          "sourceRef": "HC-168",
+          "sourceRef": "HC-126",
           "prompt": "If you are being tailgated, you should…",
           "options": [
             {
@@ -338,7 +338,7 @@
             },
             {
               "id": "c",
-              "text": "Match the speed of the car behind",
+              "text": "Put your hazard lights on to warn them off",
               "correct": false
             }
           ],

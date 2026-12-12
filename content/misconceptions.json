@@ -11,7 +11,7 @@
     "conceptId": "c.speed.nsl-sign",
     "wrongBelief": "The national speed limit sign means there is no speed limit.",
     "repairNote": "It ends local limits: the national limit for your vehicle and road type now applies.",
-    "sourceRef": "HC-124"
+    "sourceRef": "KYTS-order"
   },
   {
     "misconceptionId": "m.speed.nsl-is-70-everywhere",
@@ -24,7 +24,7 @@
     "misconceptionId": "m.speed.limit-by-feel",
     "conceptId": "c.speed.default-limits",
     "wrongBelief": "With no speed limit signs in sight, you should just drive at whatever feels safe.",
-    "repairNote": "Street lighting normally means a 30 mph limit applies unless signs show otherwise.",
+    "repairNote": "Street lighting normally means a 30 mph limit (20 mph in Wales) unless signs show otherwise.",
     "sourceRef": "HC-124"
   },
   {
@@ -67,14 +67,14 @@
     "conceptId": "c.stopping.tailgating",
     "wrongBelief": "If someone is tailgating you, you should brake hard to warn them off.",
     "repairNote": "Ease back: a bigger gap ahead gives you and the tailgater room to stop safely.",
-    "sourceRef": "HC-168"
+    "sourceRef": "HC-126"
   },
   {
     "misconceptionId": "m.stopping.abs-stops-instantly",
     "conceptId": "c.stopping.components",
     "wrongBelief": "Modern brakes remove the need for any gap behind the car in front.",
-    "repairNote": "Thinking distance exists because you travel on while you react — then braking begins.",
-    "sourceRef": "HC-126"
+    "repairNote": "Don't count on ABS or good brakes to stop you sooner. You still travel while you react, then need braking distance on top.",
+    "sourceRef": "HC-120"
   },
   {
     "misconceptionId": "m.stopping.instant-reactions",
@@ -87,7 +87,7 @@
     "misconceptionId": "m.markings.solid-allows-slow-overtakes",
     "conceptId": "c.markings.double-white",
     "wrongBelief": "You may cross a solid white centre line to overtake any vehicle slower than you.",
-    "repairNote": "Exceptions: entering premises or a side road, or passing a cycle, horse or works vehicle at 10 mph or less.",
+    "repairNote": "If safe, you may cross to enter premises or a side road, pass a stationary vehicle blocking your lane, or a cycle, horse or works vehicle at 10 mph or less.",
     "sourceRef": "HC-129"
   },
   {
@@ -101,21 +101,21 @@
     "misconceptionId": "m.markings.hatched-is-spare-lane",
     "conceptId": "c.markings.hatched",
     "wrongBelief": "A hatched area with solid white borders may be entered any time traffic is slow.",
-    "repairNote": "Solid borders mean keep out except in an emergency; broken borders mean only if necessary and safe.",
+    "repairNote": "Chevrons with a solid border: emergencies only. Broken border: only if necessary and safe. Hatching inside double white lines: the lines' exceptions apply.",
     "sourceRef": "HC-130"
   },
   {
     "misconceptionId": "m.markings.box-queueing-ok",
     "conceptId": "c.markings.box-junction",
     "wrongBelief": "You may wait inside a box junction while queueing straight ahead behind slow traffic.",
-    "repairNote": "The right-turn wait is the one exception to keeping the box clear.",
+    "repairNote": "Don't enter the box until your exit is clear. You may only wait in it to turn right with your exit clear, never at a signalled roundabout.",
     "sourceRef": "HC-174"
   },
   {
     "misconceptionId": "m.markings.box-no-waiting-ever",
     "conceptId": "c.markings.box-junction",
     "wrongBelief": "A box junction must always stay empty — you may never wait inside one.",
-    "repairNote": "The right-turn wait is the one exception to keeping the box clear.",
+    "repairNote": "You may wait in the box to turn right if your exit is clear and only oncoming traffic or right-turners hold you up. Not at signalled roundabouts.",
     "sourceRef": "HC-174"
   },
   {
@@ -148,10 +148,10 @@
   },
   {
     "misconceptionId": "m.lights.sidelights-enough",
-    "conceptId": "c.lights.dipped",
-    "wrongBelief": "Driving through a lit town centre at night, sidelights only are enough.",
-    "repairNote": "Built-up areas at night call for dipped headlights — seen without dazzling.",
-    "sourceRef": "HC-115"
+    "conceptId": "c.lights.night",
+    "wrongBelief": "On an unlit road at night, sidelights alone are enough.",
+    "repairNote": "On a road without lit street lights, you must use headlights at night. Sidelights alone are not enough.",
+    "sourceRef": "HC-113"
   },
   {
     "misconceptionId": "m.lights.flash-back",
@@ -171,7 +171,7 @@
     "misconceptionId": "m.lights.fog-leave-on",
     "conceptId": "c.lights.fog",
     "wrongBelief": "Once fog clears, you may leave your rear fog lights on until you park.",
-    "repairNote": "Fog lights must go off when visibility improves — they dazzle and hide your brake lights.",
+    "repairNote": "Fog lights must go off when visibility improves. They dazzle others and can hide your brake lights.",
     "sourceRef": "HC-236"
   },
   {
@@ -192,14 +192,14 @@
     "misconceptionId": "m.sharing.cars-first-at-junctions",
     "conceptId": "c.sharing.junction-pedestrians",
     "wrongBelief": "When a pedestrian is waiting to cross, you should turn quickly before they step out.",
-    "repairNote": "Give way to pedestrians crossing or waiting to cross a road you turn into or from.",
+    "repairNote": "Let people cross first if they're on, or waiting to cross, the road you're turning into or out of.",
     "sourceRef": "HC-170"
   },
   {
     "misconceptionId": "m.sharing.beat-the-cyclist",
     "conceptId": "c.sharing.cyclists",
     "wrongBelief": "When a cyclist is going straight on, you should accelerate to turn in ahead of them.",
-    "repairNote": "Riders going ahead have priority — turning across them causes serious collisions.",
+    "repairNote": "Riders going straight ahead have priority. Don't turn if they'd have to stop or swerve.",
     "sourceRef": "HC-H3"
   },
   {
@@ -240,37 +240,37 @@
   {
     "misconceptionId": "m.signs.warning-is-order",
     "conceptId": "c.signs.warning-grammar",
-    "wrongBelief": "A red-bordered triangular sign is an order you must obey.",
-    "repairNote": "Triangles warn of a hazard ahead. Only circles give orders — a warning tells you to prepare, not obey.",
+    "wrongBelief": "A red-bordered triangle pointing up is an order you must obey.",
+    "repairNote": "Triangles pointing up warn of a hazard ahead. Orders come mainly from circles, plus STOP and GIVE WAY signs. A warning tells you to prepare.",
     "sourceRef": "KYTS-shapes"
   },
   {
     "misconceptionId": "m.signs.crossroads-is-give-way",
     "conceptId": "c.signs.warning-crossroads",
     "wrongBelief": "The crossroads warning triangle means you must give way.",
-    "repairNote": "It warns that roads cross ahead so you watch both ways; priority is set by separate signs or markings.",
+    "repairNote": "It warns that roads cross ahead so you watch both ways. The broader line shows which road has priority; the sign is not a give-way order.",
     "sourceRef": "KYTS-warning"
   },
   {
     "misconceptionId": "m.signs.t-junction-is-crossroads",
     "conceptId": "c.signs.warning-t-junction",
     "wrongBelief": "A T-junction warning sign means there is a crossroads ahead.",
-    "repairNote": "A T-shape warns your road ends at a junction ahead; a plus-shape warns of a crossroads. Read the symbol.",
+    "repairNote": "A T-shape warns of a T-junction, with no road straight on; a plus-shape warns of a crossroads. Read the symbol.",
     "sourceRef": "KYTS-warning"
   },
   {
     "misconceptionId": "m.signs.road-narrows-one-side",
     "conceptId": "c.signs.warning-road-narrows",
     "wrongBelief": "The road-narrows sign always warns the road narrows on the right only.",
-    "repairNote": "The arrows show which side narrows — the left, the right, or both. Read the symbol before you commit.",
+    "repairNote": "The bending lines show which side narrows — the left, the right, or both. Read the symbol before you commit.",
     "sourceRef": "KYTS-warning"
   },
   {
     "misconceptionId": "m.signs.steep-hill-brake-hard",
     "conceptId": "c.signs.warning-steep-hill",
     "wrongBelief": "On a steep downhill you should hold the brakes down all the way to the bottom.",
-    "repairNote": "Choose a lower gear early so engine braking holds your speed; riding the brakes can overheat and fade them.",
-    "sourceRef": "KYTS-warning"
+    "repairNote": "Choose a lower gear before the slope so engine braking helps hold your speed; heavy footbrake use can make the brakes less effective.",
+    "sourceRef": "HC-160"
   },
   {
     "misconceptionId": "m.signs.ice-sign-means-gritted",
@@ -311,14 +311,14 @@
     "misconceptionId": "m.signs.no-overtaking-advisory",
     "conceptId": "c.signs.order-no-overtaking",
     "wrongBelief": "The no-overtaking sign is just advice you can ignore if the road looks clear.",
-    "repairNote": "It is an order: you must not overtake until you pass the sign that ends the restriction.",
+    "repairNote": "It is an order, not advice: you must not overtake, even if the road looks clear.",
     "sourceRef": "KYTS-order"
   },
   {
     "misconceptionId": "m.signs.speed-limit-is-minimum",
     "conceptId": "c.signs.order-speed-limit",
     "wrongBelief": "A red ring around a number is a minimum speed you must reach.",
-    "repairNote": "A red ring around a number is a compulsory maximum — never a minimum or a target.",
+    "repairNote": "A red ring around a speed in mph is a compulsory maximum — never a minimum or a target.",
     "sourceRef": "KYTS-order"
   },
   {
@@ -346,14 +346,14 @@
     "misconceptionId": "m.signs.brown-is-warning",
     "conceptId": "c.signs.info-tourist",
     "wrongBelief": "A brown sign is warning you of a hazard at the attraction.",
-    "repairNote": "Brown signs give tourist directions and information — they never warn of danger.",
+    "repairNote": "Brown signs give directions to tourist attractions and facilities. Hazard warnings come on red triangles, not brown signs.",
     "sourceRef": "KYTS-info"
   },
   {
     "misconceptionId": "m.signs.blue-p-is-no-parking",
     "conceptId": "c.signs.info-parking",
     "wrongBelief": "A blue sign with a white P means no parking, keep moving.",
-    "repairNote": "A blue sign with a white P points you TO parking. A parking prohibition is a red-and-blue circular sign.",
+    "repairNote": "A blue sign with a white P marks a parking place, here or ahead. A parking ban is shown on a red-ringed circular sign instead.",
     "sourceRef": "KYTS-info"
   },
   {
@@ -374,7 +374,7 @@
     "misconceptionId": "m.signs.cross-solid-if-clear",
     "conceptId": "c.signs.markings-double-white",
     "wrongBelief": "You may cross a solid white centre line whenever the road ahead looks clear.",
-    "repairNote": "Where the line nearest you is solid you must not cross it to overtake — wait until it becomes broken.",
+    "repairNote": "However clear the road looks, you must not cross a solid line on your side to overtake. Exceptions are narrow, like a cyclist doing 10 mph or less.",
     "sourceRef": "KYTS-markings"
   },
   {
@@ -403,7 +403,7 @@
     "conceptId": "c.signs.signal-green-blocked",
     "wrongBelief": "A green light means you may enter the junction whatever is happening beyond it.",
     "repairNote": "Green means go on only if the way is clear — if your exit is blocked, hold back behind the line.",
-    "sourceRef": "KYTS-signals"
+    "sourceRef": "HC-176"
   },
   {
     "misconceptionId": "m.signs.filter-arrow-any-direction",
@@ -416,21 +416,21 @@
     "misconceptionId": "m.signs.flashing-red-if-clear",
     "conceptId": "c.signs.signal-flashing-red",
     "wrongBelief": "You may cross at flashing red lights once the way looks clear.",
-    "repairNote": "Flashing red means stop and wait until they stop flashing — a second train or a closing bridge may follow.",
-    "sourceRef": "KYTS-signals"
+    "repairNote": "Flashing red means stop, and wait until they stop flashing — if they keep flashing after a train, another one is coming.",
+    "sourceRef": "HC-293"
   },
   {
     "misconceptionId": "m.signs.gantry-applies-to-all",
     "conceptId": "c.signs.gantry-red-x",
     "wrongBelief": "A red X on a gantry closes the whole carriageway, not just the lane below it.",
-    "repairNote": "Gantry signals are lane-specific — a red X above your lane only closes that lane, so move into an open one.",
+    "repairNote": "A red X above one lane closes only that lane. Move to an open one when it's safe, or stop if you can't. The road is closed only if every lane shows closed.",
     "sourceRef": "KYTS-motorway"
   },
   {
     "misconceptionId": "m.signs.gantry-limit-minimum",
     "conceptId": "c.signs.gantry-temporary-limit",
     "wrongBelief": "A speed shown on a motorway gantry is a minimum you must keep up to.",
-    "repairNote": "A gantry speed is a temporary maximum, never a minimum — shown in a red ring it's the legal limit.",
+    "repairNote": "A gantry speed is a temporary maximum, never a minimum. In a red ring it's the legal limit; without one it's the top speed advised.",
     "sourceRef": "KYTS-motorway"
   },
   {
@@ -451,15 +451,15 @@
     "misconceptionId": "m.signs.broken-line-must-stop",
     "conceptId": "c.signs.context-give-way-line",
     "wrongBelief": "A broken white line across a junction means you must stop, like a stop line.",
-    "repairNote": "Broken means give way — stay behind it and emerge when it's safe. Only a solid stop line means stop every time.",
+    "repairNote": "Broken means give way — stay behind it and emerge when it's safe. Only a solid line at a STOP sign means stop every time.",
     "sourceRef": "KYTS-markings"
   },
   {
     "misconceptionId": "m.signs.hazard-line-lane-divider",
     "conceptId": "c.signs.context-hazard-line",
     "wrongBelief": "Long white lines down the middle of the road are just an ordinary lane marking.",
-    "repairNote": "When the marks are longer than the gaps it's a hazard warning line — a hazard is coming, so don't overtake.",
-    "sourceRef": "KYTS-markings"
+    "repairNote": "When the marks are longer than the gaps it's a hazard warning line — a hazard is coming, so only cross it if you can see the road ahead is clear.",
+    "sourceRef": "HC-127"
   },
   {
     "misconceptionId": "m.signs.zigzag-short-stop-ok",
@@ -473,7 +473,7 @@
     "conceptId": "c.signs.context-lights-failed",
     "wrongBelief": "When traffic lights fail, traffic on the main road keeps its priority.",
     "repairNote": "Nobody has priority at failed lights — treat it as an unmarked crossroads and be ready to stop.",
-    "sourceRef": "KYTS-signals"
+    "sourceRef": "HC-176"
   },
   {
     "misconceptionId": "m.signs.officer-below-signs",
@@ -487,14 +487,14 @@
     "conceptId": "c.hazard.parked-doors",
     "wrongBelief": "A parked car isn't a hazard — it isn't going anywhere.",
     "repairNote": "Someone may open a door or step out. Pass parked cars slowly and leave room for a door.",
-    "sourceRef": "HC-206"
+    "sourceRef": "HC-152"
   },
   {
     "misconceptionId": "m.hazard.watch-the-car-ahead",
     "conceptId": "c.hazard.scanning",
     "wrongBelief": "Watching the vehicle in front closely is all the observation you need.",
     "repairNote": "Scan far ahead, close in and behind — the hazard that catches you out is the one you never looked at.",
-    "sourceRef": "HC-160"
+    "sourceRef": "HC-161"
   },
   {
     "misconceptionId": "m.hazard.children-will-look",
@@ -521,22 +521,22 @@
     "misconceptionId": "m.hazard.blind-junction-rush",
     "conceptId": "c.hazard.restricted-view",
     "wrongBelief": "If you can't see at a junction, edging out fast gets it over with.",
-    "repairNote": "Creep forward until you can see. Traffic can't see you either — if you don't know it's clear, don't go.",
+    "repairNote": "Slow down and edge forward bit by bit, looking all around. You're hidden from other traffic too, so wait for a gap that's big enough.",
     "sourceRef": "HC-170"
   },
   {
     "misconceptionId": "m.hazard.fast-reactions-cover",
     "conceptId": "c.hazard.plan-early",
     "wrongBelief": "Good reactions make up for not looking far ahead.",
-    "repairNote": "Reacting quickly still costs you thinking distance. Planning early is what keeps the gap you need.",
-    "sourceRef": "HC-147"
+    "repairNote": "However quick you are, the car keeps moving before you even brake. Spot hazards early so you have time and room to stop.",
+    "sourceRef": "HC-126"
   },
   {
     "misconceptionId": "m.lights.fog-front-and-rear-same",
     "conceptId": "c.hazard.fog-rear-masks-brakes",
     "wrongBelief": "Front and rear fog lights do the same job, so it makes no difference which are left on.",
-    "repairNote": "Front fogs help you see; rear fogs help you be seen — and in clear weather rear fogs read as brake lights.",
-    "sourceRef": "HC-114"
+    "repairNote": "Left on in clear weather, front fogs dazzle oncoming drivers, and rear fogs can also hide your brake lights from drivers behind.",
+    "sourceRef": "HC-236"
   },
   {
     "misconceptionId": "m.lights.daytime-needs-no-lights",
@@ -549,28 +549,28 @@
     "misconceptionId": "m.hazard.fog-follow-tail-lights",
     "conceptId": "c.hazard.fog-following-gap",
     "wrongBelief": "In fog, sitting close behind the tail lights ahead is the safest way to keep your place.",
-    "repairNote": "That driver sees hazards as late as you do and may stop suddenly. Stay well back.",
+    "repairNote": "That driver also sees hazards only when close, and may stop suddenly. Stay well back.",
     "sourceRef": "HC-235"
   },
   {
     "misconceptionId": "m.hazard.fog-speed-by-feel",
     "conceptId": "c.hazard.fog-speed",
     "wrongBelief": "In fog you can hold your normal speed as long as you concentrate hard.",
-    "repairNote": "Drive at a speed you could stop within the distance you can see to be clear.",
-    "sourceRef": "HC-234"
+    "repairNote": "Slow down until you could stop well short of the furthest point you can see clearly.",
+    "sourceRef": "HC-235"
   },
   {
     "misconceptionId": "m.hazard.fog-just-drive-careful",
     "conceptId": "c.hazard.fog-journey-prep",
     "wrongBelief": "Fog only means taking a bit more care — nothing else about the journey changes.",
     "repairNote": "Allow more time, clean your windows and lights, and consider whether the journey is essential.",
-    "sourceRef": "HC-228"
+    "sourceRef": "DVSA-DES-s12"
   },
   {
     "misconceptionId": "m.stopping.wet-ice-same",
     "conceptId": "c.hazard.ice-ten-times",
     "wrongBelief": "Bad weather adds a bit to your stopping distance, whether it is wet or icy.",
-    "repairNote": "Wet roughly doubles it; ice can multiply it by ten — the two are nothing like each other.",
+    "repairNote": "Wet at least doubles it; ice can make it up to ten times longer — the two are nothing like each other.",
     "sourceRef": "HC-230"
   },
   {
@@ -578,14 +578,14 @@
     "conceptId": "c.hazard.ice-following-gap",
     "wrongBelief": "On ice you just need a slightly bigger gap than usual.",
     "repairNote": "Leave up to ten times the normal gap — on ice a small increase is nowhere near enough.",
-    "sourceRef": "HC-230"
+    "sourceRef": "HC-126"
   },
   {
     "misconceptionId": "m.stopping.tyres-legal-is-fine",
     "conceptId": "c.hazard.tyre-condition",
     "wrongBelief": "While tyres are above the legal tread limit they stop you just as well.",
-    "repairNote": "Tread depth and pressure change your braking distance long before a tyre becomes illegal.",
-    "sourceRef": "HC-126"
+    "repairNote": "Grip, and so your stopping distance, depends on tyre condition and pressure, not just on being above the legal limit.",
+    "sourceRef": "HC-annex6"
   },
   {
     "misconceptionId": "m.stopping.light-steering-is-good",
@@ -605,49 +605,49 @@
     "misconceptionId": "m.handling.coasting-saves",
     "conceptId": "c.hazard.coasting",
     "wrongBelief": "Rolling in neutral saves fuel and is harmless.",
-    "repairNote": "Coasting removes engine braking and steering response — less control, and no real benefit.",
+    "repairNote": "Coasting cuts out engine braking and affects your steering. To save fuel downhill, stay in gear and ease off the accelerator.",
     "sourceRef": "HC-122"
   },
   {
     "misconceptionId": "m.handling.brakes-only-slow-you",
     "conceptId": "c.hazard.engine-braking",
     "wrongBelief": "The brakes are the only thing that can slow the car down.",
-    "repairNote": "A lower gear brings engine braking — it slows you, settles the car and saves the brakes.",
+    "repairNote": "A lower gear brings engine braking, which helps you control your speed.",
     "sourceRef": "HC-160"
   },
   {
     "misconceptionId": "m.handling.ride-the-brakes-downhill",
     "conceptId": "c.hazard.steep-hill-control",
     "wrongBelief": "On a long descent, holding the brakes on all the way is the safe way down.",
-    "repairNote": "Select a low gear and use the brakes carefully — continuous braking overheats them and they fade.",
+    "repairNote": "Change down to a lower gear and brake with care. Brakes held on all the way down get hot and work less well.",
     "sourceRef": "HC-160"
   },
   {
     "misconceptionId": "m.handling.skids-just-happen",
     "conceptId": "c.hazard.skid-cause",
     "wrongBelief": "Skids are caused by the weather or the road, not by the driver.",
-    "repairNote": "The driver causes the skid — braking, steering or accelerating too harshly for the grip available.",
+    "repairNote": "Most skids come from the driver: harsh braking, steering or acceleration, or too much speed for the conditions.",
     "sourceRef": "HC-119"
   },
   {
     "misconceptionId": "m.handling.ice-low-gear-power",
     "conceptId": "c.hazard.icy-wheelspin",
     "wrongBelief": "On ice, pull away in a low gear with plenty of revs to get moving.",
-    "repairNote": "Use the highest gear you can and a light foot — power at the wheels is what spins them.",
+    "repairNote": "On ice, go slowly in the highest gear you can and be gentle with the pedals, so the tyres keep their grip.",
     "sourceRef": "HC-231"
   },
   {
     "misconceptionId": "m.handling.ice-is-visible",
     "conceptId": "c.hazard.icy-road-cue",
     "wrongBelief": "You can always see when a road is icy.",
-    "repairNote": "Ice can look like damp tarmac. Near-silent tyres and light steering are the warning you get.",
+    "repairNote": "Don't rely on seeing ice. Quiet tyres and light, unresponsive steering can mean the road is icy.",
     "sourceRef": "HC-231"
   },
   {
     "misconceptionId": "m.hazard.food-soaks-alcohol",
     "conceptId": "c.hazard.alcohol-none",
     "wrongBelief": "Eating a big meal or sticking to one drink keeps you fit to drive later.",
-    "repairNote": "Nothing speeds alcohol out of your body. If you are driving later in the day, drink none at all.",
+    "repairNote": "Food or sticking to one drink won't make you fit to drive. Alcohol takes hours to leave your body, so if you're driving later, drink none.",
     "sourceRef": "HC-95"
   },
   {
@@ -661,21 +661,21 @@
     "misconceptionId": "m.hazard.push-through-tiredness",
     "conceptId": "c.hazard.drowsy-stop",
     "wrongBelief": "Fresh air, loud music or driving slower will get you through a spell of drowsiness.",
-    "repairNote": "Those buy seconds, not alertness. Stop and rest as soon as you safely can.",
+    "repairNote": "None of these is a fix for tiredness. If you feel sleepy, stop somewhere safe and rest as soon as you can.",
     "sourceRef": "HC-91"
   },
   {
     "misconceptionId": "m.hazard.hard-shoulder-rest",
     "conceptId": "c.hazard.motorway-tiredness",
     "wrongBelief": "If you get tired on a motorway you can pull onto the hard shoulder for a rest.",
-    "repairNote": "The hard shoulder is for emergencies only. Leave at the next exit or services, then rest.",
+    "repairNote": "Never stop for a rest on a hard shoulder or in an emergency area. Leave at the next exit or services, then rest.",
     "sourceRef": "HC-91"
   },
   {
     "misconceptionId": "m.hazard.otc-medicine-safe",
     "conceptId": "c.hazard.medicine-drowsy",
     "wrongBelief": "Medicine you can buy without a prescription can't affect your driving.",
-    "repairNote": "Cough and cold remedies cause drowsiness too. Check the label, and ask your doctor if unsure.",
+    "repairNote": "Cough and cold remedies can cause drowsiness too. Check the label, and ask a pharmacist or doctor if unsure.",
     "sourceRef": "HC-96"
   },
   {
@@ -696,22 +696,22 @@
     "misconceptionId": "m.junction.wider-road-wins",
     "conceptId": "c.junction.unmarked-crossroads",
     "wrongBelief": "At an unmarked crossroads the wider or busier road has priority.",
-    "repairNote": "No-one has priority at an unmarked crossroads. Slow down, look both ways and be ready to give way.",
+    "repairNote": "No-one has priority at an unmarked crossroads. Slow down, look in every direction and be ready to give way.",
     "sourceRef": "HC-146"
   },
   {
     "misconceptionId": "m.junction.first-to-arrive",
     "conceptId": "c.junction.unmarked-crossroads",
     "wrongBelief": "Whoever reaches an unmarked crossroads first can go through.",
-    "repairNote": "Arriving first gives you nothing. Nobody has priority, so make sure the other driver has seen you.",
+    "repairNote": "Getting there first gives you no right to go. Nobody has priority, so slow down and be ready to give way.",
     "sourceRef": "HC-146"
   },
   {
     "misconceptionId": "m.junction.right-turn-priority",
     "conceptId": "c.junction.turn-right-crossroads",
     "wrongBelief": "Once you've started turning right, oncoming traffic has to wait for you.",
-    "repairNote": "Oncoming traffic keeps priority until you're across. Wait for a gap you're certain of before you commit.",
-    "sourceRef": "HC-181"
+    "repairNote": "Starting to turn doesn't make oncoming traffic wait for you. Only turn when there's a safe gap in the traffic coming towards you.",
+    "sourceRef": "HC-180"
   },
   {
     "misconceptionId": "m.junction.obstruction-first-come",
@@ -731,20 +731,20 @@
     "misconceptionId": "m.junction.flash-means-go",
     "conceptId": "c.junction.headlight-flash",
     "wrongBelief": "A flash of headlights is another driver inviting you to pull out.",
-    "repairNote": "Flashing headlights only means 'I am here'. Never move off on someone else's flash without checking yourself.",
-    "sourceRef": "HC-110"
+    "repairNote": "A flash should only tell you someone is there. Never move off on someone else's flash without checking it's safe yourself.",
+    "sourceRef": "HC-111"
   },
   {
     "misconceptionId": "m.junction.roundabout-priority-through",
     "conceptId": "c.junction.roundabout-sign",
     "wrongBelief": "A roundabout sign means you have priority through the junction ahead.",
-    "repairNote": "It only warns you a roundabout is coming. On it, you give way to traffic from your immediate right.",
+    "repairNote": "It only warns you a roundabout is coming. When you reach it, give way to traffic coming from your right.",
     "sourceRef": "KYTS-warning"
   },
   {
     "misconceptionId": "m.junction.mini-is-oneway",
     "conceptId": "c.junction.mini-roundabout-sign",
-    "wrongBelief": "A mini-roundabout is a one-way system you can enter from any side.",
+    "wrongBelief": "A mini-roundabout is a one-way system you can join without giving way.",
     "repairNote": "It's a roundabout like any other: approach it the same way and give way to traffic from your right.",
     "sourceRef": "HC-188"
   },
@@ -752,29 +752,29 @@
     "misconceptionId": "m.junction.mini-drive-over",
     "conceptId": "c.junction.mini-roundabout-markings",
     "wrongBelief": "The painted circle at a mini-roundabout is just a marking you can drive straight over.",
-    "repairNote": "Drive round the circle. Only vehicles physically too long to do so may pass over it.",
+    "repairNote": "Drive round the circle. Only vehicles physically too large to get round it may pass over it.",
     "sourceRef": "HC-188"
   },
   {
     "misconceptionId": "m.junction.roundabout-left-lane-always",
     "conceptId": "c.junction.roundabout-lane-choice",
     "wrongBelief": "You always join a roundabout in the left-hand lane, whichever exit you want.",
-    "repairNote": "Left lane for left or straight ahead; right lane, signalling right, when you're turning right.",
+    "repairNote": "Unless signs or markings say otherwise: left lane for left, usually for ahead too; right lane, signalling right, for turning right.",
     "sourceRef": "HC-186"
   },
   {
     "misconceptionId": "m.junction.lorry-position-tells-you",
     "conceptId": "c.junction.roundabout-long-vehicle",
     "wrongBelief": "A long vehicle's position on the road tells you which exit it's taking.",
-    "repairNote": "Long vehicles swing wide to get round. Read the indicators, not the position, and keep well back.",
+    "repairNote": "Long vehicles may swing wide to get round. Read the indicators, not the position, and keep well back.",
     "sourceRef": "HC-187"
   },
   {
     "misconceptionId": "m.junction.roundabout-exit-no-check",
     "conceptId": "c.junction.roundabout-exit-check",
     "wrongBelief": "Being already on a roundabout means you can cross to your exit without checking behind.",
-    "repairNote": "Mirror and blind spot first — cyclists and riders often stay left all the way round, on your inside.",
-    "sourceRef": "HC-187"
+    "repairNote": "Mirror and blind spot first — cyclists and horse riders may stay left all the way round, on your inside.",
+    "sourceRef": "HC-161"
   },
   {
     "misconceptionId": "m.crossings.flashing-amber-go",
@@ -787,15 +787,15 @@
     "misconceptionId": "m.crossings.puffin-flashes",
     "conceptId": "c.crossings.puffin-no-flashing",
     "wrongBelief": "Every light-controlled crossing has a flashing-amber phase.",
-    "repairNote": "A puffin has none: sensors hold the red while people cross, then a steady amber follows the green.",
+    "repairNote": "A puffin has none. Its sensors hold the red while people cross, and a steady amber follows the green, as at traffic lights.",
     "sourceRef": "HC-199"
   },
   {
     "misconceptionId": "m.crossings.cyclists-ride-any",
     "conceptId": "c.crossings.toucan",
     "wrongBelief": "Cyclists may ride across any pedestrian crossing.",
-    "repairNote": "Only a toucan is shared. At a pelican or puffin a cyclist should get off and push across.",
-    "sourceRef": "HC-199"
+    "repairNote": "No. Cyclists may ride across a toucan, or the cycle route of a parallel crossing. At a pelican, puffin or zebra they should get off and walk.",
+    "sourceRef": "HC-81"
   },
   {
     "misconceptionId": "m.crossings.zebra-only-when-stepped",
@@ -808,7 +808,7 @@
     "misconceptionId": "m.crossings.waving-is-polite",
     "conceptId": "c.crossings.never-wave",
     "wrongBelief": "Waving a pedestrian across is polite if you've checked your mirrors.",
-    "repairNote": "Never wave anyone across. Your mirrors can't see what an overtaking driver is about to do.",
+    "repairNote": "Never wave anyone across, mirrors or not. A vehicle you haven't seen, from behind or the other way, may not stop.",
     "sourceRef": "HC-195"
   },
   {
@@ -830,20 +830,20 @@
     "conceptId": "c.lanes.wrong-lane-late",
     "wrongBelief": "If you're in the wrong lane at a junction, cut across into the right one.",
     "repairNote": "Stay in your lane and find another way round. A last-moment change is how side-swipes happen.",
-    "sourceRef": "HC-134"
+    "sourceRef": "HC-133"
   },
   {
     "misconceptionId": "m.lanes.right-is-fast-lane",
     "conceptId": "c.lanes.dual-right-lane",
     "wrongBelief": "The right-hand lane of a dual carriageway is the fast lane, for anyone in a hurry.",
-    "repairNote": "It's for overtaking or turning right. Move back to the left as soon as you've finished.",
+    "repairNote": "It's for overtaking or turning right. Move back to the left once you've finished and it's safe.",
     "sourceRef": "HC-137"
   },
   {
     "misconceptionId": "m.lanes.oneway-right-only",
     "conceptId": "c.lanes.one-way-overtaking",
     "wrongBelief": "You may only ever overtake on the right, including in a one-way street.",
-    "repairNote": "In a one-way street all the traffic runs the same way, so you may pass on either side.",
+    "repairNote": "In a one-way street you may pass on either side when it's safe. Expect others to pass you on both sides too.",
     "sourceRef": "HC-143"
   },
   {
@@ -865,7 +865,7 @@
     "conceptId": "c.lanes.left-turn-position",
     "wrongBelief": "Move out to the middle of the road before turning left, so you can swing in.",
     "repairNote": "Keep well to the left. Swinging out opens a gap a cyclist or moped can ride straight into.",
-    "sourceRef": "HC-182"
+    "sourceRef": "HC-183"
   },
   {
     "misconceptionId": "m.lanes.signal-gives-priority",
@@ -885,7 +885,7 @@
     "misconceptionId": "m.rail.beat-the-barrier",
     "conceptId": "c.rail.red-flashing",
     "wrongBelief": "You can cross while the barrier is still up, even once the red lights are flashing.",
-    "repairNote": "Flashing red means stop, whatever the barrier is doing. The lights start well before the train arrives.",
+    "repairNote": "Flashing red means stop, even if the barrier is still up. A train is on its way.",
     "sourceRef": "HC-293"
   },
   {
@@ -899,7 +899,7 @@
     "misconceptionId": "m.rail.stop-on-crossing",
     "conceptId": "c.rail.amber-while-crossing",
     "wrongBelief": "If the warning starts while you're on a level crossing, stop and wait for the barrier.",
-    "repairNote": "Keep going and clear the crossing. Never stop on the rails.",
+    "repairNote": "Keep going until you're clear of the crossing. Never stop on the rails.",
     "sourceRef": "HC-293"
   },
   {
@@ -907,13 +907,13 @@
     "conceptId": "c.rail.countdown-markers",
     "wrongBelief": "White boards with red diagonal bars beside the road are roadworks markers.",
     "repairNote": "They count down to a concealed level crossing — three bars, two, one.",
-    "sourceRef": "KYTS-warning"
+    "sourceRef": "KYTS-level-crossings"
   },
   {
     "misconceptionId": "m.rail.lights-only-rule",
     "conceptId": "c.rail.exit-clear",
     "wrongBelief": "If no lights are flashing you can drive straight onto a level crossing.",
-    "repairNote": "The far side has to be clear too, so nothing can leave you stopped on the rails.",
+    "repairNote": "The far side has to be clear too. And some crossings have no lights at all, so look and listen for trains.",
     "sourceRef": "HC-291"
   },
   {
@@ -933,36 +933,36 @@
   {
     "misconceptionId": "m.vru.walkers-with-traffic",
     "conceptId": "c.vru.country-road-walkers",
-    "wrongBelief": "On a road with no pavement, walkers keep to the left like the traffic does.",
-    "repairNote": "Without a pavement they walk on the right, facing traffic — so they meet you head-on.",
+    "wrongBelief": "On a road with no pavement, people walking on their own should keep left, like the traffic.",
+    "repairNote": "Without a pavement, lone walkers are advised to keep right, facing traffic — so they usually come towards you on your side.",
     "sourceRef": "HC-2"
   },
   {
     "misconceptionId": "m.vru.red-band-blind-only",
     "conceptId": "c.vru.white-stick-red-band",
     "wrongBelief": "The red band on a white stick is just a reflective strip; the person is blind.",
-    "repairNote": "The red band means deaf as well as blind — they can neither see you nor hear your horn.",
+    "repairNote": "The red band means deaf as well as blind — they may not see you or hear your horn.",
     "sourceRef": "HC-207"
   },
   {
     "misconceptionId": "m.vru.dog-coat-trainer",
     "conceptId": "c.vru.assistance-dog-coat",
-    "wrongBelief": "A dog in a yellow or burgundy coat belongs to a trainer out working with a puppy.",
-    "repairNote": "That coat marks an assistance dog for a deaf owner, who may not hear you coming.",
-    "sourceRef": "HC-207"
+    "wrongBelief": "A dog in a yellow or burgundy coat is most likely in training, so its owner will hear you.",
+    "repairNote": "That coat usually marks a hearing dog for a deaf owner, who may not hear you coming.",
+    "sourceRef": "DVSA-DES-s10"
   },
   {
     "misconceptionId": "m.vru.green-means-my-turn",
     "conceptId": "c.vru.older-need-time",
     "wrongBelief": "Once the crossing light turns green the road is yours and pedestrians should hurry.",
     "repairNote": "Green means go only when the crossing is clear. Wait for anyone still on it, however slow.",
-    "sourceRef": "HC-207"
+    "sourceRef": "HC-198"
   },
   {
     "misconceptionId": "m.vru.patrol-is-advisory",
     "conceptId": "c.vru.school-patrol",
     "wrongBelief": "A school crossing patrol is only advising you to stop, so you can creep past when it looks clear.",
-    "repairNote": "Their 'stop' sign is an order. Stop, and stay stopped until they're back on the pavement.",
+    "repairNote": "Their 'Stop for children' sign is an order. Stay stopped for as long as they're showing it, even if the children look clear.",
     "sourceRef": "HC-210"
   },
   {
@@ -976,14 +976,14 @@
     "misconceptionId": "m.vru.school-zigzag-dropoff",
     "conceptId": "c.vru.school-zigzag",
     "wrongBelief": "You may stop on the school zigzags to drop off or pick up children.",
-    "repairNote": "No waiting or parking on them at all — they keep the crossing point visible from both sides.",
+    "repairNote": "Don't stop on them, not even for a quick drop-off. They keep children crossing able to see and be seen.",
     "sourceRef": "HC-238"
   },
   {
     "misconceptionId": "m.vru.reverse-mirrors-enough",
     "conceptId": "c.vru.reverse-get-out-check",
     "wrongBelief": "Your mirrors show you everything you need to see before you reverse.",
-    "repairNote": "A small child or a low obstruction sits entirely below the glass. If you can't be sure, get out and look.",
+    "repairNote": "A small child or a low obstruction can be hidden below the glass. If you can't be sure, get out and look, or get someone to guide you.",
     "sourceRef": "HC-202"
   },
   {
@@ -998,7 +998,7 @@
     "conceptId": "c.vru.reverse-give-way",
     "wrongBelief": "A pedestrian will wait for you to finish reversing before they cross behind you.",
     "repairNote": "Stop and give way to anyone wanting to cross behind you, and never wave them past.",
-    "sourceRef": "HC-202"
+    "sourceRef": "HC-206"
   },
   {
     "misconceptionId": "m.vru.looked-once-is-enough",
@@ -1012,13 +1012,13 @@
     "conceptId": "c.vru.windscreen-pillar",
     "wrongBelief": "Windscreen pillars are too narrow to hide anything that matters.",
     "repairNote": "At bends and junctions a pillar can hide a whole rider, cyclist or pedestrian. Move your head and look past it.",
-    "sourceRef": "HC-211"
+    "sourceRef": "DVSA-DES-s5"
   },
   {
     "misconceptionId": "m.vru.junction-look-for-cars",
     "conceptId": "c.vru.look-at-junctions",
     "wrongBelief": "At a junction you're looking for cars; anything smaller you'd notice anyway.",
-    "repairNote": "Bikes are exactly what drivers miss. Take particular care to look for motorcyclists and cyclists at junctions.",
+    "repairNote": "Riders are easy to miss at junctions, often hidden by other traffic. Look out for them on purpose, not just for cars.",
     "sourceRef": "HC-211"
   },
   {
@@ -1039,14 +1039,14 @@
     "misconceptionId": "m.vru.shoulder-look-means-balance",
     "conceptId": "c.vru.moto-lifesaver",
     "wrongBelief": "A rider glancing over their shoulder is just shifting their weight to keep balance.",
-    "repairNote": "It's a blind-spot check, and it usually means they're about to change direction.",
+    "repairNote": "It's a blind-spot check. It could mean they're about to pull out or turn, so give them room.",
     "sourceRef": "HC-212"
   },
   {
     "misconceptionId": "m.vru.lights-make-them-obvious",
     "conceptId": "c.vru.moto-conspicuity",
-    "wrongBelief": "A motorcycle showing a headlight in daylight is inviting you to pull out in front of it.",
-    "repairNote": "The headlight is there to make the rider easier to see, never as a signal to you.",
+    "wrongBelief": "A motorcycle with its headlight on in daylight is impossible to miss.",
+    "repairNote": "The light makes a rider easier to see, not impossible to miss. They can still be hidden by traffic, or misjudged.",
     "sourceRef": "HC-86"
   },
   {
@@ -1067,14 +1067,14 @@
     "misconceptionId": "m.vru.horse-keeps-left",
     "conceptId": "c.vru.roundabout-horse",
     "wrongBelief": "A horse rider keeping to the left at a roundabout will be leaving at the first exit.",
-    "repairNote": "Horses often stay left all the way round, whatever the signal says. Stay well back.",
+    "repairNote": "Riders may keep left all the way round; a right signal means they aren't leaving yet. Hang back.",
     "sourceRef": "HC-186"
   },
   {
     "misconceptionId": "m.vru.horse-centre-is-selfish",
     "conceptId": "c.vru.horse-centre-lane",
     "wrongBelief": "A rider in the middle of a narrow lane is being inconsiderate and should be moved along.",
-    "repairNote": "Riding centrally makes them visible and stops you squeezing past. Stay behind until it's genuinely safe.",
+    "repairNote": "Riding in the middle is for their own safety: it helps them see ahead and be seen. Stay behind until it's safe to pass.",
     "sourceRef": "HC-213"
   },
   {
@@ -1089,27 +1089,27 @@
     "conceptId": "c.vru.bike-between-parked-cars",
     "wrongBelief": "A bicycle wheel showing between parked cars is just a bike parked at the kerb.",
     "repairNote": "Treat it as a cyclist about to pull out. Slow down and be ready to stop.",
-    "sourceRef": "HC-211"
+    "sourceRef": "HC-152"
   },
   {
     "misconceptionId": "m.vru.horn-moves-animals",
     "conceptId": "c.vru.loose-animals",
     "wrongBelief": "A quick blast of the horn moves loose animals out of your way.",
-    "repairNote": "Noise frightens them further into the road. Pass very slowly and quietly, ready to stop.",
+    "repairNote": "Noise only frightens animals. Pass very slowly and quietly, or stop and wait if they block the road.",
     "sourceRef": "HC-214"
   },
   {
     "misconceptionId": "m.vru.trust-the-indicator",
     "conceptId": "c.vru.long-vehicle-swings",
     "wrongBelief": "A long vehicle indicating one way must have signalled wrongly if it moves the other way.",
-    "repairNote": "It swings out the opposite way first so the trailer clears the kerb. Stay back and give it room.",
+    "repairNote": "It may move out the other way first so its rear wheels clear the kerb. Hang back and let it turn.",
     "sourceRef": "HC-221"
   },
   {
     "misconceptionId": "m.vru.close-behind-sees-more",
     "conceptId": "c.vru.keep-back-for-view",
     "wrongBelief": "Tucking in close behind a lorry gives you a better view of the road past it.",
-    "repairNote": "The closer you are, the less you see — and the driver loses you from their mirrors. Drop back.",
+    "repairNote": "The closer you are, the less you see — and the driver may not see you in their mirrors. Drop back.",
     "sourceRef": "HC-222"
   },
   {
@@ -1123,20 +1123,20 @@
     "misconceptionId": "m.vru.spray-tuck-in",
     "conceptId": "c.vru.lorry-spray",
     "wrongBelief": "Moving closer to a lorry keeps you out of the worst of its spray.",
-    "repairNote": "Closer means less spray but far less view. Drop back until you can see the road again.",
+    "repairNote": "Close up and the vehicle and its spray fill your view, with less room to stop. Drop back until you can see the road again.",
     "sourceRef": "HC-227"
   },
   {
     "misconceptionId": "m.vru.bus-passengers-use-crossings",
     "conceptId": "c.vru.bus-hides-pedestrians",
     "wrongBelief": "People getting off a bus will walk to a crossing before stepping into the road.",
-    "repairNote": "They step straight out from in front of and behind the bus, hidden until the last moment.",
+    "repairNote": "Some cross straight from in front of or behind the bus, hidden until they step out.",
     "sourceRef": "HC-223"
   },
   {
     "misconceptionId": "m.vru.bus-must-wait",
     "conceptId": "c.vru.bus-pulling-away",
-    "wrongBelief": "A bus signalling to leave a stop has to wait for all the passing traffic.",
+    "wrongBelief": "You never need to let a bus pull out from its stop.",
     "repairNote": "Give way to it when you safely can, rather than accelerating to get past.",
     "sourceRef": "HC-223"
   },
@@ -1151,21 +1151,21 @@
     "misconceptionId": "m.motorway.stop-at-slip-end",
     "conceptId": "c.motorway.join-match-speed",
     "wrongBelief": "If the motorway is busy, stop at the end of the slip road and wait for a gap.",
-    "repairNote": "Use the slip road to match the speed of traffic in the left-hand lane, then filter into a safe gap.",
+    "repairNote": "Use the slip road to bring your speed in line with the left lane, then merge where there's a safe space.",
     "sourceRef": "HC-259"
   },
   {
     "misconceptionId": "m.motorway.overtake-after-joining",
     "conceptId": "c.motorway.settle-left",
     "wrongBelief": "Once you've joined a motorway, move straight out so you're not stuck behind lorries.",
-    "repairNote": "Stay in the left-hand lane long enough to get used to the speed of the traffic before overtaking.",
+    "repairNote": "Keep left until the motorway's pace feels normal to you. Only then think about overtaking.",
     "sourceRef": "HC-259"
   },
   {
     "misconceptionId": "m.motorway.watch-car-ahead-only",
     "conceptId": "c.motorway.look-further-ahead",
     "wrongBelief": "On a fast road, watching the car right in front of you is enough.",
-    "repairNote": "Look much further ahead than on other roads — at 70 mph hazards reach you far sooner.",
+    "repairNote": "Keep your eyes far up the road, well past the car in front — at motorway speeds, trouble ahead reaches you much sooner.",
     "sourceRef": "HC-254"
   },
   {
@@ -1186,7 +1186,14 @@
     "misconceptionId": "m.motorway.left-lane-slow-only",
     "conceptId": "c.motorway.keep-left",
     "wrongBelief": "The left-hand lane of a motorway is really for lorries and slow vehicles.",
-    "repairNote": "The left-hand lane is everyone's lane. Use the others only to overtake, then move back.",
+    "repairNote": "The left-hand lane is everyone's lane. When it's safe, move out to overtake or to give room to anyone stopped on the hard shoulder or in an emergency area.",
+    "sourceRef": "HC-264"
+  },
+  {
+    "misconceptionId": "m.motorway.right-lane-fast-lane",
+    "conceptId": "c.motorway.right-lane-overtaking",
+    "wrongBelief": "The right-hand lane of a motorway is the fast lane, for anyone who wants to go quicker.",
+    "repairNote": "There's no fast lane. Lanes to the right are for overtaking; once you're past, move back left when it's safe.",
     "sourceRef": "HC-264"
   },
   {
@@ -1201,13 +1208,13 @@
     "conceptId": "c.motorway.joining-traffic",
     "wrongBelief": "Traffic joining from a slip road must fit in around you, so you just hold your speed.",
     "repairNote": "Joiners must give way, but help where you can: adjust your speed or move out a lane if it's safe.",
-    "sourceRef": "HC-259"
+    "sourceRef": "DVSA-DES-s11"
   },
   {
     "misconceptionId": "m.motorway.hazard-lights-breakdown-only",
     "conceptId": "c.motorway.hazard-lights-warning",
     "wrongBelief": "Hazard warning lights are only for when you've broken down.",
-    "repairNote": "On a motorway or dual carriageway you may use them briefly to warn drivers behind of a hazard ahead.",
+    "repairNote": "On a motorway or unrestricted dual carriageway you may use them briefly to warn drivers behind of a hazard ahead.",
     "sourceRef": "HC-116"
   },
   {
@@ -1228,13 +1235,13 @@
     "misconceptionId": "m.motorway.redx-use-shoulder",
     "conceptId": "c.motorway.redx-all-lanes",
     "wrongBelief": "If every lane shows a red X, you can carry on slowly along the hard shoulder.",
-    "repairNote": "A red X over every lane means stop and wait. Don't change lanes or use the hard shoulder.",
+    "repairNote": "A red X over every lane means stop and wait. Don't change lanes or use the hard shoulder unless a police or traffic officer tells you to.",
     "sourceRef": "HC-258"
   },
   {
     "misconceptionId": "m.motorway.gantry-limit-advisory",
     "conceptId": "c.motorway.variable-limits",
-    "wrongBelief": "Speed limits shown on motorway gantries are only advice.",
+    "wrongBelief": "A speed limit in a red ring on a motorway gantry is only advice.",
     "repairNote": "A limit in a red ring is mandatory, and it's often enforced by cameras.",
     "sourceRef": "HC-261"
   },
@@ -1298,7 +1305,7 @@
     "misconceptionId": "m.motorway.reverse-on-shoulder",
     "conceptId": "c.motorway.missed-exit",
     "wrongBelief": "If you miss your exit, you can reverse carefully back along the hard shoulder.",
-    "repairNote": "You must never reverse on a motorway. Carry on to the next exit.",
+    "repairNote": "Reversing on a motorway, hard shoulder included, is illegal unless a police or traffic officer directs you. Keep going and leave at the next junction.",
     "sourceRef": "HC-263"
   },
   {
@@ -1312,28 +1319,28 @@
     "misconceptionId": "m.motorway.rush-roadworks",
     "conceptId": "c.motorway.roadworks-limit",
     "wrongBelief": "At motorway roadworks it's safer to speed up and get through quickly.",
-    "repairNote": "Keep to the lower limit — it's mandatory and often enforced by cameras.",
+    "repairNote": "Keep to any lower limit shown in a red ring — it's mandatory and often enforced by cameras.",
     "sourceRef": "HC-288"
   },
   {
     "misconceptionId": "m.motorway.close-up-queue",
     "conceptId": "c.motorway.contraflow-gap",
     "wrongBelief": "In a slow contraflow, staying close to the car ahead keeps the queue moving.",
-    "repairNote": "Keep a good gap. Lanes are narrow and there may be no barrier between you and oncoming traffic.",
+    "repairNote": "Keep a good gap. Lanes may be narrower than usual, with no fixed barrier between you and oncoming traffic.",
     "sourceRef": "HC-290"
   },
   {
     "misconceptionId": "m.motorway.cut-across-at-markers",
     "conceptId": "c.motorway.exit-early-left",
     "wrongBelief": "You can stay in an outside lane until the countdown markers, then move across.",
-    "repairNote": "Move into the left-hand lane well before your exit — the first sign is a mile out.",
+    "repairNote": "Move into the left-hand lane well before your exit — the first sign is usually a mile out.",
     "sourceRef": "HC-273"
   },
   {
     "misconceptionId": "m.docs.car-insured-anyone-drives",
     "conceptId": "c.docs.insured-to-drive",
     "wrongBelief": "If a car is insured, anyone can drive it.",
-    "repairNote": "Insurance covers named drivers. Check you're covered, on their policy or your own, before you drive.",
+    "repairNote": "A car being insured doesn't mean you are. Check that their policy or your own covers you before you drive.",
     "sourceRef": "HC-annex3"
   },
   {
@@ -1347,7 +1354,7 @@
     "misconceptionId": "m.docs.mot-grace-period",
     "conceptId": "c.docs.mot-rules",
     "wrongBelief": "There's a grace period after your MOT runs out when you can still drive.",
-    "repairNote": "There isn't. Without a valid MOT you may only drive to a booked MOT appointment.",
+    "repairNote": "There isn't. Without a valid MOT you may drive only to a booked test, or to a garage for repairs needed for it.",
     "sourceRef": "HC-annex3"
   },
   {
@@ -1382,7 +1389,7 @@
     "misconceptionId": "m.vehicle.light-ignore-if-fine",
     "conceptId": "c.vehicle.warning-light",
     "wrongBelief": "A dashboard warning light doesn't matter while the car still seems to drive normally.",
-    "repairNote": "A warning light can mean the car is unsafe. Check it out as soon as you safely can.",
+    "repairNote": "A warning light can mean a serious fault. Stop when it's safe and find out what's wrong.",
     "sourceRef": "HC-annex6"
   },
   {
@@ -1403,13 +1410,13 @@
     "misconceptionId": "m.vehicle.pull-is-camber",
     "conceptId": "c.vehicle.brakes-pull",
     "wrongBelief": "A car pulling to one side when you brake is just the camber of the road.",
-    "repairNote": "Pulling to one side under braking usually means a brake fault. Get it checked.",
+    "repairNote": "Pulling to one side when you brake most likely means a brake fault or wrongly inflated tyres. Get it checked straight away.",
     "sourceRef": "HC-annex6"
   },
   {
     "misconceptionId": "m.vehicle.head-restraint-comfort",
     "conceptId": "c.vehicle.head-restraint",
-    "wrongBelief": "A head restraint is only there for comfort, like a headrest.",
+    "wrongBelief": "A head restraint is just a cushion, there for comfort.",
     "repairNote": "It's safety equipment: set properly, it cuts the risk of neck injury in a crash.",
     "sourceRef": "HC-97"
   },
@@ -1417,7 +1424,7 @@
     "misconceptionId": "m.vehicle.adas-self-driving",
     "conceptId": "c.vehicle.adas-support",
     "wrongBelief": "With driver-assist systems switched on, the car is doing the driving.",
-    "repairNote": "Driver-assist systems support you. You must stay alert and in control at all times.",
+    "repairNote": "Driver-assist systems are there to improve road safety, not to drive for you. You must stay alert and in control at all times.",
     "sourceRef": "HC-150"
   },
   {
@@ -1425,7 +1432,7 @@
     "conceptId": "c.vehicle.lock-and-key",
     "wrongBelief": "For a quick stop, it's fine to leave the engine running.",
     "repairNote": "Switch off, take the key and lock the car, even if you'll only be a minute.",
-    "sourceRef": "HC-239"
+    "sourceRef": "HC-123"
   },
   {
     "misconceptionId": "m.eco.quick-is-efficient",
@@ -1459,7 +1466,7 @@
     "misconceptionId": "m.eco.idle-to-warm",
     "conceptId": "c.eco.short-journeys",
     "wrongBelief": "Letting the engine idle to warm up before you drive is kinder to the environment.",
-    "repairNote": "Idling just burns fuel. An engine warms up fastest when you drive off gently.",
+    "repairNote": "Idling to warm up burns fuel and pollutes while you go nowhere. Don't leave the engine running when you don't need to.",
     "sourceRef": "DVSA-DES-s17"
   },
   {
@@ -1472,7 +1479,7 @@
   {
     "misconceptionId": "m.load.age-not-height",
     "conceptId": "c.load.child-restraint",
-    "wrongBelief": "Once a child is old enough, an adult seat belt is all they need, whatever their height.",
+    "wrongBelief": "Before age 12, a child who seems old enough can use an adult seat belt, whatever their height.",
     "repairNote": "Children need a child restraint until they're 12 or 1.35 metres tall, whichever comes first.",
     "sourceRef": "HC-99"
   },
@@ -1494,8 +1501,8 @@
     "misconceptionId": "m.load.weight-adds-grip",
     "conceptId": "c.load.roof-stability",
     "wrongBelief": "A heavy load on the roof improves grip by pressing the tyres down.",
-    "repairNote": "Weight up high makes the car less stable, especially on bends and in wind.",
-    "sourceRef": "HC-98"
+    "repairNote": "Weight up high makes the car less stable, especially on bends.",
+    "sourceRef": "DVSA-DES-s2"
   },
   {
     "misconceptionId": "m.load.loader-responsible",
@@ -1529,14 +1536,14 @@
     "misconceptionId": "m.incident.insurer-only",
     "conceptId": "c.incident.share-details",
     "wrongBelief": "After a collision you only need to swap insurance details.",
-    "repairNote": "Give your name, address and registration number. If you can't, tell the police within 24 hours.",
+    "repairNote": "Give your name and address, the car owner's too, and the registration. If you can't, tell the police promptly, within 24 hours.",
     "sourceRef": "HC-286"
   },
   {
     "misconceptionId": "m.incident.triangle-close",
     "conceptId": "c.incident.warning-triangle",
     "wrongBelief": "A warning triangle works best placed right behind your car.",
-    "repairNote": "Put it at least 45 metres behind on a normal road so drivers have time to react. Never use one on a motorway.",
+    "repairNote": "Put it at least 45 metres back on the same side of the road, further if a bend or hill hides you. Never use one on a motorway.",
     "sourceRef": "HC-276"
   },
   {
@@ -1608,5 +1615,54 @@
     "wrongBelief": "Someone in shock after a crash should be given a hot, sweet drink.",
     "repairNote": "Keep them warm and reassure them. Don't give them anything to eat or drink.",
     "sourceRef": "HC-annex7"
+  },
+  {
+    "misconceptionId": "m.parking.no-lines-near-junction",
+    "conceptId": "c.parking.junction-10m",
+    "wrongBelief": "With no yellow lines, it's fine to park right on the corner of a junction.",
+    "repairNote": "Don't park on, opposite or within 10 metres of a junction unless it's a marked space. Drivers there need a clear view.",
+    "sourceRef": "HC-243"
+  },
+  {
+    "misconceptionId": "m.parking.clearway-drop-off",
+    "conceptId": "c.parking.clearway",
+    "wrongBelief": "A 24-hour clearway still lets you stop briefly to drop off a passenger.",
+    "repairNote": "On a 24-hour clearway, don't stop on the main carriageway, not even to drop someone off. Urban clearways, with times shown, do allow that.",
+    "sourceRef": "KYTS-parking"
+  },
+  {
+    "misconceptionId": "m.parking.no-plate-no-limit",
+    "conceptId": "c.parking.yellow-lines",
+    "wrongBelief": "In a controlled parking zone, a single yellow line with no time plate beside it has no restriction.",
+    "repairNote": "In a controlled parking zone, the hours are usually on the zone entry sign rather than on plates. Check them before you wait on a yellow line.",
+    "sourceRef": "HC-238"
+  },
+  {
+    "misconceptionId": "m.parking.badge-stays-in-car",
+    "conceptId": "c.parking.blue-badge",
+    "wrongBelief": "A Blue Badge left in the car lets anyone who drives it use a disabled bay.",
+    "repairNote": "The badge is for its holder, not the car. Use it only when the holder travels with you, or you're picking them up or dropping them off.",
+    "sourceRef": "HC-241"
+  },
+  {
+    "misconceptionId": "m.parking.layby-no-lights",
+    "conceptId": "c.parking.night-lights",
+    "wrongBelief": "A car parked in a lay-by at night never needs lights, because it's off the road.",
+    "repairNote": "Where the limit is over 30 mph, a car parked at night on the road or in a lay-by must show parking lights.",
+    "sourceRef": "HC-249"
+  },
+  {
+    "misconceptionId": "m.reversing.back-out-to-main",
+    "conceptId": "c.reversing.not-into-main-road",
+    "wrongBelief": "To turn round, it's fine to pull into a side road and reverse back out into the main road.",
+    "repairNote": "Never reverse from a side road into a main road: you can't see the busy, faster traffic well. Turn round somewhere quiet.",
+    "sourceRef": "HC-201"
+  },
+  {
+    "misconceptionId": "m.reversing.as-far-as-you-like",
+    "conceptId": "c.reversing.no-further",
+    "wrongBelief": "You can reverse as far as you like, as long as the road behind is clear.",
+    "repairNote": "You mustn't reverse further than you need to. Check all round first, blind spot and children included. Can't see clearly? Get someone to guide you.",
+    "sourceRef": "HC-203"
   }
 ]

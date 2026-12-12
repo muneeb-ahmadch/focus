@@ -16,6 +16,8 @@ export interface PoolQuestion {
   id: string;
   conceptId: string;
   routeId: string;
+  // the official DVSA topic name for car questions; a scene name for video questions
+  topic: string;
   prompt: string;
   // present when the situation is shown as an image above the (text) options
   stemImage?: string;
@@ -23,6 +25,8 @@ export interface PoolQuestion {
   // authored feedback — practice renders it; the strict mock never does
   explanation: string;
   video: boolean;
+  // the DVSA clip a video question is about (assets/clips/<clipId>.mp4)
+  clipId?: string;
   sign: boolean;
 }
 
@@ -48,6 +52,7 @@ function buildPool(bank: BankFile): BuiltPool {
       id: q.item,
       conceptId: q.conceptId,
       routeId: q.routeId,
+      topic: q.topic,
       prompt: q.prompt,
       ...(q.stemImage ? { stemImage: q.stemImage } : {}),
       options: q.options.map((o) => ({
@@ -58,6 +63,7 @@ function buildPool(bank: BankFile): BuiltPool {
       })),
       explanation: q.explanation,
       video,
+      ...(q.clipId ? { clipId: q.clipId } : {}),
       sign,
     };
     questionById.set(q.item, entry);

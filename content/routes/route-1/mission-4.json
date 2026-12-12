@@ -47,9 +47,8 @@
         "options": [
           {
             "id": "a",
-            "text": "Sidelights only",
-            "correct": false,
-            "misconceptionId": "m.lights.sidelights-enough"
+            "text": "Hazard warning lights, so others notice you",
+            "correct": false
           },
           {
             "id": "b",
@@ -103,17 +102,17 @@
       "title": "Don't dazzle others",
       "body": "Dip your headlights for oncoming traffic and when you're following another vehicle.",
       "question": {
-        "prompt": "Following another car at night, you should…",
+        "prompt": "At night on an unlit road, you're on full beam and catch up with a motorcyclist. You should…",
         "options": [
           {
             "id": "a",
-            "text": "Use full beam so they can see further too",
+            "text": "Stay on full beam so the rider can see the road ahead",
             "correct": false,
             "misconceptionId": "m.lights.full-beam-helps-ahead"
           },
           {
             "id": "b",
-            "text": "Switch your lights off briefly",
+            "text": "Switch to sidelights so you don't dazzle the rider",
             "correct": false
           },
           {
@@ -122,43 +121,43 @@
             "correct": true
           }
         ],
-        "explanation": "Full beam in a following position dazzles through their mirrors — dip it."
+        "explanation": "Full beam from behind dazzles the rider through their mirrors, so dip your headlights."
       }
     },
     {
       "id": "r1-m4-s5",
       "type": "contrast",
       "conceptId": "c.lights.fog",
-      "sourceRef": "HC-236",
+      "sourceRef": "HC-226",
       "a": {
-        "label": "Visibility under 100 m",
-        "body": "Fog lights allowed — visibility is seriously reduced."
+        "label": "Seriously reduced visibility",
+        "body": "Generally under 100 m. Headlights must be on, and fog lights are allowed."
       },
       "b": {
         "label": "Fog lifting",
         "body": "You must switch fog lights off as visibility improves."
       },
       "question": {
-        "prompt": "Your rear fog lights are on and the fog clears. You must…",
+        "prompt": "You drive up out of a foggy valley and can now see well down the road. Your fog lights…",
         "options": [
           {
             "id": "a",
-            "text": "Switch them off",
+            "text": "Must go off now",
             "correct": true
           },
           {
             "id": "b",
-            "text": "Keep them on in case fog returns",
+            "text": "Can stay on until the next patch of mist",
             "correct": false
           },
           {
             "id": "c",
-            "text": "Leave them on until you park",
+            "text": "Can stay on until you park",
             "correct": false,
             "misconceptionId": "m.lights.fog-leave-on"
           }
         ],
-        "explanation": "Fog lights must go off when visibility improves — they dazzle and hide your brake lights."
+        "explanation": "Fog lights must go off when visibility improves. They dazzle others and can hide your brake lights."
       }
     },
     {
@@ -189,7 +188,7 @@
         ],
         "explanation": "Use fog lights only when visibility is seriously reduced, generally below 100 m."
       },
-      "repairNote": "Fog lights are for fog-level visibility, under about 100 m. In ordinary rain they just dazzle drivers behind."
+      "repairNote": "Fog lights are only for seriously reduced visibility, generally under 100 m. In ordinary rain they dazzle others and can hide your brake lights."
     },
     {
       "id": "r1-m4-s7",
@@ -248,31 +247,31 @@
         {
           "conceptId": "c.lights.dazzle",
           "sourceRef": "HC-115",
-          "prompt": "If you're dazzled by oncoming headlights, you should…",
+          "prompt": "Rounding a bend at night, an oncoming lorry's headlights dazzle you. You should…",
           "options": [
             {
               "id": "a",
-              "text": "Speed up to pass them sooner",
+              "text": "Speed up to get past the lorry sooner",
               "correct": false
             },
             {
               "id": "b",
-              "text": "Flash your full beam in reply",
+              "text": "Flash your full beam until the lorry dips",
               "correct": false,
               "misconceptionId": "m.lights.flash-back"
             },
             {
               "id": "c",
-              "text": "Slow down and stop if necessary",
+              "text": "Ease off and be ready to stop until you can see clearly",
               "correct": true
             }
           ],
-          "explanation": "Slow down — and stop if you can't see. Retaliating blinds the other driver too."
+          "explanation": "Slow down, and stop if you need to. Flashing your beam back would dazzle the other driver too."
         },
         {
           "conceptId": "c.lights.fog",
           "sourceRef": "HC-236",
-          "prompt": "Visibility improves after fog. Your fog lights…",
+          "prompt": "On the motorway the fog thins and you can see far ahead again. Your fog lights…",
           "options": [
             {
               "id": "a",
@@ -282,7 +281,7 @@
             },
             {
               "id": "b",
-              "text": "Must be switched off",
+              "text": "Have to be turned off",
               "correct": true
             },
             {
@@ -294,18 +293,18 @@
           "explanation": "You must switch fog lights off when visibility improves."
         },
         {
-          "conceptId": "c.lights.night",
+          "conceptId": "c.lights.fog",
           "sourceRef": "HC-226",
           "prompt": "Whatever the time of day, you must use headlights when…",
           "options": [
             {
               "id": "a",
-              "text": "Visibility is seriously reduced",
+              "text": "Fog or spray seriously cuts how far you can see",
               "correct": true
             },
             {
               "id": "b",
-              "text": "The sky is overcast",
+              "text": "You're driving faster than 50 mph",
               "correct": false
             },
             {

@@ -10,6 +10,7 @@ import { MOCKS_ENABLED } from '@/flags';
 import { __getDayOffset, __setDayOffset, dayNumber, fromEpochMs, todayLocal } from '@/lib/clock';
 import { queryClient } from '@/lib/queryClient';
 import { rescheduleAll, scheduleTestNotification } from '@/notifications/scheduler';
+import { useDevStore } from '@/stores/devStore';
 import { type Theme } from '@/theme/tokens';
 import { useThemedStyles } from '@/theme/useTheme';
 
@@ -23,6 +24,7 @@ export function DevPanel() {
   const [open, setOpen] = useState(false);
   const [tick, setTick] = useState(0);
   const [scheduled, setScheduled] = useState<ScheduledRow[]>([]);
+  const openAll = useDevStore((s) => s.openAllMissions);
 
   const refresh = useCallback(() => setTick((t) => t + 1), []);
 
@@ -101,6 +103,9 @@ export function DevPanel() {
         >
           <Text style={styles.buttonText}>Test notif 10s</Text>
         </Pressable>
+        <Pressable style={styles.button} onPress={() => useDevStore.setState({ openAllMissions: !openAll })}>
+          <Text style={styles.buttonText}>{openAll ? '✅ All missions open' : 'Open all missions'}</Text>
+        </Pressable>
         {MOCKS_ENABLED ? (
           <Pressable style={styles.button} onPress={() => router.push('/mock')}>
             <Text style={styles.buttonText}>Mock (dev)</Text>
@@ -166,7 +171,7 @@ const makeStyles = (t: Theme) =>
     },
     line: { ...t.text(t.font.xs), color: t.colors.text },
     mono: { ...t.text(11), color: t.colors.text, fontVariant: ['tabular-nums'] },
-    row: { flexDirection: 'row', gap: t.space.sm },
+    row: { flexDirection: 'row', flexWrap: 'wrap', gap: t.space.sm },
     button: {
       backgroundColor: t.colors.surface,
       borderRadius: t.radius.control,

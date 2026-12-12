@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 import { PREMIUM_PRODUCT_ID } from '@/lib/premium';
+import { fromEpochMs, now } from '@/lib/clock';
 
 export type BuyResult =
   | { status: 'purchased' }
@@ -66,7 +67,7 @@ function createStoreProvider(): PurchaseProvider {
           return;
         }
         if (!isUnlock(purchase)) return;
-        granted(new Date(purchase.transactionDate || Date.now()));
+        granted(purchase.transactionDate ? fromEpochMs(purchase.transactionDate) : now());
         settle({ status: 'purchased' });
         void finish(iap, purchase);
       });
@@ -92,7 +93,7 @@ function createStoreProvider(): PurchaseProvider {
       const purchases = await iap.getAvailablePurchases();
       const unlock = purchases.find(isUnlock);
       if (!unlock) return false;
-      granted(new Date(unlock.transactionDate || Date.now()));
+      granted(unlock.transactionDate ? fromEpochMs(unlock.transactionDate) : now());
       void finish(iap, unlock);
       return true;
     } catch {
@@ -153,9 +154,20 @@ function createStoreProvider(): PurchaseProvider {
   };
 }
 
+// the same lookup expo's requireOptionalNativeModule does, without pulling expo into tests
+function hasNativeModule(name: string): boolean {
+  const g = globalThis as { expo?: { modules?: Record<string, unknown> } };
+  return g.expo?.modules?.[name] != null;
+}
+
 export function defaultPurchaseProvider(): PurchaseProvider {
-  const expoGo = (Constants.executionEnvironment as string | undefined) === 'storeClient';
-  if (expoGo || Platform.OS === 'web') return previewProvider;
+  if (Platform.OS === 'web') return previewProvider;
+  const env = Constants.executionEnvironment as string | undefined;
+  // store and TestFlight builds always buy for real, whatever else is true
+  if (env === 'standalone') return createStoreProvider();
+  // Expo Go reports 'storeClient' on iPhone but 'bare' on Android, so beyond
+  // that go by whether the native store module is in the app at all
+  if (env === 'storeClient' || !hasNativeModule('ExpoIap')) return previewProvider;
   return createStoreProvider();
 }
 

@@ -10,7 +10,7 @@
       "type": "scene_decision",
       "conceptId": "c.signs.warning-grammar",
       "sourceRef": "KYTS-shapes",
-      "scene": "Ahead you spot a road sign shaped like a triangle with a thick red border. You can't read the symbol inside yet.",
+      "scene": "Ahead you spot a road sign: a triangle pointing upwards with a thick red border. You can't read the symbol inside yet.",
       "question": {
         "prompt": "Before you read the symbol, what is the triangle already telling you?",
         "options": [
@@ -31,7 +31,7 @@
             "correct": false
           }
         ],
-        "explanation": "The shape carries the message: a red-bordered triangle always warns of a hazard ahead. The symbol inside says which hazard."
+        "explanation": "The shape carries the message: a red-bordered triangle pointing up warns of a hazard ahead. The symbol inside says which hazard."
       }
     },
     {
@@ -61,7 +61,7 @@
             "correct": false
           }
         ],
-        "explanation": "The plus shape stands for a crossroads ahead. It warns you roads meet; it does not set who has priority."
+        "explanation": "The plus shape stands for a crossroads ahead. It is a warning, not an order to give way; the broader line shows which road has priority."
       }
     },
     {
@@ -75,7 +75,7 @@
       },
       "b": {
         "label": "T symbol",
-        "body": "Your road ends ahead at a junction — a T-junction. Be ready to give way."
+        "body": "Your road meets another, with no way straight on — a T-junction. Be ready to turn, and to give way or stop as signed."
       },
       "question": {
         "prompt": "A warning triangle shows a T-shaped symbol. It warns that…",
@@ -88,7 +88,7 @@
           },
           {
             "id": "b",
-            "text": "Your road ends ahead at a junction",
+            "text": "A T-junction is ahead, with no road straight on",
             "correct": true
           },
           {
@@ -97,7 +97,7 @@
             "correct": false
           }
         ],
-        "explanation": "The T shape shows your road ending at a junction ahead. The plus shape, not the T, means a crossroads."
+        "explanation": "The T shape shows a T-junction ahead: your road meets another and doesn't carry straight on. The plus shape means a crossroads."
       }
     },
     {
@@ -106,13 +106,13 @@
       "conceptId": "c.signs.warning-road-narrows",
       "sourceRef": "KYTS-warning",
       "title": "Road narrows",
-      "body": "Arrows angling inward warn the road narrows ahead — on one side or both. The carriageway gets tighter, so hold back if it isn't clear.",
+      "body": "Two black lines, one or both bending inward, warn the road narrows ahead — on the right, the left or both sides. Don't overtake where it narrows.",
       "question": {
-        "prompt": "A warning triangle shows arrows angling inward. What should you read from it?",
+        "prompt": "A warning triangle shows two upright black lines, both jogging inward partway up. What should you read from it?",
         "options": [
           {
             "id": "a",
-            "text": "The road narrows ahead, on one or both sides",
+            "text": "The road narrows on both sides ahead",
             "correct": true
           },
           {
@@ -123,25 +123,25 @@
           },
           {
             "id": "c",
-            "text": "A lane is closed for roadworks",
+            "text": "The road gets wider ahead",
             "correct": false
           }
         ],
-        "explanation": "Inward arrows warn the road narrows ahead. Which side depends on the symbol — it can be one side or both."
+        "explanation": "Lines bending inward warn the road narrows ahead. The symbol shows which side: the right, the left or both."
       }
     },
     {
       "id": "r2-m1-s5",
       "type": "hazard_cue",
       "conceptId": "c.signs.warning-steep-hill",
-      "sourceRef": "KYTS-warning",
-      "scene": "A warning triangle shows a vehicle on a downward slope with a gradient figure like 10%. The road ahead drops away steeply.",
+      "sourceRef": "HC-160",
+      "scene": "A warning triangle shows a black slope falling from left to right, marked 10%. Read left to right: a falling slope means downhill, a rising one uphill.",
       "question": {
         "prompt": "What is the sign cueing you to do?",
         "options": [
           {
             "id": "a",
-            "text": "Pick a lower gear early so engine braking controls your speed",
+            "text": "Change to a lower gear early and brake gently when needed",
             "correct": true
           },
           {
@@ -156,7 +156,7 @@
             "correct": false
           }
         ],
-        "explanation": "A steep-hill-down sign warns of a sharp descent. A lower gear lets the engine hold you back so the brakes don't overheat."
+        "explanation": "This sign warns of a steep downhill. Change down before it so engine braking helps hold your speed; heavy footbrake use can make brakes less effective."
       }
     },
     {
@@ -164,10 +164,10 @@
       "type": "rule_card",
       "conceptId": "c.signs.warning-slippery",
       "sourceRef": "KYTS-warning",
-      "title": "Slippery road",
-      "body": "A triangle with a skidding-car symbol warns of a slippery road; an 'ice' plate warns of likely ice. Grip drops, so slow down and stay smooth.",
+      "title": "Risk of ice",
+      "body": "A snowflake triangle warns of a risk of ice (or snowdrifts, if the plate says so). A skidding car is a separate sign: slippery road. Go slow and smooth.",
       "question": {
-        "prompt": "You see this slippery-road warning with an 'ice' plate. It tells you…",
+        "prompt": "A warning triangle shows a snowflake symbol. It tells you…",
         "options": [
           {
             "id": "a",
@@ -186,7 +186,7 @@
             "correct": false
           }
         ],
-        "explanation": "It warns the surface may be icy or slippery, not that it is safe. Slow down early and avoid sudden braking or steering."
+        "explanation": "It warns of possible ice, not a safe road. Keep well back, as stopping can take ten times the dry-road distance, and avoid sudden braking or steering."
       }
     },
     {

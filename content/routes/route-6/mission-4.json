@@ -10,28 +10,28 @@
       "type": "scene_decision",
       "conceptId": "c.vru.roundabout-left-lane",
       "sourceRef": "HC-186",
-      "scene": "You're following two cyclists towards a roundabout. Both are in the left-hand lane, keeping well over to the kerb.",
+      "scene": "A cyclist is just ahead of you in the left-hand lane as you both approach a roundabout. They're riding close to the kerb.",
       "question": {
-        "prompt": "Which way should you expect them to go?",
+        "prompt": "What does their lane tell you about where they're going?",
         "options": [
           {
             "id": "a",
-            "text": "Left — that's the lane they're in",
+            "text": "They'll take the first exit on the left",
             "correct": false,
             "misconceptionId": "m.vru.cyclist-left-lane-turns-left"
           },
           {
             "id": "b",
-            "text": "Any direction",
+            "text": "Not much: they could take any exit",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Straight ahead only",
+            "text": "Straight on, or they'd be in the right-hand lane",
             "correct": false
           }
         ],
-        "explanation": "Cyclists often stay left the whole way round because crossing the traffic feels unsafe — even when turning right."
+        "explanation": "Cyclists may keep to the left lane even when turning right, because crossing busy lanes can feel unsafe. Leave them lots of room."
       }
     },
     {
@@ -42,26 +42,26 @@
       "title": "A cyclist signalling right",
       "body": "They need space and time to take their line across the roundabout. Hold back and leave them room — don't try to help them along.",
       "question": {
-        "prompt": "A cyclist ahead of you signals right at a roundabout. What should you do?",
+        "prompt": "On a roundabout, a cyclist ahead in your lane signals right and starts moving across your path. What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Signal them across so they know you've seen them",
+            "text": "Wave them on so they know you've seen them",
             "correct": false,
             "misconceptionId": "m.vru.cyclist-needs-help-across"
           },
           {
             "id": "b",
-            "text": "Overtake on their right while there's room",
+            "text": "Overtake them before they move across",
             "correct": false
           },
           {
             "id": "c",
-            "text": "Give them plenty of room and stay back",
+            "text": "Hold back and let them cross your path",
             "correct": true
           }
         ],
-        "explanation": "Room and patience are all they need. A wave from you could send them across the path of a car you can't see."
+        "explanation": "Cyclists on a roundabout have priority and are slower than cars. Stay back, don't overtake them in their lane, and let them cross."
       }
     },
     {
@@ -69,28 +69,28 @@
       "type": "hazard_cue",
       "conceptId": "c.vru.roundabout-horse",
       "sourceRef": "HC-186",
-      "scene": "A horse and rider are ahead of you at a roundabout. The rider is signalling right, but staying well over to the left.",
+      "scene": "You're behind a horse rider on a roundabout. They've stayed in the left-hand lane past the first exit and are signalling right.",
       "question": {
         "prompt": "What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Stay well back and let them go at their own pace",
+            "text": "Hang back and let the horse go round at its own pace",
             "correct": true
           },
           {
             "id": "b",
-            "text": "Treat the left-hand position as the real intention",
+            "text": "Expect them to turn off at the next exit, as they're on the left",
             "correct": false,
             "misconceptionId": "m.vru.horse-keeps-left"
           },
           {
             "id": "c",
-            "text": "Move up close so they know you're waiting",
+            "text": "Pull alongside on their right so you can get past",
             "correct": false
           }
         ],
-        "explanation": "Horses move slowly and often keep left all the way round. Close or alongside will unsettle the horse."
+        "explanation": "A right signal shows the rider isn't leaving yet, even from the left lane. Crowding a horse from behind or beside can startle it."
       }
     },
     {
@@ -99,28 +99,28 @@
       "conceptId": "c.vru.horse-centre-lane",
       "sourceRef": "HC-213",
       "title": "A rider in the middle of the lane",
-      "body": "On a narrow road a rider may take the centre deliberately. It makes them visible and stops you squeezing past where there's no room.",
+      "body": "On a narrow road a horse rider may ride in the middle of the lane. It's for their own safety: it helps them see ahead and be seen.",
       "question": {
-        "prompt": "A horse rider ahead is riding in the centre of a narrow lane. You should…",
+        "prompt": "On a narrow, winding lane, a horse rider ahead is riding in the middle of the road. What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Ease past on the right where the road allows",
+            "text": "Creep past slowly, even though the gap is tight",
             "correct": false
           },
           {
             "id": "b",
-            "text": "Stay behind and let them ride in that position",
+            "text": "Wait behind until you can pass slowly and wide",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Move up close to encourage them to pull aside",
+            "text": "Close up behind so they move over for you",
             "correct": false,
             "misconceptionId": "m.vru.horse-centre-is-selfish"
           }
         ],
-        "explanation": "It's a safety position, not bad manners. Wait until there's genuine room, then pass slowly and wide."
+        "explanation": "Riding in the middle is for their safety. Be patient, and when it's safe, pass slowly with at least 2 metres of space."
       }
     },
     {
@@ -129,35 +129,35 @@
       "conceptId": "c.vru.advanced-stop-line",
       "sourceRef": "HC-178",
       "title": "The box between two stop lines",
-      "body": "At some lights a marked area sits between two stop lines. It's reserved for cyclists, so they can wait ahead of the traffic and be seen.",
+      "body": "At some lights a marked area between two stop lines is reserved for cyclists to wait ahead of traffic. On green, give them time to move off.",
       "question": {
-        "prompt": "What is the marked area between the two stop lines for?",
+        "prompt": "The lights are red and the cyclists' area ahead is empty. Where should you stop?",
         "options": [
           {
             "id": "a",
-            "text": "It's spare space any vehicle may wait in",
+            "text": "In the empty area, as no cyclist needs it",
             "correct": false,
             "misconceptionId": "m.vru.stop-box-is-for-anyone"
           },
           {
             "id": "b",
-            "text": "To let cyclists wait in front of other traffic",
+            "text": "At the first white line",
             "correct": true
           },
           {
             "id": "c",
-            "text": "To let people cross the road between the lines",
+            "text": "Just past the first line, leaving most of the area free",
             "correct": false
           }
         ],
-        "explanation": "Stop at the first line. If the lights changed as you crossed it, stop at the second — but don't aim for the box."
+        "explanation": "Stop at the first line on amber or red. If you'd already crossed it when the lights turned red, stop as soon as you can, by the second line."
       }
     },
     {
       "id": "r6-m4-s6",
       "type": "hazard_cue",
       "conceptId": "c.vru.bike-between-parked-cars",
-      "sourceRef": "HC-211",
+      "sourceRef": "HC-152",
       "scene": "You're driving past a line of parked cars. Between two of them you catch sight of a bicycle wheel, pointing out into the road.",
       "question": {
         "prompt": "What should you do?",
@@ -179,7 +179,7 @@
             "correct": false
           }
         ],
-        "explanation": "Read the part you can see. A wheel at that angle is a cyclist about to join the road in front of you."
+        "explanation": "Look for clues to what's hidden. A wheel pointing into the road may mean a cyclist is about to pull out in front of you."
       }
     },
     {
@@ -188,28 +188,28 @@
       "conceptId": "c.vru.loose-animals",
       "sourceRef": "HC-214",
       "title": "Loose animals in the road",
-      "body": "Sheep or cattle in the road are easily panicked by engine noise and close passes. Go very slowly, and stop if the person in charge signals you.",
+      "body": "Sheep or cattle in the road panic easily at engine noise and close passes. Pass at a crawl with plenty of room, and stop if the person in charge signals you.",
       "question": {
-        "prompt": "How should you pass loose sheep on the road?",
+        "prompt": "A farmer is moving a herd of cows along the lane ahead, and they're filling the road. What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Sound your horn briefly to move them along",
+            "text": "Sound your horn so the cows clear a path",
             "correct": false,
             "misconceptionId": "m.vru.horn-moves-animals"
           },
           {
             "id": "b",
-            "text": "Quickly but quietly, so you're past sooner",
+            "text": "Keep moving slowly so the cows make way for you",
             "correct": false
           },
           {
             "id": "c",
-            "text": "Very slowly, ready to stop",
+            "text": "Stop, switch off the engine and wait for them to clear the road",
             "correct": true
           }
         ],
-        "explanation": "Noise scatters animals into the road rather than out of it. Crawl past, and be ready to stop and wait."
+        "explanation": "When a herd blocks the road, stop and turn off the engine until they've gone. Horns and engine noise only scare animals."
       }
     },
     {

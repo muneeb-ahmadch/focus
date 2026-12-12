@@ -11,7 +11,7 @@
       "conceptId": "c.sharing.hierarchy",
       "sourceRef": "HC-H1",
       "title": "Who bears most responsibility",
-      "body": "Those who can do the greatest harm bear the greatest responsibility to reduce danger to others.",
+      "body": "Whoever controls a vehicle that could do the most harm in a crash carries the most responsibility to take care. Everyone else must still take care too.",
       "question": {
         "prompt": "Under the hierarchy of road users, the greatest responsibility lies with…",
         "options": [
@@ -28,7 +28,7 @@
           },
           {
             "id": "c",
-            "text": "Those whose vehicles can cause the greatest harm",
+            "text": "People whose vehicles could do the most harm",
             "correct": true
           }
         ],
@@ -40,13 +40,13 @@
       "type": "scene_decision",
       "conceptId": "c.sharing.junction-pedestrians",
       "sourceRef": "HC-170",
-      "scene": "You're turning left into a side road. A pedestrian is waiting to cross the side road you're entering.",
+      "scene": "You're about to turn left out of a side road. A pedestrian on the corner is waiting to cross the side road, just in front of you.",
       "question": {
         "prompt": "What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Turn quickly before they step out",
+            "text": "Pull out quickly before they step off the kerb",
             "correct": false,
             "misconceptionId": "m.sharing.cars-first-at-junctions"
           },
@@ -57,11 +57,11 @@
           },
           {
             "id": "c",
-            "text": "Give way — let them cross before you turn in",
+            "text": "Give way — let them cross before you pull out",
             "correct": true
           }
         ],
-        "explanation": "Give way to pedestrians crossing or waiting to cross a road you turn into or from."
+        "explanation": "Let anyone crossing, or waiting to cross, the road you're turning out of or into go first."
       }
     },
     {
@@ -70,9 +70,9 @@
       "conceptId": "c.sharing.cyclists",
       "sourceRef": "HC-H3",
       "title": "Don't cut across",
-      "body": "When turning into or out of a junction or changing lane, don't cut across cyclists or horse riders going ahead.",
+      "body": "Turning at a junction or changing lane? Give way to cyclists and horse riders going straight ahead. Don't make them stop or swerve.",
       "question": {
-        "prompt": "A cyclist is going straight on as you wait to turn left. You should…",
+        "prompt": "A cyclist on your left is riding straight past the side road you want to turn left into. You should…",
         "options": [
           {
             "id": "a",
@@ -91,7 +91,7 @@
             "correct": false
           }
         ],
-        "explanation": "Riders going ahead have priority — turning across them causes serious collisions."
+        "explanation": "Riders going straight ahead have priority. Wait for them to pass — never make them stop or swerve."
       }
     },
     {
@@ -100,7 +100,7 @@
       "conceptId": "c.sharing.cyclists",
       "sourceRef": "HC-163",
       "title": "Passing a cyclist",
-      "body": "Leave at least 1.5 metres when overtaking cyclists at speeds up to 30 mph — and more space at higher speeds.",
+      "body": "Overtaking a cyclist at up to 30 mph? Leave at least 1.5 metres, and more at higher speeds. If you can't, stay behind.",
       "question": {
         "prompt": "Overtaking a cyclist at 28 mph, leave at least…",
         "options": [
@@ -128,9 +128,9 @@
       "id": "r1-m5-s5",
       "type": "rule_card",
       "conceptId": "c.sharing.horses",
-      "sourceRef": "HC-163",
+      "sourceRef": "HC-215",
       "title": "Passing horses",
-      "body": "Pass horse riders at under 10 mph, leaving at least 2 metres of space.",
+      "body": "Slow to under 10 mph for a horse rider. When it's safe, pass wide, leaving at least 2 metres. Don't rev your engine or sound your horn.",
       "question": {
         "prompt": "The safe way past a horse rider is…",
         "options": [
@@ -158,7 +158,7 @@
       "id": "r1-m5-s6",
       "type": "hazard_cue",
       "conceptId": "c.sharing.cyclists",
-      "sourceRef": "HC-232",
+      "sourceRef": "HC-212",
       "scene": "Night, heavy rain. The cyclist ahead wobbles as gusts of wind hit them.",
       "question": {
         "prompt": "What's the cue telling you?",
@@ -179,21 +179,21 @@
             "correct": true
           }
         ],
-        "explanation": "Give motorcyclists, cyclists and horse riders extra room in bad weather and at night."
+        "explanation": "Gusts can blow a cyclist off course. In high winds, bad weather and at night, take extra care and give riders more room."
       }
     },
     {
       "id": "r1-m5-s7",
       "type": "misconception",
       "conceptId": "c.sharing.junction-pedestrians",
-      "sourceRef": "HC-H2",
-      "wrongBelief": "Cars have priority over pedestrians at junctions.",
+      "sourceRef": "HC-170",
+      "wrongBelief": "When you're turning into a side road, you go before people waiting to cross it.",
       "question": {
         "prompt": "Why is that wrong?",
         "options": [
           {
             "id": "a",
-            "text": "Give way to pedestrians crossing or waiting to cross a road you're turning into",
+            "text": "People crossing or waiting to cross the road you turn into or out of go first",
             "correct": true
           },
           {
@@ -209,9 +209,9 @@
             "misconceptionId": "m.sharing.priority-only-at-lights"
           }
         ],
-        "explanation": "At junctions, pedestrians crossing or waiting to cross the road you turn into or from go first."
+        "explanation": "Give way to people on, or waiting to cross, the road you're turning into or out of. Once they've started crossing, they have priority."
       },
-      "repairNote": "At a junction, a pedestrian crossing or waiting to cross the road you're turning into or from has priority over your car."
+      "repairNote": "At a junction, give way to anyone crossing or waiting to cross the road you're turning into or out of. Once they've started, they have priority."
     },
     {
       "id": "r1-m5-s8",
@@ -246,7 +246,7 @@
         {
           "conceptId": "c.sharing.junction-pedestrians",
           "sourceRef": "HC-170",
-          "prompt": "Turning into a side road where a pedestrian is crossing, you should…",
+          "prompt": "You're turning right into a side road. A pedestrian has just started to cross it. You should…",
           "options": [
             {
               "id": "a",
@@ -256,7 +256,7 @@
             },
             {
               "id": "b",
-              "text": "Give way to them",
+              "text": "Wait until they've finished crossing",
               "correct": true
             },
             {
@@ -265,7 +265,7 @@
               "correct": false
             }
           ],
-          "explanation": "Pedestrians crossing or waiting to cross the road you enter have priority."
+          "explanation": "Once someone has started to cross the road you're turning into, they have priority. Wait for them."
         },
         {
           "conceptId": "c.sharing.cyclists",
@@ -318,7 +318,7 @@
         {
           "conceptId": "c.sharing.cyclists",
           "sourceRef": "HC-H3",
-          "prompt": "Before turning across a cyclist going straight ahead, you should…",
+          "prompt": "You want to turn into a side road. A cyclist is about to ride straight past it. You should…",
           "options": [
             {
               "id": "a",
@@ -337,7 +337,7 @@
               "misconceptionId": "m.sharing.beat-the-cyclist"
             }
           ],
-          "explanation": "Don't cut across cyclists going ahead when turning into or out of a junction."
+          "explanation": "Give way to cyclists going straight ahead. Don't turn if they'd have to stop or swerve."
         }
       ]
     }

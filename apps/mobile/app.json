@@ -2,10 +2,11 @@
   "expo": {
     "name": "Focus",
     "slug": "focus",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "scheme": "focus",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.focusapp.mobile",
@@ -14,17 +15,57 @@
       }
     },
     "android": {
-      "package": "com.focusapp.mobile"
+      "package": "com.focusapp.mobile",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#13203A"
+      },
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
     },
     "plugins": [
       "expo-router",
       "expo-sqlite",
-      "@react-native-community/datetimepicker",
       "expo-notifications",
       "expo-status-bar",
       "expo-font",
-      "expo-audio",
-      "expo-iap"
-    ]
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      "expo-iap",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#13203A"
+        }
+      ],
+      [
+        "expo-video",
+        {
+          "supportsBackgroundPlayback": false,
+          "supportsPictureInPicture": false
+        }
+      ]
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "f609bb5d-04d2-496a-84f4-dfc3889618cf"
+      }
+    },
+    "owner": "muneeb-ahmadch"
   }
 }

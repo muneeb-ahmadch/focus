@@ -12,7 +12,8 @@
       "sourceRef": "KYTS-warning",
       "sign": {
         "shape": "warning-triangle",
-        "label": "Roundabout ahead"
+        "label": "Triangle, three arrows",
+        "imageRef": "AB2375b.gif"
       },
       "question": {
         "prompt": "A red-bordered triangle holding three curved arrows chasing each other means…",
@@ -44,7 +45,8 @@
       "sourceRef": "KYTS-circles",
       "sign": {
         "shape": "mandatory-blue",
-        "label": "Mini-roundabout"
+        "label": "Blue circle, three arrows",
+        "imageRef": "AB2375a.gif"
       },
       "question": {
         "prompt": "A blue circle holding three arrows chasing each other means…",
@@ -56,7 +58,7 @@
           },
           {
             "id": "b",
-            "text": "A one-way system you may enter from any side",
+            "text": "A one-way system you can join without giving way",
             "correct": false,
             "misconceptionId": "m.junction.mini-is-oneway"
           },
@@ -75,7 +77,7 @@
       "conceptId": "c.junction.mini-roundabout-markings",
       "sourceRef": "HC-188",
       "title": "The painted circle",
-      "body": "A mini-roundabout is a white circle painted on the road. Drive round it, not across it, and give way to your right.",
+      "body": "A mini-roundabout is a white circle on the road, usually with arrows round it showing the way to go. Drive round it, not over it, and give way to your right.",
       "question": {
         "prompt": "You meet a white painted circle in the middle of a small junction. What is it?",
         "options": [
@@ -86,7 +88,7 @@
           },
           {
             "id": "b",
-            "text": "A no-waiting area you must keep clear",
+            "text": "A turning area for buses only",
             "correct": false
           },
           {
@@ -96,7 +98,7 @@
             "misconceptionId": "m.junction.mini-drive-over"
           }
         ],
-        "explanation": "The painted circle is the roundabout. Go round it unless your vehicle is physically too long to do so."
+        "explanation": "The painted circle is the roundabout. Go round it unless your vehicle is physically too large to do so."
       }
     },
     {
@@ -105,7 +107,7 @@
       "conceptId": "c.junction.roundabout-lane-choice",
       "sourceRef": "HC-186",
       "title": "Choosing your lane",
-      "body": "Turning left or going ahead: approach in the left lane. Turning right or going full circle: approach in the right lane, signalling right.",
+      "body": "Turning left: signal left, left lane. Ahead: usually the left lane. Right or full circle: signal right, right lane. Signs or markings can change this.",
       "question": {
         "prompt": "You're turning right at a roundabout. Which lane, and which signal?",
         "options": [
@@ -137,13 +139,30 @@
       "title": "Straight ahead",
       "prompt": "Put a straight-ahead roundabout in order, from approach to exit.",
       "items": [
-        { "id": "i1", "text": "Approach in the left lane, giving no signal" },
-        { "id": "i2", "text": "Give way to traffic coming from your immediate right" },
-        { "id": "i3", "text": "Pass the exit before the one you want" },
-        { "id": "i4", "text": "Signal left, then leave at your exit" }
+        {
+          "id": "i1",
+          "text": "Check your mirrors and approach in the correct lane, usually the left, with no signal"
+        },
+        {
+          "id": "i2",
+          "text": "Give way to traffic coming from your immediate right"
+        },
+        {
+          "id": "i3",
+          "text": "Go past the exit just before yours"
+        },
+        {
+          "id": "i4",
+          "text": "Check your mirrors, signal left, then leave at your exit"
+        }
       ],
-      "correctOrder": ["i1", "i2", "i3", "i4"],
-      "explanation": "Going straight ahead you signal nothing on the approach. The left signal comes only after you pass the exit before yours."
+      "correctOrder": [
+        "i1",
+        "i2",
+        "i3",
+        "i4"
+      ],
+      "explanation": "Going straight ahead you don't normally signal on the approach. The left signal comes only after you pass the exit before yours."
     },
     {
       "id": "r4-m2-s6",
@@ -171,14 +190,14 @@
             "correct": false
           }
         ],
-        "explanation": "A long vehicle needs the whole road to get round. Its position doesn't tell you where it's going — hang back and read the indicators."
+        "explanation": "A long vehicle may straddle lanes to get round, so its position doesn't show where it's going. Hang back and watch its signals."
       }
     },
     {
       "id": "r4-m2-s7",
       "type": "misconception",
       "conceptId": "c.junction.roundabout-exit-check",
-      "sourceRef": "HC-187",
+      "sourceRef": "HC-161",
       "wrongBelief": "Once you're on a roundabout you can cross to your exit without checking behind.",
       "question": {
         "prompt": "Why is that wrong?",
@@ -200,7 +219,7 @@
             "correct": false
           }
         ],
-        "explanation": "Cyclists, riders and motorcyclists often keep left all the way round. Mirror and blind spot before you cut across to your exit."
+        "explanation": "Cyclists and horse riders may keep left all the way round. Check your mirror and blind spot before you move across to your exit."
       },
       "repairNote": "Check your left mirror and blind spot before leaving a roundabout — someone may be staying on it, on your inside."
     },
@@ -210,11 +229,21 @@
       "conceptId": "c.checkpoint",
       "sourceRef": "HC-186",
       "questions": [
-        { "bankRef": "c.junction.roundabout-sign" },
-        { "bankRef": "c.junction.mini-roundabout-sign" },
-        { "bankRef": "c.junction.mini-roundabout-markings" },
-        { "bankRef": "c.junction.roundabout-straight-signal" },
-        { "bankRef": "c.junction.roundabout-long-vehicle" }
+        {
+          "bankRef": "c.junction.roundabout-sign"
+        },
+        {
+          "bankRef": "c.junction.mini-roundabout-sign"
+        },
+        {
+          "bankRef": "c.junction.mini-roundabout-markings"
+        },
+        {
+          "bankRef": "c.junction.roundabout-straight-signal"
+        },
+        {
+          "bankRef": "c.junction.roundabout-long-vehicle"
+        }
       ]
     }
   ]

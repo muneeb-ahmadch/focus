@@ -81,6 +81,10 @@ export const SignShape = z.enum([
   'mandatory-blue',
   'info-rect',
   'nsl-white',
+  'no-stopping',
+  // three roadside posts counting down 3-2-1 bars: red on white before a level crossing, white on blue before a motorway exit
+  'crossing-countdown',
+  'exit-countdown',
 ]);
 export type SignShape = z.infer<typeof SignShape>;
 

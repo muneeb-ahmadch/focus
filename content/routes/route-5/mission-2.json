@@ -10,9 +10,9 @@
       "type": "scene_decision",
       "conceptId": "c.motorway.keep-left",
       "sourceRef": "HC-264",
-      "scene": "On a three-lane motorway you've just passed a lorry in the middle lane. The left-hand lane ahead is empty for as far as you can see.",
+      "scene": "You're in the middle lane of a three-lane motorway and have just overtaken a lorry. The left-hand lane ahead is empty for as far as you can see.",
       "question": {
-        "prompt": "Which lane should you be in now?",
+        "prompt": "Which lane should you head for?",
         "options": [
           {
             "id": "a",
@@ -22,7 +22,7 @@
           },
           {
             "id": "b",
-            "text": "The left-hand lane",
+            "text": "Back to the left-hand lane, once it's safe",
             "correct": true
           },
           {
@@ -31,7 +31,7 @@
             "correct": false
           }
         ],
-        "explanation": "You've finished overtaking, so move back left. Sitting in the middle lane holds up everyone behind you."
+        "explanation": "You've finished overtaking, so head back to the left-hand lane when it's safe, without cutting in on the lorry."
       }
     },
     {
@@ -42,26 +42,26 @@
       "title": "The lanes to your right",
       "body": "Lanes to the right are for overtaking. When you're past, move back left — without cutting in front of the vehicle you've just overtaken.",
       "question": {
-        "prompt": "On a three-lane motorway, what's the right-hand lane there for?",
+        "prompt": "Which driver is using a motorway's right-hand lane properly?",
         "options": [
           {
             "id": "a",
-            "text": "When you're travelling at 70 mph",
+            "text": "One cruising at 70 mph with the lanes to the left clear",
             "correct": false,
-            "misconceptionId": "m.lanes.right-is-fast-lane"
+            "misconceptionId": "m.motorway.right-lane-fast-lane"
           },
           {
             "id": "b",
-            "text": "When you're turning right at the next junction",
+            "text": "One staying out there to stop others from speeding",
             "correct": false
           },
           {
             "id": "c",
-            "text": "When you're overtaking",
+            "text": "One passing slower traffic in the middle lane",
             "correct": true
           }
         ],
-        "explanation": "There's no fast lane. The lanes to your right exist so you can pass — then you move back left."
+        "explanation": "There's no fast lane. Lanes to the right are for passing slower traffic. Once you're past, move back left when it's safe."
       }
     },
     {
@@ -75,58 +75,58 @@
       },
       "b": {
         "label": "Slow-moving queues",
-        "body": "If the queue to your right is moving more slowly than yours, you may keep going past it in your lane."
+        "body": "If the queue to your right is slower than yours, you may keep up with your lane. Don't switch lanes to get past."
       },
       "question": {
-        "prompt": "When may you pass traffic on its left on a motorway?",
+        "prompt": "In slow, heavy motorway traffic, your lane is moving a little faster than the lane to your right. What may you do?",
         "options": [
           {
             "id": "a",
-            "text": "Whenever the lane to the left is clear",
+            "text": "Move into a clearer lane on your left to get past",
             "correct": false,
             "misconceptionId": "m.motorway.undertake-if-clear"
           },
           {
             "id": "b",
-            "text": "In queues, when traffic to your right is moving more slowly",
+            "text": "Keep moving with your lane, even as you pass the slower lane",
             "correct": true
           },
           {
             "id": "c",
-            "text": "When the driver ahead won't move over",
+            "text": "Weave into gaps in the slower lane to get ahead",
             "correct": false
           }
         ],
-        "explanation": "Drivers don't expect to be passed on the left. The only exception is queuing traffic moving at different speeds."
+        "explanation": "Never overtake on the left or move left to get past. In congested queues, though, you may keep pace with your lane as it passes the one to your right."
       }
     },
     {
       "id": "r5-m2-s4",
       "type": "hazard_cue",
       "conceptId": "c.motorway.joining-traffic",
-      "sourceRef": "HC-259",
-      "scene": "You're in the left-hand lane approaching a junction. Several cars are speeding up the slip road to join just ahead of you.",
+      "sourceRef": "DVSA-DES-s11",
+      "scene": "You're in the left-hand lane nearing a junction. A slow lorry is joining from the slip road and will reach the end of it just as you draw level.",
       "question": {
         "prompt": "What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Hold your speed — they have to give way to you",
+            "text": "Keep going as you are — it must fit in around you",
             "correct": false,
             "misconceptionId": "m.motorway.joiners-not-my-problem"
           },
           {
             "id": "b",
-            "text": "Speed up so they have to join behind you",
+            "text": "Flash your headlights to tell the lorry to wait",
             "correct": false
           },
           {
             "id": "c",
-            "text": "Adjust your speed, or move out a lane if it's safe",
+            "text": "Ease off, or move out a lane if it's safe",
             "correct": true
           }
         ],
-        "explanation": "Joining traffic must give way, but you can make it easier. Planning ahead keeps the whole flow moving."
+        "explanation": "The lorry must give way, but you can help it join. Plan ahead: ease off or change lanes if it's safe, and traffic keeps flowing."
       }
     },
     {
@@ -134,13 +134,13 @@
       "type": "scene_decision",
       "conceptId": "c.motorway.hazard-lights-warning",
       "sourceRef": "HC-116",
-      "scene": "The traffic ahead brakes hard to a stop around a bend. Fast traffic is coming up behind you.",
+      "scene": "On the motorway, you come over a rise and see stopped traffic not far ahead. A lorry is close behind you.",
       "question": {
-        "prompt": "How can you warn the drivers behind you?",
+        "prompt": "How can you warn the lorry driver?",
         "options": [
           {
             "id": "a",
-            "text": "Briefly switch on your hazard warning lights",
+            "text": "Slow down and put your hazard lights on briefly",
             "correct": true
           },
           {
@@ -151,11 +151,11 @@
           },
           {
             "id": "c",
-            "text": "Flash your headlights",
+            "text": "Switch on your rear fog lights",
             "correct": false
           }
         ],
-        "explanation": "On a motorway or dual carriageway you may use hazard lights briefly to warn of a hazard ahead. Switch them off once you've been seen."
+        "explanation": "As you brake, brief hazard lights give traffic behind extra warning. While moving, you may use them only on a motorway or unrestricted dual carriageway."
       }
     },
     {
@@ -170,7 +170,7 @@
         "options": [
           {
             "id": "a",
-            "text": "50 mph",
+            "text": "No more than 50 mph",
             "correct": false
           },
           {
@@ -181,11 +181,11 @@
           },
           {
             "id": "c",
-            "text": "60 mph",
+            "text": "No more than 60 mph",
             "correct": true
           }
         ],
-        "explanation": "A trailer makes your vehicle longer, heavier and less stable, so the limit is lower."
+        "explanation": "Towing can add a lot to your stopping distance, and a trailer can snake or swerve. Keep to the lower limits for towing."
       }
     },
     {
@@ -195,7 +195,7 @@
       "sourceRef": "HC-264",
       "wrongBelief": "The left-hand lane of a motorway is really for lorries and slow vehicles.",
       "question": {
-        "prompt": "You're driving a small car at 70 mph and nothing's ahead. Which lane is yours?",
+        "prompt": "You're doing 70 mph in a small car with no one to overtake. Which lane is yours?",
         "options": [
           {
             "id": "a",
@@ -205,7 +205,7 @@
           },
           {
             "id": "b",
-            "text": "The left-hand lane",
+            "text": "The left-hand lane, as for any other car",
             "correct": true
           },
           {
@@ -216,7 +216,7 @@
         ],
         "explanation": "Keep left unless you're overtaking — whatever you're driving and however fast you're going."
       },
-      "repairNote": "The left-hand lane is everyone's lane. Use the others only to overtake, then move back."
+      "repairNote": "The left-hand lane is everyone's lane. When it's safe, move out to overtake or to give room to anyone stopped on the hard shoulder or in an emergency area."
     },
     {
       "id": "r5-m2-s8",

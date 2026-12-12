@@ -4,7 +4,7 @@
 // Resume/Discard (the variant is derived from the store, not a mount-time
 // peek), one tap of Discard persists `abandoned` immediately, and the Start
 // guard is never left burned after the flow changes underneath it.
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import MockStartScreen from '../../app/mock/index';
@@ -15,7 +15,13 @@ import { MINI_MOCK_CONFIG, useMockStore } from '@/stores/mockStore';
 
 const START_MS = 1_780_000_000_000;
 
-const h = vi.hoisted(() => ({ db: null as unknown, nowMs: 0, push: vi.fn(), back: vi.fn() }));
+const h = vi.hoisted(() => ({
+  db: null as unknown,
+  nowMs: 0,
+  push: vi.fn(),
+  back: vi.fn(),
+  focus: null as null | (() => void),
+}));
 
 vi.mock('@/db', () => ({
   getDb: () => h.db as Db,
@@ -24,7 +30,7 @@ vi.mock('@/db', () => ({
 vi.mock('expo-router', () => ({
   router: { push: h.push, back: h.back, replace: vi.fn() },
   useFocusEffect: (cb: () => void) => {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
+    h.focus = cb;
     useEffect(cb, [cb]);
   },
   useLocalSearchParams: () => ({}),
@@ -67,13 +73,17 @@ afterEach(() => {
 });
 
 describe('MockStart re-entry against a live in-session mock (V9-D1)', () => {
-  it('after Start, the same rendered screen flips to Resume/Discard — no dead Start button', () => {
+  it('after Start, the screen holds still while the runner opens, then offers Resume/Discard on return', () => {
     render(<MockStartScreen />);
     fireEvent.click(screen.getByRole('button', { name: /start mock/i }));
     expect(useMockStore.getState().phase).toBe('running');
 
-    // the screen is still mounted under the runner; it must now offer the
+    // no flash of the Resume variant while the runner slides in over it
+    expect(screen.queryByRole('button', { name: /resume/i })).toBeNull();
+
+    // coming back to the still-mounted screen (hardware back) must offer the
     // live session, not a stale start variant with a burned guard
+    act(() => h.focus?.());
     expect(screen.getByRole('button', { name: /resume/i })).toBeTruthy();
     expect(screen.getByRole('button', { name: /discard/i })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /start mock/i })).toBeNull();

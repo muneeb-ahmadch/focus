@@ -12,6 +12,7 @@ import { ReadinessRing } from "@/components/ReadinessRing";
 import { TabScreen } from "@/components/TabScreen";
 import { getDb } from "@/db";
 import { getActivity } from "@/db/repo/activity";
+import { formatHumanDay } from "@/lib/clock";
 import { buildStats, testDateLine } from "@/lib/stats";
 import { usePremiumStore } from "@/stores/premiumStore";
 import { type Theme } from "@/theme/tokens";
@@ -20,6 +21,7 @@ import { useTheme, useThemedStyles } from "@/theme/useTheme";
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
 const UNLOCK_AT = 20;
+const WEEKDAYS = ["M", "T", "W", "T", "F", "S", "S"];
 
 const BAND_LINE: Record<Band, string> = {
   low: "Every mission moves this up. Keep going.",
@@ -65,7 +67,7 @@ export default function ProgressScreen() {
     { icon: "refresh", color: t.colors.accent, bg: t.colors.accentSoft, value: totals.reviews, suffix: plural(totals.reviews, "review"), caption: "cleared" },
     { icon: "chatbubbles", color: t.colors.danger, bg: t.colors.dangerSoft, value: totals.answers, suffix: plural(totals.answers, "answer"), caption: "given" },
   ];
-  const weeks = [stats.activeDotsLast14.slice(0, 7), stats.activeDotsLast14.slice(7)];
+  const activeCount = stats.activeDotsLast14.filter(Boolean).length;
 
   return (
     <TabScreen title="Progress">
@@ -142,24 +144,50 @@ export default function ProgressScreen() {
               <Ionicons name="chevron-forward" size={18} color={t.colors.accent} />
             </Pressable>
           </View>
-          <Text style={styles.muted}>Last 14 days</Text>
           <View style={styles.weeks}>
-            {weeks.map((week, w) => (
+            <View style={styles.week}>
+              {WEEKDAYS.map((d, i) => (
+                <Text key={i} style={styles.weekday}>
+                  {d}
+                </Text>
+              ))}
+            </View>
+            {stats.streakWeeks.map((week, w) => (
               <View key={w} style={styles.week}>
-                {week.map((active, d) => {
-                  const today = w === 1 && d === week.length - 1;
-                  return (
+                {week.map((d) => (
+                  <View
+                    key={d.day}
+                    style={styles.dayCell}
+                    accessible
+                    accessibilityLabel={`${formatHumanDay(d.day)}${d.active ? ', practised' : ''}${
+                      d.isToday ? ', today' : ''
+                    }`}
+                  >
                     <View
-                      key={d}
-                      style={[styles.day, active && styles.dayActive, today && styles.dayToday]}
+                      style={[
+                        styles.day,
+                        d.active && styles.dayActive,
+                        d.future && styles.dayFuture,
+                        d.isToday && !d.active && styles.dayToday,
+                      ]}
                     >
-                      {active ? <Ionicons name="checkmark" size={14} color={t.colors.surface} /> : null}
+                      {/* no date numbers: next to the readiness score a bare number must never appear */}
+                      {d.active ? (
+                        <Ionicons name="flame" size={16} color={t.colors.surface} />
+                      ) : d.isToday ? (
+                        <View style={styles.todayDot} />
+                      ) : null}
                     </View>
-                  );
-                })}
+                  </View>
+                ))}
               </View>
             ))}
           </View>
+          <Text style={styles.muted}>
+            {activeCount === 0
+              ? "Finish a mission or review to light up today."
+              : `${activeCount} active ${activeCount === 1 ? "day" : "days"} in the last 2 weeks`}
+          </Text>
         </View>
       </RiseIn>
 
@@ -219,19 +247,27 @@ const makeStyles = (t: Theme) =>
     rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
     streakTitle: { flexDirection: "row", alignItems: "center", gap: t.space.sm, flexShrink: 1 },
     sectionTitle: { ...t.display(t.font.md, "bold"), color: t.colors.text },
-    weeks: { gap: 6 },
-    week: { flexDirection: "row", gap: 6 },
-    day: {
+    weeks: { gap: t.space.sm },
+    week: { flexDirection: "row" },
+    weekday: {
       flex: 1,
-      aspectRatio: 1,
-      maxHeight: 40,
-      borderRadius: 10,
+      textAlign: "center",
+      ...t.text(t.font.xs, "bold"),
+      color: t.colors.textMuted,
+    },
+    dayCell: { flex: 1, alignItems: "center" },
+    day: {
+      width: 36,
+      height: 36,
+      borderRadius: 18,
       backgroundColor: t.colors.lockedBg,
       alignItems: "center",
       justifyContent: "center",
     },
-    dayActive: { backgroundColor: t.colors.success },
-    dayToday: { borderWidth: 2, borderColor: t.colors.primary },
+    dayActive: { backgroundColor: t.colors.streak },
+    dayFuture: { backgroundColor: "transparent", borderWidth: 1.5, borderColor: t.colors.border, borderStyle: "dashed" },
+    dayToday: { backgroundColor: "transparent", borderWidth: 2, borderColor: t.colors.primary },
+    todayDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: t.colors.primary },
     totalRow: { flexDirection: "row", alignItems: "center", gap: t.space.md },
     totalValue: { ...t.display(t.font.lg, "bold"), color: t.colors.text },
   });

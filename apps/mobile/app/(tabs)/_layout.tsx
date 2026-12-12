@@ -2,7 +2,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useState, type ComponentProps } from "react";
-import { View } from "react-native";
+import { Platform, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { FONT_FAMILY } from "@/theme/tokens";
 import { useTheme } from "@/theme/useTheme";
 
@@ -23,6 +24,11 @@ const TABS: {
 
 export default function TabsLayout() {
   const t = useTheme();
+  // Android draws edge to edge, so the bar must sit above the phone's own home/back buttons
+  const inset = useSafeAreaInsets().bottom;
+  // Android's ◁ ○ ||| bar has no gap of its own (unlike iPhone's home line), so add breathing room
+  // (also when Android isn't edge to edge and the inset is 0, the labels would otherwise touch that bar)
+  const bottom = Platform.OS === "android" ? inset + 12 : Math.max(inset, 8);
   // Which tab is on screen; null while a stack screen (player, settings…) covers the tabs.
   const [focused, setFocused] = useState<string | null>(null);
   return (
@@ -43,8 +49,10 @@ export default function TabsLayout() {
             backgroundColor: t.colors.surface,
             borderTopWidth: 0,
             boxShadow: t.shadow.sheet,
-            height: 84,
+            // 8 top padding + 30 icon + 14 label + the navigator's own 5pt item padding, with room to spare
+            height: 64 + bottom,
             paddingTop: 8,
+            paddingBottom: bottom,
           },
           tabBarLabelStyle: {
             fontFamily: FONT_FAMILY.body.bold,

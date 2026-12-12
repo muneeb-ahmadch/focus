@@ -10,13 +10,13 @@
       "type": "scene_decision",
       "conceptId": "c.motorway.missed-exit",
       "sourceRef": "HC-263",
-      "scene": "You're in the left-hand lane when you realise the exit you wanted has just gone past.",
+      "scene": "Your passenger says the slip road you just passed was your exit. You're in the left-hand lane.",
       "question": {
         "prompt": "What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Carry on to the next exit",
+            "text": "Keep going and leave at the next junction",
             "correct": true
           },
           {
@@ -31,22 +31,22 @@
             "correct": false
           }
         ],
-        "explanation": "You must never reverse, cross the central reservation or drive against the traffic on a motorway."
+        "explanation": "Reversing, crossing the central reservation and driving against the traffic are all illegal on a motorway, unless a police or traffic officer directs you."
       }
     },
     {
       "id": "r5-m5-s2",
       "type": "rule_card",
       "conceptId": "c.motorway.exit-early-left",
-      "sourceRef": "HC-273",
+      "sourceRef": "KYTS-motorway",
       "title": "Plan your exit",
-      "body": "The first sign for an exit comes a mile before it, and another at half a mile. Get into the left-hand lane in good time.",
+      "body": "The first sign for an exit is usually a mile before it, with another at half a mile. Get into the left-hand lane in good time.",
       "question": {
-        "prompt": "Which lane should you be in well before your exit?",
+        "prompt": "Your exit is the next junction. Where should you be before its slip road begins?",
         "options": [
           {
             "id": "a",
-            "text": "The middle lane",
+            "text": "In the right-hand lane, as it's usually quickest",
             "correct": false
           },
           {
@@ -57,11 +57,11 @@
           },
           {
             "id": "c",
-            "text": "The left-hand lane",
+            "text": "Already settled in the left-hand lane",
             "correct": true
           }
         ],
-        "explanation": "At 70 mph a mile goes by in under a minute. Move left early so you're never cutting across lanes."
+        "explanation": "At 60 mph you have only about 50 seconds from the first sign to the countdown markers. Move left early so you never cut across lanes late."
       }
     },
     {
@@ -69,7 +69,10 @@
       "type": "sign_meaning",
       "conceptId": "c.motorway.countdown-markers",
       "sourceRef": "KYTS-motorway",
-      "sign": { "shape": "info-rect", "glyph": "///" },
+      "sign": {
+        "shape": "exit-countdown",
+        "label": "Blue posts with white bars"
+      },
       "question": {
         "prompt": "Posts with three, then two, then one diagonal bar stand beside the left lane. What are they counting down to?",
         "options": [
@@ -104,10 +107,10 @@
       },
       "b": {
         "label": "Through the works",
-        "body": "Keep your distance and stay in your lane. Workers and their vehicles may be close by."
+        "body": "Keep your distance and don't switch lanes to pass queues. Workers and their vehicles may be close by."
       },
       "question": {
-        "prompt": "Signs warn of roadworks ahead on the motorway. What should you do?",
+        "prompt": "You're in motorway roadworks with a 50 mph limit in a red ring. No one seems to be working. What should you do?",
         "options": [
           {
             "id": "a",
@@ -117,16 +120,16 @@
           },
           {
             "id": "b",
-            "text": "Move onto the hard shoulder to get past",
+            "text": "Drive at 70, as the limit only applies when workers are there",
             "correct": false
           },
           {
             "id": "c",
-            "text": "Keep to the lower speed limit",
+            "text": "Keep to 50 mph or less",
             "correct": true
           }
         ],
-        "explanation": "Lower limits at roadworks are the law, not a suggestion. Slow down before you reach them, not at the camera."
+        "explanation": "A temporary limit in a red ring is the law whenever it's shown, workers or not. Slow down in good time, not just at the camera."
       }
     },
     {
@@ -140,12 +143,12 @@
         "options": [
           {
             "id": "a",
-            "text": "Keep a good distance from the vehicle ahead",
+            "text": "Slow down and leave plenty of room to the car in front",
             "correct": true
           },
           {
             "id": "b",
-            "text": "Stay close to the car in front to keep the queue short",
+            "text": "Close the gap to the car in front so the queue stays short",
             "correct": false,
             "misconceptionId": "m.motorway.close-up-queue"
           },
@@ -155,7 +158,7 @@
             "correct": false
           }
         ],
-        "explanation": "Lanes are narrow and there's no barrier to oncoming traffic. A good gap gives you room if the queue stops suddenly."
+        "explanation": "Lanes can be narrower, with no fixed barrier to oncoming traffic. Slow down and leave a bigger gap, especially where the contraflow starts and ends."
       }
     },
     {
@@ -169,22 +172,22 @@
         "options": [
           {
             "id": "a",
-            "text": "The right-hand lane, next to the central reservation",
+            "text": "The far-right lane, by the central reservation",
             "correct": false,
             "misconceptionId": "m.markings.red-studs-centre"
           },
           {
             "id": "b",
-            "text": "The middle lane",
+            "text": "The centre lane, with a lane on each side",
             "correct": false
           },
           {
             "id": "c",
-            "text": "The left-hand lane",
+            "text": "The lane on the far left",
             "correct": true
           }
         ],
-        "explanation": "Red studs mark the edge next to the hard shoulder; white ones divide the lanes. Red on your left means you're in the left lane."
+        "explanation": "Red studs mark the left edge of the carriageway; white ones divide the lanes. Red on your left means you're in the left lane."
       }
     },
     {
@@ -213,9 +216,9 @@
             "correct": false
           }
         ],
-        "explanation": "Cutting across lanes at the last moment forces others to brake. Work your way left one lane at a time, in good time."
+        "explanation": "Cutting across lanes late can force others to brake or swerve. Check your mirrors, signal and move left in good time."
       },
-      "repairNote": "Plan ahead: move into the left-hand lane well before the exit — the first sign is a mile out."
+      "repairNote": "Plan ahead: move into the left-hand lane well before the exit — the first sign is usually a mile out."
     },
     {
       "id": "r5-m5-s8",
@@ -223,11 +226,21 @@
       "conceptId": "c.checkpoint",
       "sourceRef": "HC-273",
       "questions": [
-        { "bankRef": "c.motorway.missed-exit" },
-        { "bankRef": "c.motorway.exit-early-left" },
-        { "bankRef": "c.motorway.countdown-markers" },
-        { "bankRef": "c.motorway.roadworks-limit" },
-        { "bankRef": "c.motorway.contraflow-gap" }
+        {
+          "bankRef": "c.motorway.missed-exit"
+        },
+        {
+          "bankRef": "c.motorway.exit-early-left"
+        },
+        {
+          "bankRef": "c.motorway.countdown-markers"
+        },
+        {
+          "bankRef": "c.motorway.roadworks-limit"
+        },
+        {
+          "bankRef": "c.motorway.contraflow-gap"
+        }
       ]
     }
   ]

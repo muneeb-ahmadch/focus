@@ -156,14 +156,14 @@ describe('MockRunner strict question flow', () => {
     expect(useMockStore.getState().flags).not.toContain(ids[0]!);
   });
 
-  it('a video question renders the silent placeholder frame with its options', () => {
+  it('a video question plays its silent DVSA clip above its options', () => {
     useMockStore.getState().startMock();
     const s = useMockStore.getState();
     const videoId = s.paper!.videoQuestionIds[0]!;
     useMockStore.getState().goTo(s.paper!.questionIds.indexOf(videoId));
     render(<MockRunnerScreen />);
 
-    screen.getByText(/silent video/i);
+    screen.getByLabelText('Silent video clip');
     for (const option of textOptions(videoId)) screen.getByText(option.text);
   });
 });

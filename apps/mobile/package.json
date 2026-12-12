@@ -1,6 +1,6 @@
 {
   "name": "mobile",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
@@ -19,7 +19,6 @@
     "@expo/vector-icons": "^15.1.1",
     "@focus/engine": "workspace:*",
     "@focus/shared": "workspace:*",
-    "@react-native-community/datetimepicker": "9.2.1",
     "@shopify/flash-list": "2.3.2",
     "@tanstack/react-query": "^5.101.2",
     "expo": "~58.0.21",
@@ -34,8 +33,10 @@
     "expo-notifications": "~58.1.7",
     "expo-router": "~58.0.28",
     "expo-speech": "~58.0.3",
+    "expo-splash-screen": "~58.0.15",
     "expo-sqlite": "~58.0.14",
     "expo-status-bar": "~58.0.4",
+    "expo-video": "~58.0.14",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.1",

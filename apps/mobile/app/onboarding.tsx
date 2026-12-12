@@ -223,7 +223,7 @@ export default function OnboardingScreen() {
     "When is your theory test?",
     "We'll pace your missions and reviews so you're ready on the day.",
     <View style={styles.pickerWrap}>
-      <TestDatePicker value={testDate ?? tomorrow} min={tomorrow} onChange={setTestDate} />
+      <TestDatePicker value={testDate} min={tomorrow} onChange={setTestDate} />
     </View>,
     <>
       {!testDate ? <Text style={styles.hint}>Pick your test date to continue</Text> : null}

@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useState, type ComponentProps } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withTiming } from "react-native-reanimated";
 import Svg, { Path } from "react-native-svg";
 import { Badger } from "@/components/Badger";
@@ -11,7 +11,9 @@ import { getRouteMissions, ROUTES } from "@/content";
 import { getDb } from "@/db";
 import { getMissionState, type MissionState } from "@/db/repo/missions";
 import { getRouteState } from "@/db/repo/routes";
+import { showDialog } from "@/components/AppDialog";
 import { canOpenMission } from "@/lib/premium";
+import { useDevStore } from "@/stores/devStore";
 import { usePremiumStore } from "@/stores/premiumStore";
 import { type Theme } from "@/theme/tokens";
 import { useTheme, useThemedStyles } from "@/theme/useTheme";
@@ -78,6 +80,7 @@ export default function RouteOverviewScreen() {
   const width = measured || Math.max(window.width - t.space.lg * 2, 320);
   const { routeId } = useLocalSearchParams<{ routeId: string }>();
   const isPremium = usePremiumStore((s) => s.isPremium);
+  const devOpenAll = useDevStore((s) => s.openAllMissions) && __DEV__;
   const route = ROUTES.find((r) => r.routeId === routeId);
   const { data } = useQuery({
     queryKey: ["route", routeId],
@@ -203,8 +206,28 @@ export default function RouteOverviewScreen() {
                         router.push({ pathname: "/premium", params: { trigger: "locked_mission" } });
                         return;
                       }
-                      if (node.locked) {
-                        Alert.alert("Locked", `Finish Mission ${firstIncomplete + 1} first`);
+                      if (node.locked && !devOpenAll) {
+                        const next = canOpenMission(isPremium, routeId!, firstIncomplete)
+                          ? data.missions[firstIncomplete]
+                          : undefined;
+                        showDialog({
+                          icon: "lock-closed",
+                          title: `Mission ${i + 1} is locked`,
+                          message: `Finish Mission ${firstIncomplete + 1} first. Missions open one at a time.`,
+                          actions: next
+                            ? [
+                                {
+                                  label: `Start Mission ${firstIncomplete + 1}`,
+                                  onPress: () =>
+                                    router.push({
+                                      pathname: "/player",
+                                      params: { mode: "mission", missionId: next.missionId },
+                                    }),
+                                },
+                                { label: "Not now" },
+                              ]
+                            : undefined,
+                        });
                         return;
                       }
                       router.push({

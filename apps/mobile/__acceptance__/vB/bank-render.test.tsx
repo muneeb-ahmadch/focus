@@ -179,7 +179,8 @@ describe('sign_meaning optional imageRef', () => {
 
   it('falls back to the abstract SignShape when there is no imageRef', () => {
     render(<SignMeaning step={baseSign} answered={false} onAnswer={() => {}} />);
-    expect(screen.queryByRole('img')).toBeNull();
+    // the drawn sign is one image named by how it looks; no bank picture is shown
+    expect(screen.getAllByRole('img').map((el) => el.getAttribute('aria-label'))).toEqual(['Two-way traffic']);
     screen.getByText('What does this sign mean?');
   });
 });

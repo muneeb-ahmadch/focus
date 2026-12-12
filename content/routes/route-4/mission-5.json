@@ -31,7 +31,7 @@
             "correct": false
           }
         ],
-        "explanation": "Steady amber is the first warning of a train. Flashing red lights follow it, and then the barriers come down."
+        "explanation": "Steady amber is the first warning of a train. Next the red lights flash, and any barriers come down."
       }
     },
     {
@@ -40,13 +40,13 @@
       "conceptId": "c.rail.red-flashing",
       "sourceRef": "HC-293",
       "title": "Flashing red means stop",
-      "body": "Flashing red lights at a level crossing mean stop before the barrier or stop line — whatever the barrier is doing.",
+      "body": "Flashing red lights at a level crossing mean you must stop and wait behind the white line, even if the barrier is still up.",
       "question": {
-        "prompt": "The red lights start flashing as you approach a level crossing. What do you do?",
+        "prompt": "The red lights are flashing at a level crossing, but the barrier hasn't started to move. What do you do?",
         "options": [
           {
             "id": "a",
-            "text": "Stop before the barrier",
+            "text": "Stop and wait behind the white line",
             "correct": true
           },
           {
@@ -61,7 +61,7 @@
             "correct": false
           }
         ],
-        "explanation": "The lights come on well before the train does, and they mean stop. Never try to beat a barrier."
+        "explanation": "Flashing red means stop: a train is on its way. Never try to beat a barrier."
       }
     },
     {
@@ -70,28 +70,28 @@
       "conceptId": "c.rail.keep-waiting",
       "sourceRef": "HC-293",
       "title": "One train can hide another",
-      "body": "If the lights keep flashing after a train has gone by, another one is coming. Carry on waiting until they stop.",
+      "body": "If the lights keep flashing after a train has gone by, another one is coming. Keep waiting until they go off.",
       "question": {
-        "prompt": "A train passes, but the red lights keep flashing. What must you do?",
+        "prompt": "A train has cleared the crossing, but the red lights are still flashing. When can you go?",
         "options": [
           {
             "id": "a",
-            "text": "Carry on waiting",
+            "text": "When the lights have stopped and any barriers are up",
             "correct": true
           },
           {
             "id": "b",
-            "text": "Cross as soon as that train is out of sight",
+            "text": "As soon as that train is out of sight",
             "correct": false,
             "misconceptionId": "m.rail.one-train"
           },
           {
             "id": "c",
-            "text": "Wait ten seconds, then go",
+            "text": "After about ten seconds, if no train is in sight",
             "correct": false
           }
         ],
-        "explanation": "The lights stop when it's safe, not when the train has passed. A second train from the other way is exactly the danger."
+        "explanation": "Lights still flashing mean another train is coming soon. Wait until they stop and any barriers rise."
       }
     },
     {
@@ -99,9 +99,9 @@
       "type": "scene_decision",
       "conceptId": "c.rail.amber-while-crossing",
       "sourceRef": "HC-293",
-      "scene": "You're already driving over a level crossing when the amber lights come on and a warning starts to sound.",
+      "scene": "You've just crossed the white line and are driving onto a level crossing when the amber light comes on.",
       "question": {
-        "prompt": "What should you do?",
+        "prompt": "What should you do now?",
         "options": [
           {
             "id": "a",
@@ -111,16 +111,16 @@
           },
           {
             "id": "b",
-            "text": "Keep going and clear the crossing",
+            "text": "Carry on and drive clear of the crossing",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Reverse back the way you came",
+            "text": "Reverse back behind the white line",
             "correct": false
           }
         ],
-        "explanation": "Once you're on the crossing the only safe direction is forward. Keep going and get clear of the rails."
+        "explanation": "You're past the white line, so keep going and get clear. Stopping would leave you on the rails, and don't reverse back over it."
       }
     },
     {
@@ -128,32 +128,49 @@
       "type": "sequence",
       "conceptId": "c.rail.broken-down",
       "sourceRef": "HC-299",
-      "title": "Stalled on the crossing",
-      "prompt": "Your car has stalled on a level crossing. Put the steps in order.",
+      "title": "Broken down on the crossing",
+      "prompt": "Your car breaks down on a level crossing. Put the steps in order.",
       "items": [
-        { "id": "i1", "text": "Get everyone out of the car and clear of the crossing" },
-        { "id": "i2", "text": "Use the railway telephone to tell the signal operator" },
-        { "id": "i3", "text": "Move the vehicle clear, if there's time and you're told you can" },
-        { "id": "i4", "text": "If the alarm sounds, leave the vehicle and get clear at once" }
+        {
+          "id": "i1",
+          "text": "Get everyone out and well away from the crossing"
+        },
+        {
+          "id": "i2",
+          "text": "Phone the signal operator (railway phone, or the number on the crossing sign). Do as told"
+        },
+        {
+          "id": "i3",
+          "text": "Only if there's time before a train comes, get the car off the crossing"
+        },
+        {
+          "id": "i4",
+          "text": "If you hear the alarm or see the amber light, abandon the car and get well away"
+        }
       ],
-      "correctOrder": ["i1", "i2", "i3", "i4"],
-      "explanation": "People first, then the phone, then the car — and the moment an alarm sounds, get off the crossing and stay off."
+      "correctOrder": [
+        "i1",
+        "i2",
+        "i3",
+        "i4"
+      ],
+      "explanation": "People first, then the phone, then the car. The moment the alarm sounds or the amber light shows, get clear and stay clear."
     },
     {
       "id": "r4-m5-s6",
       "type": "sign_meaning",
       "conceptId": "c.rail.countdown-markers",
-      "sourceRef": "KYTS-warning",
+      "sourceRef": "KYTS-level-crossings",
       "sign": {
-        "shape": "info-rect",
-        "label": "Countdown markers"
+        "shape": "crossing-countdown",
+        "label": "White boards with red bars"
       },
       "question": {
-        "prompt": "Three white boards with red diagonal bars, beside the road, mean…",
+        "prompt": "White boards beside the road, with three, then two, then one red diagonal bar, mean…",
         "options": [
           {
             "id": "a",
-            "text": "You're approaching a concealed level crossing",
+            "text": "A concealed level crossing is coming up",
             "correct": true
           },
           {
@@ -168,7 +185,7 @@
             "misconceptionId": "m.rail.markers-roadworks"
           }
         ],
-        "explanation": "The bars count you down to a concealed level crossing: three, two, one. Be ready to stop when they run out."
+        "explanation": "Red bars on white count down to a level crossing hidden from view, perhaps round a bend. Slow down and be ready to stop."
       }
     },
     {
@@ -193,13 +210,13 @@
           },
           {
             "id": "c",
-            "text": "You must always stop first, then cross",
+            "text": "Because unlit crossings are closed to traffic",
             "correct": false
           }
         ],
         "explanation": "It's the box-junction rule with far worse consequences: don't move on until you can drive straight off again."
       },
-      "repairNote": "Unlit or not, never drive onto a crossing until the far side is clear. Nothing should ever stop you on the rails."
+      "repairNote": "Even with no lights flashing, the far side must be clear first. Some crossings have no lights at all, so look and listen for trains too."
     },
     {
       "id": "r4-m5-s8",
@@ -207,11 +224,21 @@
       "conceptId": "c.checkpoint",
       "sourceRef": "HC-293",
       "questions": [
-        { "bankRef": "c.rail.first-warning" },
-        { "bankRef": "c.rail.red-flashing" },
-        { "bankRef": "c.rail.keep-waiting" },
-        { "bankRef": "c.rail.amber-while-crossing" },
-        { "bankRef": "c.rail.broken-down" }
+        {
+          "bankRef": "c.rail.first-warning"
+        },
+        {
+          "bankRef": "c.rail.red-flashing"
+        },
+        {
+          "bankRef": "c.rail.keep-waiting"
+        },
+        {
+          "bankRef": "c.rail.amber-while-crossing"
+        },
+        {
+          "bankRef": "c.rail.broken-down"
+        }
       ]
     }
   ]

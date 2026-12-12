@@ -36,6 +36,7 @@ const ARCS: Record<string, Record<string, string>> = {
     'r4-m3': 'Crossings & pedestrian priority',
     'r4-m4': 'Lanes & one-way streets',
     'r4-m5': 'Level crossings',
+    'r4-m6': 'Parking, waiting & reversing',
   },
   'route-5': {
     'r5-m1': 'Joining the motorway',

@@ -1,4 +1,5 @@
 import type { RouteContentInfo } from '@/db/repo/routes';
+import { getBankQuestionByConcept } from '@/lib/mockPool';
 import {
   checkpointConceptId,
   ContentPackSchema,
@@ -142,21 +143,24 @@ export function pickScenarioQuestion(conceptId: string): DrillQuestion | undefin
   return undefined;
 }
 
-function prettifyConceptId(conceptId: string): string {
-  const segment = conceptId.split('.').pop() ?? conceptId;
-  const words = segment.replace(/-/g, ' ');
-  return words.charAt(0).toUpperCase() + words.slice(1);
-}
-
+// Review items carry lesson concepts and bank concepts (from mock/practice misses); the learner
+// must always see words, never the concept id.
 export function conceptLabel(conceptId: string): string {
+  let prompt: string | undefined;
   for (const mission of MISSIONS) {
     for (const step of mission.steps) {
-      if (step.type === 'checkpoint') continue;
+      if (step.type === 'checkpoint') {
+        for (const q of step.questions) {
+          if (!('bankRef' in q) && q.conceptId === conceptId) prompt ??= q.prompt;
+        }
+        continue;
+      }
       if (step.conceptId !== conceptId) continue;
       if ('title' in step && step.title) return step.title;
+      prompt ??= step.type === 'sequence' ? step.prompt : step.question.prompt;
     }
   }
-  return prettifyConceptId(conceptId);
+  return prompt ?? getBankQuestionByConcept(conceptId)?.prompt ?? 'Review this concept';
 }
 
 export function getRouteManifest(): RouteContentInfo[] {

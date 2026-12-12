@@ -1,4 +1,5 @@
 import type { ImageSourcePropType } from 'react-native';
+import { warmImages } from '@/lib/warmImages';
 
 // The bundled sign/scene images (bank stem images + image-answer options) live in the
 // git-excluded apps/mobile/assets/bank/ (licensed Crown-copyright, tripwire 7). `pnpm content
@@ -23,4 +24,8 @@ const ASSETS = loadAssetMap();
 export function bankAsset(ref?: string): ImageSourcePropType | undefined {
   if (!ref) return undefined;
   return ASSETS[ref];
+}
+
+export function preloadBankImages(refs: (string | undefined)[]): void {
+  warmImages(refs.map((ref) => (ref ? ASSETS[ref] : undefined)));
 }

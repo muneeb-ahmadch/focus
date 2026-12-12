@@ -35,6 +35,14 @@ export default function PracticeHubScreen() {
 
   const tiles: Tile[] = [
     {
+      title: 'Mini mock',
+      sublabel: '10 questions, timed, pass mark 9',
+      icon: 'stopwatch',
+      tint: 'accent',
+      paid: true,
+      onPress: () => router.push('/practice/mini-mock'),
+    },
+    {
       title: 'Topic test',
       sublabel: 'Practice one concept family at a time',
       icon: 'layers',
@@ -65,20 +73,20 @@ export default function PracticeHubScreen() {
         <PressableScale
           style={styles.featured}
           accessibilityRole="button"
-          accessibilityLabel="Mini mock"
+          accessibilityLabel="Mock test. 50 questions, 57 minutes, pass mark 43"
           onPress={() => {
             haptics.tap();
-            if (isPremium) router.push('/practice/mini-mock');
-            else openPaywall();
+            // the start screen counts free mocks and opens the paywall when they run out
+            router.push('/mock');
           }}
         >
           <View style={styles.featuredText}>
             <View style={styles.chip}>
-              <Ionicons name={isPremium ? 'stopwatch' : 'star'} size={14} color={t.colors.onPrimary} />
-              <Text style={styles.chipText}>{isPremium ? 'Timed' : 'Focus Lifetime'}</Text>
+              <Ionicons name="ribbon" size={14} color={t.colors.onPrimary} />
+              <Text style={styles.chipText}>Real test format</Text>
             </View>
-            <Text style={styles.featuredTitle}>Mini mock</Text>
-            <Text style={styles.featuredSub}>10 questions, timed, pass mark 9</Text>
+            <Text style={styles.featuredTitle}>Mock test</Text>
+            <Text style={styles.featuredSub}>50 questions, 57 minutes, pass mark 43</Text>
           </View>
           <View style={styles.featuredIcon}>
             <Ionicons name="speedometer" size={36} color={t.colors.onPrimary} />

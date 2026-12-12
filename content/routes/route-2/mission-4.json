@@ -31,7 +31,7 @@
             "correct": false
           }
         ],
-        "explanation": "The order never changes: red, red and amber, green, amber, red. Red and amber still means stop — wait for green."
+        "explanation": "At junction lights the order is red, red and amber, green, amber, then red. Red and amber still means stop — wait for green."
       }
     },
     {
@@ -46,7 +46,7 @@
         "options": [
           {
             "id": "a",
-            "text": "Stop at the stop line",
+            "text": "Slow down and stop behind the line",
             "correct": true
           },
           {
@@ -68,11 +68,11 @@
       "id": "r2-m4-s3",
       "type": "rule_card",
       "conceptId": "c.signs.signal-green-blocked",
-      "sourceRef": "KYTS-signals",
+      "sourceRef": "HC-176",
       "title": "Green isn't automatic",
-      "body": "Green means you may go on only if the way is clear. If your exit road is blocked, hold back behind the line — even on green.",
+      "body": "Green lets you go only if the way is clear. If your exit road is blocked, wait behind the line — even on green.",
       "question": {
-        "prompt": "The light is green but traffic beyond the junction is at a standstill. You…",
+        "prompt": "You're going straight on. The light is green, but traffic beyond the junction isn't moving. You…",
         "options": [
           {
             "id": "a",
@@ -99,24 +99,24 @@
       "type": "scene_decision",
       "conceptId": "c.signs.signal-filter-arrow",
       "sourceRef": "KYTS-signals",
-      "scene": "You're in the left-hand lane at lights, waiting to turn left. Red is showing, with a green arrow pointing left.",
+      "scene": "You're in the middle lane, going straight on. The lights show red, with a green arrow pointing left.",
       "question": {
-        "prompt": "What may you do?",
+        "prompt": "What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Go straight on — a green arrow counts as a green light",
+            "text": "Go — a green arrow counts as a green light",
             "correct": false,
             "misconceptionId": "m.signs.filter-arrow-any-direction"
           },
           {
             "id": "b",
-            "text": "Wait: an arrow never applies to your lane",
+            "text": "Move into the left lane and go straight on from there",
             "correct": false
           },
           {
             "id": "c",
-            "text": "Turn left if the way is clear",
+            "text": "Stay behind the line — the arrow is only for turning left",
             "correct": true
           }
         ],
@@ -130,11 +130,11 @@
       "sourceRef": "KYTS-signals",
       "a": {
         "label": "Steady red",
-        "body": "At a junction: stop behind the line and wait for the lights to change."
+        "body": "At traffic lights: stop behind the white line and stay there until green shows."
       },
       "b": {
         "label": "Twin flashing red",
-        "body": "At a level crossing, lifting bridge or airfield: stop, and don't cross while they flash."
+        "body": "At level crossings, lifting bridges, airfields or fire stations: stop, and don't go on while they flash."
       },
       "question": {
         "prompt": "Two red lights flashing alternately mean…",
@@ -156,7 +156,7 @@
             "correct": false
           }
         ],
-        "explanation": "Flashing red means stop whether or not the way looks clear — a second train or a closing bridge may follow."
+        "explanation": "Stop even if it looks clear: another train may follow. If they flash over 3 minutes with no train, and there are no full barriers, phone the signal operator."
       }
     },
     {
@@ -165,9 +165,9 @@
       "conceptId": "c.signs.gantry-red-x",
       "sourceRef": "KYTS-motorway",
       "title": "Signals above your lane",
-      "body": "Overhead gantry signals apply lane by lane. A red X above your lane closes that lane — move into an open one as soon as it's safe.",
+      "body": "Signals mounted over each lane apply to that lane. A red X above yours closes it: move to an open lane when safe, or stop if you can't.",
       "question": {
-        "prompt": "The gantry shows a red X above your lane only. What does it mean?",
+        "prompt": "A red X lights up on the signal over your lane. The other lanes' signals are blank. What does it mean?",
         "options": [
           {
             "id": "a",
@@ -177,7 +177,7 @@
           },
           {
             "id": "b",
-            "text": "Your lane is closed — move into an open lane",
+            "text": "Your lane is closed — move to an open lane when it's safe",
             "correct": true
           },
           {
@@ -186,7 +186,7 @@
             "correct": false
           }
         ],
-        "explanation": "Gantry signals are lane-specific. A red X over your lane means that lane is closed — move out early, before you reach it."
+        "explanation": "A red X over your lane closes that lane only. Move over safely before you reach it; if you can't, you must stop."
       }
     },
     {
@@ -215,9 +215,9 @@
             "correct": false
           }
         ],
-        "explanation": "Gantry and matrix signals show a temporary maximum for the conditions ahead. Shown in a red ring it's the legal limit."
+        "explanation": "A gantry speed is a temporary top speed for the conditions ahead. In a red ring it's the legal limit; without one it's the advised maximum."
       },
-      "repairNote": "A gantry speed is a temporary maximum, never a minimum — shown in a red ring it's the legal limit for that stretch."
+      "repairNote": "A gantry speed is a temporary maximum, never a minimum. In a red ring it's the legal limit; without one it's the top speed advised."
     },
     {
       "id": "r2-m4-s8",

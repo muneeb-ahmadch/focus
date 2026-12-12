@@ -14,3 +14,7 @@ export const Circle = Node;
 export const Ellipse = Node;
 export const Rect = Node;
 export const Text = Node;
+export const Polygon = Node;
+export const Defs = Node;
+export const LinearGradient = Node;
+export const Stop = Node;

@@ -10,18 +10,18 @@
       "type": "scene_decision",
       "conceptId": "c.vru.long-vehicle-swings",
       "sourceRef": "HC-221",
-      "scene": "You're behind a long lorry approaching a crossroads. It signals left — then swings out towards the right-hand side of the road.",
+      "scene": "You're behind an articulated lorry about to turn left into a narrow side road. It signals left, then moves out towards the centre of the road.",
       "question": {
         "prompt": "What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Stay well back and give it room",
+            "text": "Hold back and wait for it to finish turning",
             "correct": true
           },
           {
             "id": "b",
-            "text": "Assume the signal is wrong and it's turning right",
+            "text": "Ignore the left signal: it must be turning right",
             "correct": false,
             "misconceptionId": "m.vru.trust-the-indicator"
           },
@@ -31,7 +31,7 @@
             "correct": false
           }
         ],
-        "explanation": "A long vehicle swings the opposite way first so its rear wheels clear the kerb. Any gap it opens will close as it turns."
+        "explanation": "A long vehicle may move out to the right before turning left, so its rear wheels clear the kerb. A gap on its left closes as it turns."
       }
     },
     {
@@ -39,29 +39,29 @@
       "type": "rule_card",
       "conceptId": "c.vru.keep-back-for-view",
       "sourceRef": "HC-222",
-      "title": "Why you sit back from a lorry",
+      "title": "Why you sit back from large vehicles",
       "body": "The further back you are, the more of the road ahead you can see past it — and the more likely the driver is to see you in their mirrors.",
       "question": {
-        "prompt": "Why keep well back while following a large vehicle?",
+        "prompt": "Following a tractor and trailer on a narrow lane, where will you see more of the road ahead?",
         "options": [
           {
             "id": "a",
-            "text": "Tucking in close gives you a better view past it",
+            "text": "Tucked in close behind it",
             "correct": false,
             "misconceptionId": "m.vru.close-behind-sees-more"
           },
           {
             "id": "b",
-            "text": "To get the best view of the road ahead",
+            "text": "Further back behind it",
             "correct": true
           },
           {
             "id": "c",
-            "text": "In case the vehicle stops and rolls backwards",
+            "text": "It's the same wherever you are",
             "correct": false
           }
         ],
-        "explanation": "Close behind a lorry you can see nothing but the lorry, and you sit in the driver's blind area."
+        "explanation": "Close behind, the trailer fills your view and the driver may not see you in their mirrors. Dropping back opens up the road ahead."
       }
     },
     {
@@ -90,7 +90,7 @@
             "correct": true
           }
         ],
-        "explanation": "The gap is your stopping room, not your property. Ease off and take it back calmly."
+        "explanation": "That gap is your stopping room, not your property. Ease off calmly until you have a safe gap again."
       }
     },
     {
@@ -98,28 +98,28 @@
       "type": "hazard_cue",
       "conceptId": "c.vru.lorry-spray",
       "sourceRef": "HC-227",
-      "scene": "You're following a lorry on a soaking wet dual carriageway. Its spray is coating your windscreen and you can't read the road ahead.",
+      "scene": "You're on a motorway in heavy rain behind a coach. Its spray is coating your windscreen and you can't read the road ahead.",
       "question": {
         "prompt": "What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Move closer, where there's less spray to deal with",
+            "text": "Close up behind it, where the spray is thinner",
             "correct": false,
             "misconceptionId": "m.vru.spray-tuck-in"
           },
           {
             "id": "b",
-            "text": "Drop back until you can see properly again",
+            "text": "Put dipped headlights on and let the gap grow until you can see",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Switch to full beam so you can see through it",
+            "text": "Switch to main beam to cut through the spray",
             "correct": false
           }
         ],
-        "explanation": "Dropping back takes you out of the spray and buys stopping distance you badly need on a wet road."
+        "explanation": "Wet roads at least double your stopping distance, so drop back out of the spray. In visibility this poor you must use headlights: dipped, not main beam."
       }
     },
     {
@@ -127,9 +127,9 @@
       "type": "hazard_cue",
       "conceptId": "c.vru.bus-hides-pedestrians",
       "sourceRef": "HC-223",
-      "scene": "A bus is stopped at a bus stop ahead of you, and people are getting off it onto the pavement.",
+      "scene": "A coach has stopped at the roadside ahead to let a group of passengers off.",
       "question": {
-        "prompt": "What's the hazard as you pass?",
+        "prompt": "What's the main hazard as you pass?",
         "options": [
           {
             "id": "a",
@@ -139,16 +139,16 @@
           },
           {
             "id": "b",
-            "text": "Someone stepping into the road from behind the bus",
+            "text": "Someone walking out from in front of or behind it",
             "correct": true
           },
           {
             "id": "c",
-            "text": "The bus reversing back towards the stop",
+            "text": "The coach reversing back towards you",
             "correct": false
           }
         ],
-        "explanation": "People cross straight from the front and back of a bus, hidden from you until the last moment."
+        "explanation": "Pass slowly. People getting off may cross from in front of or behind it, where you can't see them yet."
       }
     },
     {
@@ -159,26 +159,26 @@
       "title": "A bus signalling to pull out",
       "body": "Give way to it when you safely can. Don't accelerate to get past, and don't flash it out — other road users read your lights too.",
       "question": {
-        "prompt": "A bus at a stop signals to move away. What should you do?",
+        "prompt": "Ahead, a bus at its stop starts signalling right to pull out. What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Get past it before it starts to move",
+            "text": "Keep your speed: you never have to let a bus out",
             "correct": false,
             "misconceptionId": "m.vru.bus-must-wait"
           },
           {
             "id": "b",
-            "text": "Let it pull away, if it's safe to do so",
+            "text": "Ease off and let it out, if it's safe to",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Signal left and wave the driver out",
+            "text": "Flash your headlights to tell it to go",
             "correct": false
           }
         ],
-        "explanation": "Letting a bus out costs you seconds. Squeezing past it puts you alongside as it moves off."
+        "explanation": "Letting a bus out costs you seconds. Pressing on puts you alongside it as it moves off, and a flash can be misread by others."
       }
     },
     {
@@ -188,28 +188,28 @@
       "sourceRef": "HC-217",
       "wrongBelief": "Sitting close behind a hesitant learner encourages them to get on with it.",
       "question": {
-        "prompt": "The learner ahead of you stalls at a junction. What should you do?",
+        "prompt": "At a T-junction, the learner driver ahead keeps letting gaps go that you'd have taken. What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Stay close behind and flash your headlights",
+            "text": "Edge up close behind to hurry them along",
             "correct": false,
             "misconceptionId": "m.vru.learner-needs-pushing"
           },
           {
             "id": "b",
-            "text": "Be patient — expect them to make mistakes",
+            "text": "Wait patiently and give them time",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Steer around them and carry on",
+            "text": "Sound your horn so they know you're waiting",
             "correct": false
           }
         ],
-        "explanation": "Pressure makes a nervous driver stall again. Hang back and give them the room to sort it out."
+        "explanation": "Pressure makes a nervous driver more likely to make a mistake. Hang back and give them the time they need."
       },
-      "repairNote": "Learners react more slowly and make mistakes — that's the point of learning. Leave room and wait."
+      "repairNote": "Learners react more slowly and make mistakes — that's part of learning. Leave room and wait."
     },
     {
       "id": "r6-m5-s8",

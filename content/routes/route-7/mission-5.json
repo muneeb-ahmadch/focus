@@ -10,7 +10,7 @@
       "type": "scene_decision",
       "conceptId": "c.incident.stop-at-scene",
       "sourceRef": "HC-286",
-      "scene": "Squeezing past in a narrow street, you clip another car's wing mirror. Nobody seems to have noticed.",
+      "scene": "Squeezing past in a narrow street, you clip a parked car's wing mirror and crack it. Nobody seems to have noticed.",
       "question": {
         "prompt": "What must you do first?",
         "options": [
@@ -40,9 +40,9 @@
       "conceptId": "c.incident.share-details",
       "sourceRef": "HC-286",
       "title": "After a collision",
-      "body": "Give your name, address and registration number to anyone who reasonably asks. If you can't, report it to the police within 24 hours.",
+      "body": "Give your name and address, the car owner's too, and the registration to anyone who reasonably asks. If you can't, tell the police promptly, within 24 hours.",
       "question": {
-        "prompt": "What should you share after a collision that damages another car?",
+        "prompt": "In your own car, you reverse into a parked van and dent it. The van's owner comes out. What must you give them?",
         "options": [
           {
             "id": "a",
@@ -52,7 +52,7 @@
           },
           {
             "id": "b",
-            "text": "Your name, address and vehicle registration number",
+            "text": "The car's registration, plus your name and address",
             "correct": true
           },
           {
@@ -61,7 +61,7 @@
             "correct": false
           }
         ],
-        "explanation": "The other driver needs to know who you are and which vehicle was involved. Note their details too."
+        "explanation": "They need to know who you are and which car hit theirs. In someone else's car, you'd give the owner's name and address too."
       }
     },
     {
@@ -72,20 +72,19 @@
       "title": "First at a crash",
       "prompt": "You're first to arrive at a crash on a busy road. Put what you do in order.",
       "items": [
-        { "id": "i1", "text": "Warn other traffic — switch on your hazard lights" },
-        { "id": "i2", "text": "Get engines switched off and make sure no one smokes" },
-        { "id": "i3", "text": "Call the emergency services" },
-        { "id": "i4", "text": "Help the injured, without moving them unless you must" }
+        { "id": "i1", "text": "Pull up somewhere safe and switch on your hazard lights" },
+        { "id": "i2", "text": "Put on hi-vis clothing if you have it, then get out" },
+        { "id": "i3", "text": "Get engines off, stop anyone smoking and move unhurt people to safety" }
       ],
-      "correctOrder": ["i1", "i2", "i3", "i4"],
-      "explanation": "Stop the crash getting worse first, then get help coming, then look after the people."
+      "correctOrder": ["i1", "i2", "i3"],
+      "explanation": "Warn traffic and be seen before you step out. Call 999 as soon as you can, only move the injured if in immediate danger, and stay until help comes."
     },
     {
       "id": "r7-m5-s4",
       "type": "hazard_cue",
       "conceptId": "c.incident.warning-triangle",
       "sourceRef": "HC-276",
-      "scene": "You've broken down on an ordinary two-way road. There's a warning triangle in the boot.",
+      "scene": "Your car has broken down on a straight country road, partly blocking your lane. You switch on your hazard lights. There's a warning triangle in the boot.",
       "question": {
         "prompt": "How far behind the car should you put it?",
         "options": [
@@ -106,7 +105,7 @@
             "correct": false
           }
         ],
-        "explanation": "45 metres gives drivers time to react. Never use a warning triangle on a motorway."
+        "explanation": "At least 45 metres back on your side, further if a bend or hill hides you. Never stand between your car and traffic, and never use one on a motorway."
       }
     },
     {
@@ -131,7 +130,7 @@
           },
           {
             "id": "c",
-            "text": "Switch on your hazard lights, then go and call for help",
+            "text": "Put your hazard lights on, then call for help from an emergency phone",
             "correct": true
           }
         ],
@@ -145,14 +144,14 @@
       "sourceRef": "DVSA-DES-s16",
       "a": {
         "label": "Fire, and you can drive",
-        "body": "Drive the car out of the tunnel if you can do it safely."
+        "body": "If it's safe, keep driving until you're out of the tunnel."
       },
       "b": {
         "label": "Fire, and you can't",
-        "body": "Pull over, switch off, get everyone out and go to an emergency point."
+        "body": "Stop on the left, hazards on, engine off. Get everyone out, follow the exit signs and call for help from an SOS phone."
       },
       "question": {
-        "prompt": "Your car catches fire in a tunnel. What should you do?",
+        "prompt": "In a tunnel, smoke and flames appear from under your bonnet, but the car still drives normally. What should you do?",
         "options": [
           {
             "id": "a",
@@ -162,7 +161,7 @@
           },
           {
             "id": "b",
-            "text": "Drive it out of the tunnel if it's safe to do so",
+            "text": "Keep going until you're out, if you can do it safely",
             "correct": true
           },
           {
@@ -171,7 +170,7 @@
             "correct": false
           }
         ],
-        "explanation": "The biggest danger in a tunnel is smoke. Getting the car out, if you safely can, keeps it out of everyone's air."
+        "explanation": "In a tunnel fire, smoke is the main danger. If you can drive out without causing more danger, that can be safer than stopping inside."
       }
     },
     {
@@ -200,7 +199,7 @@
             "correct": false
           }
         ],
-        "explanation": "Leaking fuel is a serious fire risk. Get it checked before you go on."
+        "explanation": "Leaking fuel is a serious fire risk. Find the cause before you go on, and keep any flame or cigarette well away."
       },
       "repairNote": "A strong fuel smell can mean a leak and a fire risk. Stop safely and check it out."
     },

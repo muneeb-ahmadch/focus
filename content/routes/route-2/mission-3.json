@@ -48,26 +48,26 @@
         "body": "Tourist information — attractions and visitor facilities."
       },
       "question": {
-        "prompt": "A brown rectangular sign with white symbols shows…",
+        "prompt": "You're following signs with white symbols on a brown background. Where will they take you?",
         "options": [
           {
             "id": "a",
-            "text": "A hazard at the attraction",
+            "text": "Towards a hazard you need to look out for",
             "correct": false,
             "misconceptionId": "m.signs.brown-is-warning"
           },
           {
             "id": "b",
-            "text": "Directions to a tourist attraction",
+            "text": "To a tourist attraction or facility",
             "correct": true
           },
           {
             "id": "c",
-            "text": "An order for tourist coaches only",
+            "text": "Along a route for coaches only",
             "correct": false
           }
         ],
-        "explanation": "Brown signs give tourist directions and information. Green is for primary routes; brown never warns of danger."
+        "explanation": "Brown signs direct you to tourist attractions and facilities. Green signs are for primary routes; hazard warnings come on red triangles."
       }
     },
     {
@@ -77,7 +77,8 @@
       "sourceRef": "KYTS-info",
       "sign": {
         "shape": "info-rect",
-        "glyph": "P"
+        "glyph": "P",
+        "label": "Blue rectangle with white P"
       },
       "question": {
         "prompt": "A blue rectangular sign showing a white letter P means…",
@@ -99,7 +100,7 @@
             "correct": false
           }
         ],
-        "explanation": "A blue sign with a white P points you to parking. A parking ban is a red-and-blue circular sign, not this."
+        "explanation": "A blue sign with a white P marks a parking place, here or a set distance ahead. A parking ban is a red-ringed circular sign, not this."
       }
     },
     {
@@ -108,7 +109,7 @@
       "conceptId": "c.signs.info-diversion",
       "sourceRef": "KYTS-info",
       "title": "Diversion route",
-      "body": "A diversion sign marks a temporary route around a road closure ahead. Follow it until the normal road resumes.",
+      "body": "A diversion route is marked by a black shape, such as a triangle or square, on yellow. Follow that shape to get round a closed road.",
       "question": {
         "prompt": "A sign marked 'Diversion' with a symbol tells you…",
         "options": [
@@ -138,9 +139,9 @@
       "conceptId": "c.signs.markings-centre-line",
       "sourceRef": "KYTS-markings",
       "title": "Centre lines",
-      "body": "A broken white line down the middle of the road separates traffic flowing in opposite directions. Longer marks mean a greater hazard.",
+      "body": "On a two-way road, a broken white centre line separates traffic going opposite ways. If the dashes turn long with short gaps, it's warning you of danger ahead.",
       "question": {
-        "prompt": "A broken white line down the middle of the road…",
+        "prompt": "On a two-way road, the broken white line along the middle…",
         "options": [
           {
             "id": "a",
@@ -168,19 +169,19 @@
       "conceptId": "c.signs.markings-double-white",
       "sourceRef": "KYTS-markings",
       "title": "Double white lines",
-      "body": "Where the white line nearest you is solid, you must not cross or straddle it to overtake. Wait until it becomes broken and it's safe.",
+      "body": "Solid line nearest you: by law, stay on your side. If safe, you may pass a parked or broken-down vehicle, or a cyclist, horse or works vehicle at up to 10 mph.",
       "question": {
-        "prompt": "The white line nearest you is solid (double white lines). You…",
+        "prompt": "Double white lines, solid on your side. The road ahead looks clear and you want to pass a car doing 40 mph. You…",
         "options": [
           {
             "id": "a",
-            "text": "May cross it whenever the road ahead looks clear",
+            "text": "May cross, since the road ahead is clear",
             "correct": false,
             "misconceptionId": "m.signs.cross-solid-if-clear"
           },
           {
             "id": "b",
-            "text": "Must not cross or straddle it to overtake",
+            "text": "Must stay behind and not cross the line",
             "correct": true
           },
           {
@@ -189,7 +190,7 @@
             "correct": false
           }
         ],
-        "explanation": "A solid line nearest you means no crossing to overtake — wait until it becomes broken and the way is clear."
+        "explanation": "A car at 40 mph isn't an exception, however clear the road. You may also cross, if safe, to turn into a side road or property. Otherwise wait for a broken line."
       }
     },
     {

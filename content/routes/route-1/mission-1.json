@@ -11,9 +11,9 @@
       "conceptId": "c.signs.shape-grammar",
       "sourceRef": "KYTS-shapes",
       "title": "The shape is the message",
-      "body": "Circles give orders. Triangles warn. Rectangles give information.",
+      "body": "Circles give orders. Triangles warn. Rectangles give information. A few signs, such as STOP and GIVE WAY, break the pattern.",
       "question": {
-        "prompt": "A triangular sign ahead will…",
+        "prompt": "A sign ahead is a red triangle pointing upwards. It will…",
         "options": [
           {
             "id": "a",
@@ -45,7 +45,7 @@
       },
       "b": {
         "label": "Solid blue circle",
-        "body": "Tells you what you MUST do — a positive instruction."
+        "body": "Tells you what you MUST do, or marks a route only certain vehicles may use."
       },
       "question": {
         "prompt": "A blue circle showing a white bicycle means…",
@@ -74,9 +74,10 @@
       "id": "r1-m1-s3",
       "type": "sign_meaning",
       "conceptId": "c.speed.nsl-sign",
-      "sourceRef": "HC-124",
+      "sourceRef": "KYTS-order",
       "sign": {
-        "shape": "nsl-white"
+        "shape": "nsl-white",
+        "label": "White disc, black diagonal bar"
       },
       "question": {
         "prompt": "What does this sign mean?",
@@ -108,9 +109,9 @@
       "conceptId": "c.speed.default-limits",
       "sourceRef": "HC-124",
       "title": "The default limits",
-      "body": "Street lights usually mean 30 mph unless signs say otherwise. Cars: 60 on single carriageways, 70 on duals and motorways.",
+      "body": "Street lights usually mean 30 mph (20 mph in Wales) unless signs say otherwise. Cars: 60 on single carriageways, 70 on duals and motorways.",
       "question": {
-        "prompt": "In a car on a single carriageway at the national limit, your maximum is…",
+        "prompt": "In a car on a single carriageway where the national limit applies, your maximum is…",
         "options": [
           {
             "id": "a",
@@ -137,7 +138,7 @@
       "type": "scene_decision",
       "conceptId": "c.speed.default-limits",
       "sourceRef": "HC-124",
-      "scene": "You turn onto a busy street with lamp posts every few metres. No speed limit signs anywhere.",
+      "scene": "In England, you turn onto a busy street with lamp posts all along it. No speed limit signs anywhere.",
       "question": {
         "prompt": "What should you assume?",
         "options": [
@@ -158,7 +159,7 @@
             "correct": false
           }
         ],
-        "explanation": "Street lighting normally means a 30 mph limit applies unless signs show otherwise."
+        "explanation": "Street lighting normally means a 30 mph limit applies unless signs show otherwise. In Wales, the same rule means 20 mph."
       }
     },
     {
@@ -216,7 +217,7 @@
             "correct": false
           }
         ],
-        "explanation": "Where children might be, expect them: ease off and cover the brake."
+        "explanation": "Where children might be, expect them: slow down and be ready to stop."
       }
     },
     {
@@ -228,7 +229,7 @@
         {
           "conceptId": "c.signs.shape-grammar",
           "sourceRef": "KYTS-shapes",
-          "prompt": "Which sign shape gives orders?",
+          "prompt": "A sign tells you what you must or must not do. What shape is it most likely to be?",
           "options": [
             {
               "id": "a",
@@ -250,7 +251,7 @@
         },
         {
           "conceptId": "c.speed.nsl-sign",
-          "sourceRef": "HC-124",
+          "sourceRef": "KYTS-order",
           "prompt": "A white circle with a black diagonal stripe means…",
           "options": [
             {
@@ -275,7 +276,7 @@
         {
           "conceptId": "c.speed.default-limits",
           "sourceRef": "HC-124",
-          "prompt": "A car on a dual carriageway under the national limit may not exceed…",
+          "prompt": "A car on a dual carriageway where the national limit applies may not exceed…",
           "options": [
             {
               "id": "a",
@@ -313,7 +314,7 @@
             },
             {
               "id": "c",
-              "text": "At a speed you can stop in safely — often well below 60",
+              "text": "Slow enough to stop safely in the wet — often well below 60",
               "correct": true
             }
           ],
@@ -336,11 +337,11 @@
             },
             {
               "id": "c",
-              "text": "Sound your horn as you pass",
+              "text": "Keep going at the same speed, using your horn to warn people",
               "correct": false
             }
           ],
-          "explanation": "Parked cars hide pedestrians — especially children. Slow down and cover the brake."
+          "explanation": "Parked cars hide pedestrians — especially children. Slow down and be prepared to stop."
         }
       ]
     }

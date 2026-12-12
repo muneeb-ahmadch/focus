@@ -7,3 +7,8 @@ export function bankAsset(ref?: string): ImageSourcePropType | undefined {
   if (!ref) return undefined;
   return { uri: `bank-asset://${ref}` };
 }
+
+export const preloadedRefs: string[] = [];
+export function preloadBankImages(refs: (string | undefined)[]): void {
+  for (const ref of refs) if (ref) preloadedRefs.push(ref);
+}

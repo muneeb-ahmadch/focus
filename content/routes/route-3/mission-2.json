@@ -12,7 +12,7 @@
       "sourceRef": "HC-226",
       "scene": "You drive into a bank of fog. You can no longer make out the road much beyond the car in front.",
       "question": {
-        "prompt": "When may you switch your fog lights on?",
+        "prompt": "The fog thickens. At what point may your fog lights go on?",
         "options": [
           {
             "id": "a",
@@ -22,7 +22,7 @@
           },
           {
             "id": "b",
-            "text": "Once you can see less than 100 metres",
+            "text": "When you can't see more than 100 metres ahead",
             "correct": true
           },
           {
@@ -31,7 +31,7 @@
             "correct": false
           }
         ],
-        "explanation": "Fog lights are for seriously reduced visibility — 100 metres or less. Below that they earn their glare."
+        "explanation": "Seriously reduced visibility, generally 100 metres or less, means headlights must be on. Only then may you add fog lights."
       }
     },
     {
@@ -40,9 +40,9 @@
       "conceptId": "c.hazard.fog-lights-off",
       "sourceRef": "HC-236",
       "title": "Off the moment it clears",
-      "body": "You MUST switch fog lights off when visibility improves. Be ready to use them again if it drops back below 100 metres.",
+      "body": "By law, fog lights must go off once visibility improves. Switch them back on if it drops below 100 metres again.",
       "question": {
-        "prompt": "The fog has lifted and your front fog lights are still on. What do you do?",
+        "prompt": "You're out of the fog and can see well ahead, but more patches are forecast. What do you do with your fog lights?",
         "options": [
           {
             "id": "a",
@@ -52,52 +52,52 @@
           },
           {
             "id": "b",
-            "text": "Leave them on if other drivers have theirs on",
+            "text": "Keep them on in case you hit more fog",
             "correct": false
           },
           {
             "id": "c",
-            "text": "Switch them off while visibility stays good",
+            "text": "Turn them off, and back on if the fog closes in again",
             "correct": true
           }
         ],
-        "explanation": "Switch them off as soon as the weather improves, and switch them back on if visibility drops again."
+        "explanation": "Once you can see well, fog lights must go off, even if more fog is forecast. Switch them back on if visibility is seriously reduced again."
       }
     },
     {
       "id": "r3-m2-s3",
       "type": "contrast",
       "conceptId": "c.hazard.fog-rear-masks-brakes",
-      "sourceRef": "HC-114",
+      "sourceRef": "HC-236",
       "a": {
         "label": "Front fog lights",
-        "body": "Help YOU see. Left on in clear weather they dazzle drivers coming the other way."
+        "body": "Shine forward. Left on in clear weather they dazzle drivers coming the other way."
       },
       "b": {
         "label": "Rear fog lights",
-        "body": "Help you BE seen. Left on in clear weather they look just like brake lights."
+        "body": "Brighter than tail lights, so you show up in fog. Left on in clear weather they dazzle and can hide your brake lights."
       },
       "question": {
-        "prompt": "Why is leaving rear fog lights on after the fog clears dangerous?",
+        "prompt": "The fog has cleared. Which lights, if left on, could stop drivers behind noticing you brake?",
         "options": [
           {
             "id": "a",
-            "text": "They may be confused with your brake lights",
+            "text": "Your rear fog lights",
             "correct": true
           },
           {
             "id": "b",
-            "text": "They do the same job as the front ones, so it's harmless",
+            "text": "Either: front and rear fogs do the same job",
             "correct": false,
             "misconceptionId": "m.lights.fog-front-and-rear-same"
           },
           {
             "id": "c",
-            "text": "The bulbs will fail sooner",
+            "text": "Your front fog lights",
             "correct": false
           }
         ],
-        "explanation": "A driver behind can't tell whether you're braking or have simply forgotten your rear fog lights."
+        "explanation": "Rear fogs are so bright that drivers behind may not notice when you brake. Front fogs left on dazzle oncoming drivers."
       }
     },
     {
@@ -108,16 +108,16 @@
       "title": "Poor, but not that poor",
       "body": "Murky daylight that isn't seriously reduced calls for dipped headlights — seen by others, without the glare of fog lights.",
       "question": {
-        "prompt": "Daytime visibility is poor but not seriously reduced. Which lights?",
+        "prompt": "A grey, drizzly afternoon: you can see well up the road, but it's gloomy. Which lights should be on?",
         "options": [
           {
             "id": "a",
-            "text": "Front fog lights",
+            "text": "Fog lights, front and rear",
             "correct": false
           },
           {
             "id": "b",
-            "text": "Dipped headlights",
+            "text": "Headlights on dipped beam",
             "correct": true
           },
           {
@@ -146,7 +146,7 @@
           },
           {
             "id": "b",
-            "text": "Their fog lights will dazzle you",
+            "text": "They'll hold you to a slower speed",
             "correct": false
           },
           {
@@ -156,51 +156,51 @@
             "misconceptionId": "m.hazard.fog-follow-tail-lights"
           }
         ],
-        "explanation": "The driver ahead sees hazards just as late as you do. Stay well back — the surface is likely wet too."
+        "explanation": "The driver ahead also sees hazards only when close, and may brake suddenly. Stay well back: the road is likely wet as well."
       }
     },
     {
       "id": "r3-m2-s6",
       "type": "rule_card",
       "conceptId": "c.hazard.fog-speed",
-      "sourceRef": "HC-234",
+      "sourceRef": "HC-235",
       "title": "Slow to what you can see",
-      "body": "In fog it is harder to judge what's ahead. Drive at a speed you could stop in within the distance you can see to be clear.",
+      "body": "Check behind, then ease off before the fog. Run wipers and demisters, and keep slow enough to stop well inside what you can see.",
       "question": {
-        "prompt": "Why reduce your speed in fog?",
+        "prompt": "How fast should you drive in thick fog?",
         "options": [
           {
             "id": "a",
-            "text": "Concentrating hard makes up for the speed",
+            "text": "Your normal speed, if you concentrate hard",
             "correct": false,
             "misconceptionId": "m.hazard.fog-speed-by-feel"
           },
           {
             "id": "b",
-            "text": "It's harder to see what's ahead of you",
+            "text": "Slow enough to stop well within what you can see",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Fog makes the engine work harder",
+            "text": "Up to the limit, if your fog lights are on",
             "correct": false
           }
         ],
-        "explanation": "You can only stop within what you can see. In fog that distance is short, so your speed has to be too."
+        "explanation": "You can see only a short way in fog, and hazards appear late. Keep your speed low enough to stop well inside what you can see."
       }
     },
     {
       "id": "r3-m2-s7",
       "type": "misconception",
       "conceptId": "c.hazard.fog-journey-prep",
-      "sourceRef": "HC-228",
+      "sourceRef": "DVSA-DES-s12",
       "wrongBelief": "Fog just means taking a bit more care — nothing else about the journey changes.",
       "question": {
         "prompt": "What else should change before you set off?",
         "options": [
           {
             "id": "a",
-            "text": "Allow more time, and clean your windows and lights",
+            "text": "Leave extra time, and clean your windows and lights",
             "correct": true
           },
           {
@@ -211,7 +211,7 @@
           },
           {
             "id": "c",
-            "text": "Set off earlier and drive at your normal speed",
+            "text": "Keep your usual start time and make it up on the road",
             "correct": false
           }
         ],

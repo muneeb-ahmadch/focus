@@ -98,7 +98,7 @@ export default function PracticeConfigScreen() {
 
   const heading =
     kind === 'topic'
-      ? { title: 'Topic test', sub: 'Pick one family of concepts to drill.' }
+      ? { title: 'Topic test', sub: 'Pick one DVSA topic to drill.' }
       : kind === 'route'
         ? { title: 'Route test', sub: 'Mixed questions from one route.' }
         : {

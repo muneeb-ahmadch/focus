@@ -5,20 +5,28 @@ import { BricolageGrotesque_700Bold } from "@expo-google-fonts/bricolage-grotesq
 import { BricolageGrotesque_800ExtraBold } from "@expo-google-fonts/bricolage-grotesque/800ExtraBold";
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
+import * as SplashScreen from "expo-splash-screen";
 import { router, Stack, useSegments } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
-import { AppState, useColorScheme } from "react-native";
+import { AppState, useColorScheme, View } from "react-native";
+import { AppDialogHost } from "@/components/AppDialog";
 import { BootError } from "@/components/BootError";
+import { SplashIntro } from "@/components/SplashIntro";
 import { getDb, initDb } from "@/db";
 import { getProfile } from "@/db/repo/profile";
 import { bootAnalytics } from "@/lib/analytics";
 import { queryClient } from "@/lib/queryClient";
 import { initNarrationVoice } from "@/lib/speech";
+import { warmImages } from "@/lib/warmImages";
+import { BENNY_ART } from "@/mascot/art";
 import { rescheduleAll } from "@/notifications/scheduler";
 import { usePremiumStore } from "@/stores/premiumStore";
 import { useSettingsStore } from "@/stores/settingsStore";
 import { useTheme } from "@/theme/useTheme";
+
+// keep the native splash up until the intro animation has drawn its first frame
+void SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function Gate() {
   const segments = useSegments();
@@ -107,6 +115,7 @@ export default function RootLayout() {
   const [ready, setReady] = useState(false);
   const [bootFailed, setBootFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [intro, setIntro] = useState(true);
   const scheme = useColorScheme();
   const [fontsLoaded, fontError] = useFonts({
     AtkinsonHyperlegible_400Regular,
@@ -131,6 +140,8 @@ export default function RootLayout() {
         if (!cancelled) setBootFailed(true); // corrupt/locked DB: show recovery, not a blank splash
       });
     void initNarrationVoice();
+    // Benny appears on most screens; load every pose while the intro plays, not on first show
+    warmImages(Object.values(BENNY_ART).map((art) => art.source));
     const sub = AppState.addEventListener("change", (state) => {
       if (state === "active") void rescheduleAll(getDb());
     });
@@ -140,21 +151,28 @@ export default function RootLayout() {
     };
   }, [attempt]);
 
-  if (bootFailed)
-    return (
-      <BootError
-        onRetry={() => {
-          setBootFailed(false);
-          setAttempt((n) => n + 1);
-        }}
-      />
-    );
   // a font that fails to load falls back to the system face rather than blocking boot
-  if (!ready || (!fontsLoaded && !fontError)) return null;
+  const fontsReady = fontsLoaded || !!fontError;
+  const appReady = ready && fontsReady;
   return (
-    <QueryClientProvider client={queryClient}>
-      <Gate />
-      <StatusBar style={scheme === "dark" ? "light" : "dark"} />
-    </QueryClientProvider>
+    <View style={{ flex: 1 }}>
+      {bootFailed ? (
+        <BootError
+          onRetry={() => {
+            setBootFailed(false);
+            setAttempt((n) => n + 1);
+          }}
+        />
+      ) : appReady ? (
+        <QueryClientProvider client={queryClient}>
+          <Gate />
+          <AppDialogHost />
+          <StatusBar style={scheme === "dark" ? "light" : "dark"} />
+        </QueryClientProvider>
+      ) : null}
+      {intro && fontsReady ? (
+        <SplashIntro canFinish={appReady || bootFailed} onDone={() => setIntro(false)} />
+      ) : null}
+    </View>
   );
 }

@@ -4,10 +4,11 @@ import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { MockClip } from '@/components/MockClip';
 import { PressableScale } from '@/components/motion';
 import { PlayerProgressBar } from '@/components/player/PlayerProgressBar';
 import { PrimaryButton } from '@/components/PrimaryButton';
-import { bankAsset } from '@/content/bankAssets';
+import { bankAsset, preloadBankImages } from '@/content/bankAssets';
 import { now } from '@/lib/clock';
 import { haptics } from '@/lib/haptics';
 import { getMockPool } from '@/lib/mockPool';
@@ -49,6 +50,17 @@ export default function MockRunnerScreen() {
     resultsNavGuardRef.current = true;
     router.replace('/mock/results');
   }, [phase]);
+
+  useEffect(() => {
+    if (!paper) return;
+    const { questionById } = getMockPool();
+    preloadBankImages(
+      paper.questionIds.flatMap((id) => {
+        const q = questionById.get(id);
+        return q ? [q.stemImage, ...q.options.map((o) => o.imageRef)] : [];
+      }),
+    );
+  }, [paper]);
 
   if (phase === 'idle') return <View style={styles.screen} />;
 
@@ -158,14 +170,11 @@ export default function MockRunnerScreen() {
         <>
           <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent}>
             {paper.videoQuestionIds.includes(questionId) ? (
-              <View style={styles.videoFrame}>
-                <Ionicons name="videocam" size={28} color={t.colors.heroMuted} />
-                <Text style={styles.videoText}>Silent video clip — placeholder</Text>
-              </View>
+              <MockClip key={questionId} clipId={question.clipId} />
             ) : null}
             {question.stemImage ? (
               <View style={styles.stemWrap}>
-                <Image
+                <Image fadeDuration={0}
                   source={bankAsset(question.stemImage)}
                   accessibilityRole="image"
                   accessibilityLabel="Question image"
@@ -197,7 +206,7 @@ export default function MockRunnerScreen() {
                       </Text>
                     </View>
                     {option.imageRef ? (
-                      <Image
+                      <Image fadeDuration={0}
                         source={bankAsset(option.imageRef)}
                         accessibilityRole="image"
                         accessibilityLabel={option.altText}
@@ -301,15 +310,6 @@ const makeStyles = (t: Theme) =>
     barRow: { flexDirection: 'row' },
     body: { flex: 1 },
     bodyContent: { paddingHorizontal: t.space.lg, paddingBottom: t.space.lg, gap: t.space.lg },
-    videoFrame: {
-      aspectRatio: 16 / 9,
-      backgroundColor: t.colors.hero,
-      borderRadius: t.radius.card,
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: t.space.sm,
-    },
-    videoText: { ...t.text(t.font.sm), color: t.colors.heroMuted },
     stemWrap: {
       backgroundColor: FIXED.imageFrame,
       borderRadius: t.radius.card,

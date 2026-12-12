@@ -73,13 +73,15 @@ afterEach(() => {
 });
 
 describe('practice pool derivation', () => {
-  it('every pool question resolves in the mock pool index and carries its concept family as topic', () => {
+  it('every pool question resolves in the mock pool index and carries its DVSA topic slug', () => {
     const pool = getPracticePool();
     expect(pool.length).toBeGreaterThan(0);
     const { questionById } = getMockPool();
+    const labelBySlug = new Map(getPracticeTopics().map((t) => [t.topic, t.label]));
     for (const q of pool) {
       expect(questionById.has(q.id)).toBe(true);
-      expect(q.topic).toBe(q.conceptId.split('.')[1]);
+      const label = labelBySlug.get(q.topic);
+      if (label) expect(questionById.get(q.id)!.topic).toBe(label);
     }
   });
 
@@ -148,6 +150,20 @@ describe('PracticeConfig — topic', () => {
       true,
     );
     expect(JSON.stringify(h.push.mock.calls)).toContain('/player');
+  });
+
+  it('lists topics by DVSA name even when their concepts sit in another family', () => {
+    h.params = { kind: 'topic' };
+    render(<PracticeConfigScreen />);
+
+    fireEvent.click(screen.getByText(/^vehicle handling$/i));
+    expect(screen.queryByText(/^hazard$/i)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /start/i }));
+
+    const { questionById } = getMockPool();
+    const s = usePlayerStore.getState();
+    expect(s.queue).toHaveLength(5);
+    expect(s.queue.every((c) => questionById.get(c.stepId)?.topic === 'Vehicle handling')).toBe(true);
   });
 
   it('R6: hammering Start opens one attempt and one navigation', () => {

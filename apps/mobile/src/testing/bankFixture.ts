@@ -1,35 +1,41 @@
 import type { BankFile, BankQuestion } from '@focus/shared';
 
 // Synthetic, non-DVSA question bank that stands in for the licensed bank in every test.
-// It is shaped exactly like the real `pnpm content bank-build` output — topic-slug
-// conceptIds (`c.<slug>.<item>`), route-2 questions are the road-sign questions, and a
-// `clipId` marks a video question — so the pool builders behave identically to production.
+// It is shaped exactly like the real `pnpm content bank-build` output — each car question
+// carries its canonical DVSA topic name, conceptIds are `c.<family>.<item>` where the family
+// is usually (not always) the topic's slug, route-2 questions are the road-sign questions, and
+// a `clipId` marks a video question — so the pool builders behave identically to production.
 // The real bank is Crown-copyright and git-excluded; the vitest config aliases the runtime
 // loader (`@/content/bank`) to this module so the suite is deterministic on any clone.
 
 interface CarSpec {
   route: string;
+  topic: string;
   slug: string;
+  // the conceptId family when it differs from the topic slug, as curated concepts do
+  family?: string;
   n: number;
 }
 
-// Deliberate distribution: every family here is ≥ PRACTICE_MIN_POOL except
+// Deliberate distribution: every topic here is ≥ PRACTICE_MIN_POOL except
 // `essential-documents` (3), which must stay hidden from the practice topic picker.
+// Vehicle handling sits in the `hazard` concept family so grouping by family (not topic)
+// would surface a raw slug.
 const CAR_SPECS: CarSpec[] = [
-  { route: 'route-1', slug: 'alertness', n: 6 },
-  { route: 'route-1', slug: 'attitude', n: 6 },
-  { route: 'route-2', slug: 'signs', n: 12 },
-  { route: 'route-3', slug: 'hazard-awareness', n: 6 },
-  { route: 'route-3', slug: 'safety-margins', n: 5 },
-  { route: 'route-3', slug: 'vehicle-handling', n: 5 },
-  { route: 'route-4', slug: 'rules-of-the-road', n: 8 },
-  { route: 'route-5', slug: 'motorway-rules', n: 6 },
-  { route: 'route-6', slug: 'vulnerable-road-users', n: 5 },
-  { route: 'route-6', slug: 'other-vehicles', n: 5 },
-  { route: 'route-7', slug: 'safety-and-your-vehicle', n: 6 },
-  { route: 'route-7', slug: 'essential-documents', n: 3 },
-  { route: 'route-7', slug: 'incidents', n: 5 },
-  { route: 'route-7', slug: 'vehicle-loading', n: 5 },
+  { route: 'route-1', topic: 'Alertness', slug: 'alertness', n: 6 },
+  { route: 'route-1', topic: 'Attitude', slug: 'attitude', n: 6 },
+  { route: 'route-2', topic: 'Road and traffic signs', slug: 'signs', n: 12 },
+  { route: 'route-3', topic: 'Hazard awareness', slug: 'hazard-awareness', n: 6 },
+  { route: 'route-3', topic: 'Safety margins', slug: 'safety-margins', n: 5 },
+  { route: 'route-3', topic: 'Vehicle handling', slug: 'vehicle-handling', family: 'hazard', n: 5 },
+  { route: 'route-4', topic: 'Rules of the road', slug: 'rules-of-the-road', n: 8 },
+  { route: 'route-5', topic: 'Motorway rules', slug: 'motorway-rules', n: 6 },
+  { route: 'route-6', topic: 'Vulnerable road users', slug: 'vulnerable-road-users', n: 5 },
+  { route: 'route-6', topic: 'Other types of vehicle', slug: 'other-vehicles', n: 5 },
+  { route: 'route-7', topic: 'Safety and your vehicle', slug: 'safety-and-your-vehicle', n: 6 },
+  { route: 'route-7', topic: 'Essential documents', slug: 'essential-documents', n: 3 },
+  { route: 'route-7', topic: 'Incidents, accidents and emergencies', slug: 'incidents', n: 5 },
+  { route: 'route-7', topic: 'Vehicle loading', slug: 'vehicle-loading', n: 5 },
 ];
 
 function letters(slug: string): string {
@@ -53,9 +59,9 @@ function carQuestion(spec: CarSpec, i: number): BankQuestion {
   const item = `${letters(spec.slug)}${String(1000 + counter).padStart(4, '0')}`;
   return {
     item,
-    topic: spec.slug,
+    topic: spec.topic,
     routeId: spec.route,
-    conceptId: `c.${spec.slug}.${item.toLowerCase()}`,
+    conceptId: `c.${spec.family ?? spec.slug}.${item.toLowerCase()}`,
     prompt: `Synthetic ${spec.slug} question ${i + 1}`,
     options: options(counter),
     explanation: `The official explanation for ${spec.slug} question ${i + 1}.`,

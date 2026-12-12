@@ -40,19 +40,19 @@
       "conceptId": "c.signs.order-no-entry",
       "sourceRef": "KYTS-order",
       "title": "No entry",
-      "body": "A red circle with a white horizontal bar means no entry — you must not drive past it. It often marks the exit of a one-way street.",
+      "body": "A solid red circle with a white horizontal bar means no entry — you must not drive past it. It often marks the exit of a one-way street.",
       "question": {
-        "prompt": "A red circle with a single white horizontal bar means…",
+        "prompt": "You're about to turn into a street. Its entrance has a solid red circle with a white bar across it. This tells you…",
         "options": [
           {
             "id": "a",
-            "text": "No through road",
+            "text": "The street is a dead end",
             "correct": false,
             "misconceptionId": "m.signs.no-entry-is-no-through"
           },
           {
             "id": "b",
-            "text": "No entry for vehicles",
+            "text": "You must not drive into the street",
             "correct": true
           },
           {
@@ -61,7 +61,7 @@
             "correct": false
           }
         ],
-        "explanation": "The red circle with a white bar is 'no entry'. A no-through-road sign is a different, rectangular sign."
+        "explanation": "That sign is 'no entry': you must not drive in. A dead end is shown by a different, rectangular 'no through road' sign."
       }
     },
     {
@@ -71,18 +71,18 @@
       "sourceRef": "KYTS-order",
       "a": {
         "label": "White bar",
-        "body": "A red circle with one white bar: no entry — no vehicles may pass at all."
+        "body": "A solid red circle with one white bar: no entry for vehicles, unless a plate below names an exception."
       },
       "b": {
-        "label": "Car + bike",
-        "body": "A red circle showing a car and motorbike: no motor vehicles (cycles may still pass)."
+        "label": "Car + motorbike",
+        "body": "A red ring around a car and a motorbike: no motor vehicles (cycles may still pass)."
       },
       "question": {
-        "prompt": "A red circle shows a black car and motorbike. It means…",
+        "prompt": "A red ring around a black car and a motorbike means…",
         "options": [
           {
             "id": "a",
-            "text": "No entry for anyone, the same as the white-bar sign",
+            "text": "No vehicles at all, the same as the white-bar sign",
             "correct": false,
             "misconceptionId": "m.signs.no-motor-is-no-entry"
           },
@@ -97,7 +97,7 @@
             "correct": false
           }
         ],
-        "explanation": "It bans motor vehicles, not all traffic. The white-bar 'no entry' sign bans all vehicles."
+        "explanation": "It bans motor vehicles only. The white-bar 'no entry' sign bans all vehicles, unless a plate below names an exception."
       }
     },
     {
@@ -106,9 +106,9 @@
       "conceptId": "c.signs.order-no-overtaking",
       "sourceRef": "KYTS-order",
       "title": "No overtaking",
-      "body": "A red circle with a red car beside a black car means no overtaking. You must not overtake until you pass the sign that ends it.",
+      "body": "A red ring around a black car and a red car side by side means no overtaking. It is an order, not advice: you must not overtake.",
       "question": {
-        "prompt": "A red circle shows two cars side by side, one red. It means…",
+        "prompt": "A red ring around two cars side by side, one of them red, means…",
         "options": [
           {
             "id": "a",
@@ -118,16 +118,16 @@
           },
           {
             "id": "b",
-            "text": "You must not overtake",
+            "text": "Overtaking here is against the law",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Two-way traffic ahead",
+            "text": "A warning of oncoming traffic ahead",
             "correct": false
           }
         ],
-        "explanation": "It is an order, not advice: no overtaking until the end sign. Two-way traffic is a warning triangle, not a red circle."
+        "explanation": "It is an order, not advice: you must not overtake. A two-way traffic warning is a red triangle, not a red ring."
       }
     },
     {
@@ -137,7 +137,8 @@
       "sourceRef": "KYTS-order",
       "sign": {
         "shape": "order-red-ring",
-        "glyph": "30"
+        "glyph": "30",
+        "label": "Red ring with 30 inside"
       },
       "question": {
         "prompt": "A red ring around the number 30 means…",
@@ -159,7 +160,7 @@
             "correct": false
           }
         ],
-        "explanation": "A red ring around a number is a compulsory maximum speed limit — never a minimum or a suggestion."
+        "explanation": "A red ring around a speed in mph is a compulsory maximum limit. It is never a minimum, and not a target: go slower when conditions need it."
       }
     },
     {
@@ -167,7 +168,7 @@
       "type": "scene_decision",
       "conceptId": "c.signs.order-give-priority",
       "sourceRef": "KYTS-order",
-      "scene": "You reach a narrow bridge. A sign shows a large black arrow pointing up and a smaller red arrow pointing down. A car is coming the other way.",
+      "scene": "You reach a narrow bridge. A red-ringed sign shows a small red arrow pointing up and a large black arrow pointing down. A car is coming the other way.",
       "question": {
         "prompt": "What does the sign tell you to do?",
         "options": [
@@ -188,7 +189,7 @@
             "correct": false
           }
         ],
-        "explanation": "The larger black arrow is the oncoming traffic with priority; the small red arrow is you — wait. The reverse sign gives you priority."
+        "explanation": "The large black arrow is the oncoming traffic, which has priority; the small red arrow is you, so wait. A blue rectangular sign is the one giving you priority."
       }
     },
     {

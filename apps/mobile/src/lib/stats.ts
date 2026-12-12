@@ -14,7 +14,7 @@ import {
   type Readiness,
   type ReadinessInputs,
 } from '@focus/engine';
-import { addDaysLocal, dayNumber, diffDaysLocal, todayLocal } from '@/lib/clock';
+import { addDaysLocal, dayNumber, diffDaysLocal, localDayToDate, todayLocal } from '@/lib/clock';
 import { getRouteBankShares } from '@/lib/mockPool';
 import { quickDrillAvailable } from '@/lib/quickDrill';
 import { MOCKS_ENABLED } from '@/flags';
@@ -30,8 +30,30 @@ export interface AppStats {
   readiness: Readiness;
   daysToTest: number | null;
   activeDotsLast14: boolean[];
+  // last week and this week, Monday to Sunday, for the streak card
+  streakWeeks: StreakDay[][];
   plan: PlanItem[];
   resumeMissionId: string | null;
+}
+
+export interface StreakDay {
+  day: string;
+  active: boolean;
+  isToday: boolean;
+  future: boolean;
+}
+
+export function streakWeeks(today: string, activeDays: Iterable<string>): StreakDay[][] {
+  const active = new Set(activeDays);
+  const weekday = (localDayToDate(today).getDay() + 6) % 7; // Mon=0..Sun=6
+  const lastMonday = addDaysLocal(today, -weekday - 7);
+  const todayN = dayNumber(today);
+  return [0, 7].map((start) =>
+    Array.from({ length: 7 }, (_, i) => {
+      const day = addDaysLocal(lastMonday, start + i);
+      return { day, active: active.has(day), isToday: day === today, future: dayNumber(day) > todayN };
+    }),
+  );
 }
 
 export function testDateLine(daysToTest: number): string {
@@ -108,6 +130,7 @@ export function buildStats(db: Db): AppStats {
     readiness: computeReadiness(inputs),
     daysToTest,
     activeDotsLast14,
+    streakWeeks: streakWeeks(today, activeDays),
     plan,
     resumeMissionId: resumable?.mission_id ?? null,
   };

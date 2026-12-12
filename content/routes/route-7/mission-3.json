@@ -27,7 +27,7 @@
           },
           {
             "id": "c",
-            "text": "Using far more fuel than driving smoothly",
+            "text": "Using more fuel than driving smoothly would",
             "correct": true
           }
         ],
@@ -40,13 +40,13 @@
       "conceptId": "c.eco.tyre-pressure-fuel",
       "sourceRef": "DVSA-DES-s17",
       "title": "Soft tyres cost money",
-      "body": "Under-inflated tyres drag on the road, so the engine works harder and burns more fuel. Check your pressures regularly.",
+      "body": "Under-inflated tyres drag on the road, so the engine works harder and burns more fuel. Check your pressures weekly.",
       "question": {
         "prompt": "Which of these makes your car burn more fuel?",
         "options": [
           {
             "id": "a",
-            "text": "Under-inflated tyres",
+            "text": "Tyres with too little air in them",
             "correct": true
           },
           {
@@ -61,7 +61,7 @@
             "misconceptionId": "m.eco.pressure-only-safety"
           }
         ],
-        "explanation": "Correct pressures save fuel, make the tyres last longer and keep your stopping distance as short as it can be."
+        "explanation": "Correct pressures cut rolling resistance, so you use less fuel. They also help your brakes and steering work as they should."
       }
     },
     {
@@ -71,33 +71,33 @@
       "sourceRef": "DVSA-DES-s17",
       "a": {
         "label": "Steady 50 mph",
-        "body": "Lower revs and less air resistance — an economical way to cover the miles."
+        "body": "Lower revs in the same gear, so the engine burns less fuel."
       },
       "b": {
         "label": "Steady 70 mph",
         "body": "Uses about 15% more fuel than 50 mph over the same distance."
       },
       "question": {
-        "prompt": "How much more fuel will you use at 70 mph than at 50 mph?",
+        "prompt": "You cover the same motorway trip at 70 mph instead of 50 mph. What happens to your fuel use?",
         "options": [
           {
             "id": "a",
-            "text": "None, as long as you're in top gear",
+            "text": "It stays the same if you're in top gear",
             "correct": false,
             "misconceptionId": "m.eco.top-gear-free"
           },
           {
             "id": "b",
-            "text": "About 15% more",
+            "text": "It goes up by about 15%",
             "correct": true
           },
           {
             "id": "c",
-            "text": "About 75% more",
+            "text": "It roughly doubles",
             "correct": false
           }
         ],
-        "explanation": "Air resistance climbs steeply with speed. The faster you go, the harder the engine has to work."
+        "explanation": "In the same gear, more speed means higher revs, and higher revs burn more fuel. Just don't go so slowly that you hold up or endanger others."
       }
     },
     {
@@ -107,7 +107,7 @@
       "sourceRef": "HC-123",
       "wrongBelief": "Restarting the engine uses more fuel than leaving it running while you wait.",
       "question": {
-        "prompt": "You've stopped at the roadside to wait several minutes for a friend. What should you do?",
+        "prompt": "You're parked outside a shop, waiting about ten minutes for a friend inside. What should you do?",
         "options": [
           {
             "id": "a",
@@ -122,7 +122,7 @@
           },
           {
             "id": "c",
-            "text": "Switch off the engine",
+            "text": "Turn the engine off until you're ready to go",
             "correct": true
           }
         ],
@@ -136,7 +136,7 @@
       "conceptId": "c.eco.short-journeys",
       "sourceRef": "DVSA-DES-s17",
       "title": "Short trips, cold engine",
-      "body": "A cold engine runs inefficiently and pollutes more. For short trips, walking or cycling is cleaner — and often quicker.",
+      "body": "A cold engine runs inefficiently and pollutes more. For short trips, walking or cycling is cleaner and better for your health.",
       "question": {
         "prompt": "Which habit does the environment the most good?",
         "options": [
@@ -148,7 +148,7 @@
           },
           {
             "id": "b",
-            "text": "Avoid making lots of short journeys",
+            "text": "Use the car less for short trips",
             "correct": true
           },
           {
@@ -157,7 +157,7 @@
             "correct": false
           }
         ],
-        "explanation": "An engine only runs cleanly once it's warm. On a short trip it barely gets there."
+        "explanation": "A cold engine burns more fuel and pollutes more. On a short trip it may never warm up fully."
       }
     },
     {
@@ -171,7 +171,7 @@
         "options": [
           {
             "id": "a",
-            "text": "Ease off early, stay in gear and let the car slow",
+            "text": "Ease off early in gear, then brake gently to stop",
             "correct": true
           },
           {
@@ -186,7 +186,7 @@
             "correct": false
           }
         ],
-        "explanation": "Looking well ahead lets you slow gently — often without stopping at all. Late, hard braking throws that energy away."
+        "explanation": "Looking well ahead lets you slow early and brake gently, ready to stop at the line. Late, hard braking wastes fuel."
       }
     },
     {
@@ -207,7 +207,7 @@
           },
           {
             "id": "b",
-            "text": "Take it to a local authority site",
+            "text": "Take it to a council site that accepts engine oil",
             "correct": true
           },
           {

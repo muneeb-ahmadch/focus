@@ -1,5 +1,5 @@
 import { useState, type ComponentType } from 'react';
-import { Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 
 // react-native-reanimated's ESM build uses directory imports that Node under
 // Vitest rejects. Tests assert on final layout and content, so animations
@@ -28,6 +28,8 @@ export const withDelay = (_ms: number, anim: Anim) => anim;
 export const withRepeat = (anim: Anim) => anim;
 export const withSequence = (...anims: Anim[]) => anims[anims.length - 1];
 export function cancelAnimation(): void {}
+export const useReducedMotion = () => false;
+export type SharedValue<T> = Shared<T>;
 export function runOnJS<A extends unknown[]>(fn: (...args: A) => void) {
   return fn;
 }
@@ -45,5 +47,5 @@ export const Easing = {
 function createAnimatedComponent<P>(c: ComponentType<P>): ComponentType<P> {
   return c;
 }
-const Animated = { View, Text, createAnimatedComponent };
+const Animated = { View, Text, Image, createAnimatedComponent };
 export default Animated;

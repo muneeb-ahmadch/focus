@@ -8,7 +8,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 import ReviewQueueScreen from '../../app/review-queue';
-import { conceptLabel, getMission, getRouteManifest } from '@/content';
+import { conceptLabel, getMission, getRouteManifest, MISSIONS } from '@/content';
 import type { Db } from '@/db/adapter';
 import { migrate } from '@/db/migrations';
 import { createProfile } from '@/db/repo/profile';
@@ -16,6 +16,7 @@ import { getAllReviewItems, snoozeItem, upsertMiss } from '@/db/repo/reviews';
 import { syncRoutesFromContent } from '@/db/repo/routes';
 import { openTestDb } from '@/db/testing/adapter.node';
 import { addDaysLocal, todayLocal } from '@/lib/clock';
+import { getBankQuestionByConcept, getMockPool } from '@/lib/mockPool';
 import { queryClient } from '@/lib/queryClient';
 import { usePlayerStore } from '@/stores/playerStore';
 
@@ -160,5 +161,68 @@ describe('concept labels', () => {
       expect(label.length).toBeGreaterThan(0);
       expect(label).not.toBe(step.conceptId);
     }
+  });
+
+  it('uses the lesson step title when the concept has one', () => {
+    const step = MISSIONS.flatMap((m) => m.steps).find((s) => s.type === 'rule_card');
+    if (step?.type !== 'rule_card') throw new Error('no rule_card in the pack');
+    expect(conceptLabel(step.conceptId)).toBe(step.title);
+  });
+
+  it('falls back to the lesson question prompt for a concept with no titled step', () => {
+    const steps = MISSIONS.flatMap((m) => m.steps);
+    const titled = new Set(steps.filter((s) => 'title' in s && s.title).map((s) => s.conceptId));
+    const step = steps.find((s) => s.type === 'scene_decision' && !titled.has(s.conceptId));
+    if (step?.type !== 'scene_decision') throw new Error('no untitled scene_decision concept');
+    const first = steps.find((s) => s.type !== 'checkpoint' && s.conceptId === step.conceptId)!;
+    const prompt = first.type === 'sequence' ? first.prompt : 'question' in first ? first.question.prompt : '';
+    expect(conceptLabel(step.conceptId)).toBe(prompt);
+  });
+
+  it('falls back to the bank question prompt for a concept missed in a mock or practice', () => {
+    const lessonConcepts = new Set(MISSIONS.flatMap((m) => m.steps).map((s) => s.conceptId));
+    const bankConcepts = [...getMockPool().questionById.values()].filter(
+      (q) => !lessonConcepts.has(q.conceptId),
+    );
+    expect(bankConcepts.length).toBeGreaterThan(0);
+    for (const q of bankConcepts) {
+      expect(conceptLabel(q.conceptId)).toBe(getBankQuestionByConcept(q.conceptId)!.prompt);
+    }
+  });
+
+  it('never shows a concept id or a prettified id, even for an unknown concept', () => {
+    const label = conceptLabel('c.lights.night-glare');
+    expect(label).not.toMatch(/c\.|lights|night/i);
+    expect(label.length).toBeGreaterThan(0);
+    for (const step of MISSIONS.flatMap((m) => m.steps)) {
+      expect(conceptLabel(step.conceptId)).not.toBe(step.conceptId);
+    }
+    // a bank concept's tail is its item code, the shape that must never leak
+    for (const q of getMockPool().questionById.values()) {
+      const l = conceptLabel(q.conceptId);
+      expect(l, q.conceptId).not.toContain(q.conceptId);
+      expect(l.toLowerCase(), q.conceptId).not.toContain(q.id.toLowerCase());
+    }
+  });
+});
+
+describe('review queue — bank misses', () => {
+  it('shows the bank prompt with its DVSA topic as the subtitle, and no subtitle for lesson concepts', async () => {
+    const handling = [...getMockPool().questionById.values()].find(
+      (q) => q.topic === 'Vehicle handling',
+    )!;
+    const [lesson] = twoConcepts();
+    const yesterday = addDaysLocal(todayLocal(), -1);
+    upsertMiss(db, handling.conceptId, 'wrong', yesterday);
+    upsertMiss(db, lesson, 'unsure', yesterday);
+
+    renderScreen();
+
+    expect(await screen.findByText(handling.prompt)).toBeTruthy();
+    expect(screen.getByText('Vehicle handling')).toBeTruthy();
+    expect(screen.getByText(conceptLabel(lesson))).toBeTruthy();
+    expect(screen.queryByText(/^hazard$/i)).toBeNull();
+    expect(screen.queryByText(handling.conceptId)).toBeNull();
+    expect(screen.getAllByText(/^(Vehicle handling)$/)).toHaveLength(1);
   });
 });

@@ -22,7 +22,7 @@
           },
           {
             "id": "b",
-            "text": "Stop under the gantry and wait",
+            "text": "Stop: a red X means the whole road is shut",
             "correct": false,
             "misconceptionId": "m.signs.gantry-applies-to-all"
           },
@@ -32,7 +32,7 @@
             "correct": true
           }
         ],
-        "explanation": "The red X closes your lane from that gantry. The other lanes are still open, so move over and keep to their limit."
+        "explanation": "The red X closes only your lane. Move to an open lane in good time and keep to its limit. If you can't do that safely, you must stop."
       }
     },
     {
@@ -62,7 +62,7 @@
             "correct": false
           }
         ],
-        "explanation": "Red X signals are enforced by cameras. Driving under one puts you in the path of whatever closed the lane."
+        "explanation": "The police enforce red X lane closures. Driving under one puts you in the path of whatever closed the lane."
       }
     },
     {
@@ -70,18 +70,18 @@
       "type": "scene_decision",
       "conceptId": "c.motorway.redx-all-lanes",
       "sourceRef": "HC-258",
-      "scene": "Every lane on the gantry ahead suddenly shows a red X, with red lamps flashing.",
+      "scene": "Traffic is light. The gantry ahead shows a red X over every lane, with red lights flashing. The hard shoulder beside you is clear.",
       "question": {
-        "prompt": "What must you do?",
+        "prompt": "What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Leave at the next exit",
+            "text": "Drive on slowly in the left lane, ready to stop",
             "correct": false
           },
           {
             "id": "b",
-            "text": "Stop and wait — don't change lanes or drive on",
+            "text": "Stop before the gantry and wait in your lane",
             "correct": true
           },
           {
@@ -91,7 +91,7 @@
             "misconceptionId": "m.motorway.redx-use-shoulder"
           }
         ],
-        "explanation": "A red X over every lane closes the whole carriageway at that point. Stop and wait for the signals to change."
+        "explanation": "Red X over every lane means the road is closed. Stop in your lane and wait. Don't drive on or use the hard shoulder unless a police or traffic officer says so."
       }
     },
     {
@@ -100,15 +100,15 @@
       "conceptId": "c.motorway.hard-shoulder-signals",
       "sourceRef": "HC-269",
       "a": {
-        "label": "Red X over hard shoulder",
+        "label": "Hard shoulder: red X or blank",
         "body": "It's shut as a running lane. Use it only for an emergency or a breakdown."
       },
       "b": {
-        "label": "Speed limit over hard shoulder",
+        "label": "Hard shoulder: speed limit",
         "body": "It's open as a running lane. Keep to the limit and look out for broken-down vehicles."
       },
       "question": {
-        "prompt": "A speed limit is shown above the hard shoulder. What does it mean?",
+        "prompt": "The other lanes show 60 limits, but the sign above the hard shoulder is blank. What does that mean?",
         "options": [
           {
             "id": "a",
@@ -118,16 +118,16 @@
           },
           {
             "id": "b",
-            "text": "You may drive in it as a normal lane",
+            "text": "Keep out of it unless it's an emergency",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Keep out of it — it's for emergencies only",
+            "text": "You may drive in it at up to 60 mph",
             "correct": false
           }
         ],
-        "explanation": "On some motorways the hard shoulder opens as a lane at busy times. The signal above it tells you which it is right now."
+        "explanation": "The hard shoulder is a lane only while a speed limit shows above it. A blank sign or a red X means emergencies only."
       }
     },
     {
@@ -153,11 +153,11 @@
           },
           {
             "id": "c",
-            "text": "To let traffic go faster when roads are quiet",
+            "text": "To allow more than 70 mph when roads are quiet",
             "correct": false
           }
         ],
-        "explanation": "A steady 50 mph moves more traffic than racing to 70 and braking to a stop. Cameras often enforce the limit."
+        "explanation": "Keeping traffic at a steady speed at busy times cuts bunching, so journeys are usually quicker. Cameras often enforce these limits."
       }
     },
     {
@@ -165,13 +165,13 @@
       "type": "hazard_cue",
       "conceptId": "c.motorway.gantry-early",
       "sourceRef": "KYTS-motorway",
-      "scene": "You're in the right-hand lane. The gantry ahead shows an arrow pointing left and a 50 limit. The road beyond looks completely clear.",
+      "scene": "You're in the left-hand lane. The gantry ahead shows a downward arrow pointing right over your lane and 50 over the others. The road looks clear.",
       "question": {
         "prompt": "What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Move left in good time and slow to 50 mph",
+            "text": "Move right in good time when it's safe, and keep to 50 mph",
             "correct": true
           },
           {
@@ -182,7 +182,7 @@
           },
           {
             "id": "c",
-            "text": "Use the hard shoulder to get past the hazard",
+            "text": "Stay in your lane and slow to 50 mph",
             "correct": false
           }
         ],
@@ -206,12 +206,12 @@
           },
           {
             "id": "b",
-            "text": "Move to an open lane — you must not pass the red X in this one",
+            "text": "Move to an open lane when it's safe — you must not pass the red X in this one",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Put your hazard lights on and stay in the lane",
+            "text": "Put your hazard lights on and drive on past it slowly",
             "correct": false
           }
         ],

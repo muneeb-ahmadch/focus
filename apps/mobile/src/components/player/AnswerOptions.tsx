@@ -63,7 +63,7 @@ function OptionRow(props: {
         style={styles.option}
       >
         {option.imageRef ? (
-          <Image
+          <Image fadeDuration={0}
             source={bankAsset(option.imageRef)}
             accessibilityRole="image"
             accessibilityLabel={option.altText}

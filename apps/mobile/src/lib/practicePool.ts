@@ -1,6 +1,6 @@
 import { PRACTICE_MIN_POOL, type PracticePoolQuestion } from '@focus/engine';
 import type { Db } from '@/db/adapter';
-import { getMockPool } from './mockPool';
+import { getBankQuestionByConcept, getMockPool } from './mockPool';
 
 export interface PracticeTopic {
   topic: string;
@@ -8,10 +8,10 @@ export interface PracticeTopic {
   count: number;
 }
 
-// DVSA's official theory topic categories, keyed by the conceptId slug the bank
-// ingest assigns (source of truth: content/topic-map.json, which is git-excluded so
-// it can't be imported at runtime). These category names are public DVSA labels, not
-// licensed question content. Any slug not listed falls back to a title-cased slug.
+// DVSA's official theory topic categories, keyed by the topic-map slug (source of truth:
+// content/topic-map.json, which is git-excluded so it can't be imported at runtime). The
+// label is exactly the canonical topic name each bank question carries. These category names
+// are public DVSA labels, not licensed question content.
 const TOPIC_LABELS: Record<string, string> = {
   alertness: 'Alertness',
   attitude: 'Attitude',
@@ -29,8 +29,11 @@ const TOPIC_LABELS: Record<string, string> = {
   'vehicle-loading': 'Vehicle loading',
 };
 
-export function topicLabel(slug: string): string {
-  return TOPIC_LABELS[slug] ?? slug.charAt(0).toUpperCase() + slug.slice(1);
+const SLUG_BY_TOPIC = new Map(Object.entries(TOPIC_LABELS).map(([slug, label]) => [label, slug]));
+
+export function bankTopicLabel(conceptId: string): string | undefined {
+  const slug = SLUG_BY_TOPIC.get(getBankQuestionByConcept(conceptId)?.topic ?? '');
+  return slug ? TOPIC_LABELS[slug] : undefined;
 }
 
 let cache: PracticePoolQuestion[] | null = null;
@@ -45,7 +48,9 @@ export function getPracticePool(): PracticePoolQuestion[] {
         id: q.id,
         conceptId: q.conceptId,
         routeId: q.routeId,
-        topic: q.conceptId.split('.')[1] ?? q.conceptId,
+        // a bank conceptId's family isn't its DVSA topic (an Alertness question can sit
+        // in c.vru), so group by the topic itself
+        topic: SLUG_BY_TOPIC.get(q.topic) ?? q.topic,
       }));
   }
   return cache;
@@ -55,13 +60,11 @@ export function getPracticeTopics(): PracticeTopic[] {
   const counts = new Map<string, number>();
   for (const q of getPracticePool()) counts.set(q.topic, (counts.get(q.topic) ?? 0) + 1);
   return [...counts.entries()]
-    .filter(([, count]) => count >= PRACTICE_MIN_POOL)
-    .map(([topic, count]) => ({
-      topic,
-      label: topicLabel(topic),
-      count,
-    }))
-    .sort((a, b) => a.topic.localeCompare(b.topic));
+    .flatMap(([topic, count]) => {
+      const label = TOPIC_LABELS[topic];
+      return label && count >= PRACTICE_MIN_POOL ? [{ topic, label, count }] : [];
+    })
+    .sort((a, b) => a.label.localeCompare(b.label));
 }
 
 export function getWeakConceptIds(db: Db): string[] {

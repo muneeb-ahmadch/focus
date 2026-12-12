@@ -9,7 +9,7 @@
       "id": "r3-m1-s1",
       "type": "scene_decision",
       "conceptId": "c.hazard.parked-doors",
-      "sourceRef": "HC-206",
+      "sourceRef": "HC-152",
       "scene": "A narrow street lined with parked cars. In one of them, someone is sitting in the driver's seat.",
       "question": {
         "prompt": "What should you be ready for?",
@@ -31,16 +31,16 @@
             "misconceptionId": "m.hazard.parked-is-static"
           }
         ],
-        "explanation": "Someone sitting in a parked car is about to get out. Slow down, leave room, and watch that door."
+        "explanation": "Someone sitting in a parked car may be about to get out. Slow down, leave room, and watch that door."
       }
     },
     {
       "id": "r3-m1-s2",
       "type": "rule_card",
       "conceptId": "c.hazard.scanning",
-      "sourceRef": "HC-160",
+      "sourceRef": "HC-161",
       "title": "Look for what's hidden",
-      "body": "A hazard is anything that may make you change speed or direction. Scan far ahead, close in, and your mirrors — not just the car in front.",
+      "body": "Keep scanning: well ahead, all around and in your mirrors, not just the car in front. Spot a hazard early and you have time to deal with it.",
       "question": {
         "prompt": "Where should most of your attention be?",
         "options": [
@@ -68,14 +68,14 @@
       "id": "r3-m1-s3",
       "type": "hazard_cue",
       "conceptId": "c.hazard.children-between-cars",
-      "sourceRef": "HC-205",
+      "sourceRef": "HC-206",
       "scene": "A residential street. Cars are parked nose to tail and an ice-cream van has stopped on the far side.",
       "question": {
         "prompt": "What's the cue telling you?",
         "options": [
           {
             "id": "a",
-            "text": "Children may run out between the parked cars",
+            "text": "A child may run out between the cars to reach the van",
             "correct": true
           },
           {
@@ -90,7 +90,7 @@
             "misconceptionId": "m.hazard.children-will-look"
           }
         ],
-        "explanation": "You can't see a child between parked cars until they're in the road. Ease off and cover the brake."
+        "explanation": "Children may run to the van, and parked cars can hide them until they step out. Slow down and be ready to stop."
       }
     },
     {
@@ -98,28 +98,28 @@
       "type": "hazard_cue",
       "conceptId": "c.hazard.bus-pulling-out",
       "sourceRef": "HC-223",
-      "scene": "A bus is stopped at a bus stop ahead of you. The last person in the queue has just stepped aboard.",
+      "scene": "You're driving along a high street. A bus ahead has closed its doors at a stop and its right indicator is flashing.",
       "question": {
-        "prompt": "What should you expect next?",
+        "prompt": "What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "The bus will wait until you've passed",
+            "text": "Keep going — it should wait until you've passed",
             "correct": false,
             "misconceptionId": "m.hazard.bus-waits-for-you"
           },
           {
             "id": "b",
-            "text": "The bus may signal and pull out",
+            "text": "Be ready to let it pull out, if it's safe to",
             "correct": true
           },
           {
             "id": "c",
-            "text": "The bus will stay put for several minutes",
+            "text": "Flash your headlights to tell it to wait",
             "correct": false
           }
         ],
-        "explanation": "Once the last passenger boards, the bus is ready to move. Give way if you safely can, and watch for people crossing in front."
+        "explanation": "Let a bus signalling to leave a stop pull out when you safely can. Watch for passengers who've just got off crossing the road."
       }
     },
     {
@@ -157,13 +157,13 @@
       "conceptId": "c.hazard.restricted-view",
       "sourceRef": "HC-170",
       "title": "When you can't see",
-      "body": "At a junction with a blocked view, creep forward until you can see. The traffic on the main road can't see you either.",
+      "body": "View blocked at a junction? Slow down, stop if you need to, then edge forward. Keep looking all around for traffic, bikes and people on foot.",
       "question": {
-        "prompt": "Your view emerging from a junction is blocked by a hedge. What do you do?",
+        "prompt": "Your view emerging from a junction is blocked by a high wall. What do you do?",
         "options": [
           {
             "id": "a",
-            "text": "Edge out slowly until you can see clearly",
+            "text": "Inch forward slowly, looking all around as you go",
             "correct": true
           },
           {
@@ -178,14 +178,14 @@
             "correct": false
           }
         ],
-        "explanation": "Pull forward slowly until you can see up and down the road. If you don't know it's clear, don't go."
+        "explanation": "You're hidden from other traffic as much as it is from you. Only pull out into a gap that's big enough."
       }
     },
     {
       "id": "r3-m1-s7",
       "type": "misconception",
       "conceptId": "c.hazard.plan-early",
-      "sourceRef": "HC-147",
+      "sourceRef": "HC-126",
       "wrongBelief": "Good reactions make up for not looking far ahead.",
       "question": {
         "prompt": "Why is that wrong?",
@@ -209,7 +209,7 @@
         ],
         "explanation": "Thinking distance is real distance. Spotting a hazard early is what gives you room to deal with it."
       },
-      "repairNote": "Reacting quickly still costs you thinking distance. Planning early is what keeps the gap you need."
+      "repairNote": "However quick you are, the car keeps moving before you even brake. Spot hazards early so you have time and room to stop."
     },
     {
       "id": "r3-m1-s8",

@@ -16,7 +16,7 @@
         "options": [
           {
             "id": "a",
-            "text": "A motorcycle is easily hidden behind an obstruction",
+            "text": "A motorbike could be hidden behind one of those vans",
             "correct": true
           },
           {
@@ -27,7 +27,7 @@
           },
           {
             "id": "c",
-            "text": "Motorcycles have priority over cars emerging",
+            "text": "Motorcycles have priority over all other traffic",
             "correct": false
           }
         ],
@@ -38,10 +38,10 @@
       "id": "r6-m3-s2",
       "type": "hazard_cue",
       "conceptId": "c.vru.windscreen-pillar",
-      "sourceRef": "HC-211",
+      "sourceRef": "DVSA-DES-s5",
       "scene": "You're easing up to a junction on a bend. The thick pillar between your windscreen and side window sweeps across your view.",
       "question": {
-        "prompt": "What's the cue here?",
+        "prompt": "What's the cue telling you?",
         "options": [
           {
             "id": "a",
@@ -69,28 +69,28 @@
       "conceptId": "c.vru.look-at-junctions",
       "sourceRef": "HC-211",
       "title": "Where bikes go missing",
-      "body": "Junctions are where motorcyclists and cyclists are hardest to see: small, often masked by traffic, and arriving faster than you expect.",
+      "body": "At junctions, motorcyclists and cyclists are often hard to see: small, easily hidden by traffic, and maybe faster than you think.",
       "question": {
-        "prompt": "Where are you most likely to miss a motorcyclist or cyclist?",
+        "prompt": "At a junction, which of these are you most likely to overlook?",
         "options": [
           {
             "id": "a",
-            "text": "On dual carriageways",
+            "text": "Buses and lorries",
             "correct": false
           },
           {
             "id": "b",
-            "text": "At junctions",
+            "text": "Motorcyclists and cyclists",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Anywhere — a car is the thing you're really looking for",
+            "text": "None — anything smaller than a car you'd notice anyway",
             "correct": false,
             "misconceptionId": "m.vru.junction-look-for-cars"
           }
         ],
-        "explanation": "Bikes are the road users drivers most often miss at junctions. Make looking for them a separate, deliberate check."
+        "explanation": "Riders are small and easily hidden by other traffic near a junction. Look for them on purpose, not just for cars."
       }
     },
     {
@@ -105,7 +105,7 @@
         "options": [
           {
             "id": "a",
-            "text": "Traffic overtaking you on your right",
+            "text": "Anything coming past you on the right",
             "correct": true
           },
           {
@@ -120,7 +120,7 @@
             "correct": false
           }
         ],
-        "explanation": "A rider may never have seen your signal, and the road behind changed while you waited. Look before you turn across it."
+        "explanation": "A rider may not have seen your signal, and things behind you can change while you wait. Look before you turn across their path."
       }
     },
     {
@@ -145,7 +145,7 @@
           },
           {
             "id": "c",
-            "text": "Sound the horn and flash to claim the gap",
+            "text": "Only the gap ahead of you in that lane",
             "correct": false
           }
         ],
@@ -158,28 +158,28 @@
       "conceptId": "c.vru.moto-lifesaver",
       "sourceRef": "HC-212",
       "title": "Reading a rider's shoulder check",
-      "body": "A rider glancing back over their right shoulder is checking their blind area. It usually means they're about to change direction.",
+      "body": "A rider glancing back over their right shoulder is checking their blind area. It could mean they're about to move out or turn.",
       "question": {
-        "prompt": "The rider ahead glances over their right shoulder just before a right turn. Why?",
+        "prompt": "A motorcyclist ahead glances back over their right shoulder. What does it tell you?",
         "options": [
           {
             "id": "a",
-            "text": "To help them balance through the turn",
+            "text": "Nothing — they're just shifting their weight for balance",
             "correct": false,
             "misconceptionId": "m.vru.shoulder-look-means-balance"
           },
           {
             "id": "b",
-            "text": "To check for traffic in their blind area",
+            "text": "They may be about to move out or turn",
             "correct": true
           },
           {
             "id": "c",
-            "text": "Motorcycles aren't fitted with mirrors",
+            "text": "They want you to overtake them",
             "correct": false
           }
         ],
-        "explanation": "Spot that glance and you know what's coming next. Hold back rather than drawing alongside."
+        "explanation": "That glance is a clue they may pull out or turn. Give them time and room rather than drawing alongside."
       }
     },
     {
@@ -189,26 +189,26 @@
       "sourceRef": "HC-86",
       "wrongBelief": "A bike with its headlight on in daylight is impossible to miss.",
       "question": {
-        "prompt": "A motorbike comes towards you in bright sunshine with its headlight on. Why?",
+        "prompt": "You're waiting to pull out on a sunny day. A motorbike is coming with its headlight on. What should you remember?",
         "options": [
           {
             "id": "a",
-            "text": "So you can see the rider more easily",
+            "text": "You could still misjudge its speed or distance",
             "correct": true
           },
           {
             "id": "b",
-            "text": "The rider is inviting you to go first",
+            "text": "It can't be missed, so one quick look is enough",
             "correct": false,
             "misconceptionId": "m.vru.lights-make-them-obvious"
           },
           {
             "id": "c",
-            "text": "To help the rider see further ahead",
+            "text": "Its headlight shows it's travelling slowly",
             "correct": false
           }
         ],
-        "explanation": "The light helps them stand out, but a bike is still narrow and easily lost behind other traffic."
+        "explanation": "The light makes a bike easier to spot, but it can still be lost behind traffic or misjudged. Look properly before you go."
       },
       "repairNote": "Headlights and bright kit make a rider easier to see — they don't make one impossible to miss. Look for the bike itself."
     },

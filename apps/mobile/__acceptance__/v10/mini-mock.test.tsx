@@ -34,7 +34,6 @@ vi.mock('expo-router', () => ({
   router: { push: h.push, back: h.back, replace: vi.fn() },
   useFocusEffect: (cb: () => void) => {
     h.focusCb = cb; // captured so a test can simulate returning to the screen
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     useEffect(cb, [cb]);
   },
   useLocalSearchParams: () => ({}),

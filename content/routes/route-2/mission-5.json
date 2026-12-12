@@ -9,7 +9,7 @@
       "id": "r2-m5-s1",
       "type": "scene_decision",
       "conceptId": "c.signs.context-stop-line",
-      "sourceRef": "KYTS-order",
+      "sourceRef": "HC-171",
       "scene": "You're emerging from a side road. There's a STOP sign and a solid white line across your lane, and the main road looks empty.",
       "question": {
         "prompt": "What must you do?",
@@ -22,7 +22,7 @@
           },
           {
             "id": "b",
-            "text": "Stop at the line every time, then look and emerge",
+            "text": "Stop at the line every time, then emerge when it's safe",
             "correct": true
           },
           {
@@ -42,7 +42,7 @@
       "title": "The one octagon",
       "body": "STOP is the only octagonal sign. Its shape alone identifies it, so it still works when snow or dirt hides the face.",
       "question": {
-        "prompt": "Snow has covered the face of an eight-sided sign ahead. What is it?",
+        "prompt": "Road dirt has covered the face of an eight-sided sign ahead. What is it?",
         "options": [
           {
             "id": "a",
@@ -61,7 +61,7 @@
             "correct": false
           }
         ],
-        "explanation": "Sign shapes carry meaning on their own. The octagon is reserved for STOP so it survives snow, dirt and a bad angle."
+        "explanation": "Sign shapes carry meaning on their own. STOP is the only octagon, so you can still obey it when snow or dirt hides the face."
       }
     },
     {
@@ -70,15 +70,15 @@
       "conceptId": "c.signs.context-give-way-line",
       "sourceRef": "KYTS-markings",
       "a": {
-        "label": "Solid stop line",
+        "label": "Solid white line",
         "body": "With a STOP sign: you must stop completely at the line, every time."
       },
       "b": {
-        "label": "Broken give-way line",
-        "body": "At a give-way or roundabout entry: give way to traffic from the right, stop only if you must."
+        "label": "Broken white line",
+        "body": "Give way to traffic on the major road, or from the right at a roundabout. Stop only if you need to."
       },
       "question": {
-        "prompt": "What does the broken line across a roundabout entry mean?",
+        "prompt": "At a mini-roundabout, a broad broken white line crosses your lane. What does it mean?",
         "options": [
           {
             "id": "a",
@@ -88,25 +88,25 @@
           },
           {
             "id": "b",
-            "text": "Give way to traffic coming from your right",
+            "text": "Let traffic coming from your right go first",
             "correct": true
           },
           {
             "id": "c",
-            "text": "You have priority onto the roundabout",
+            "text": "Traffic already on it must let you in",
             "correct": false
           }
         ],
-        "explanation": "The line type tells you the rule: solid means stop, broken means give way. Stay behind it until it's safe to emerge."
+        "explanation": "A solid line at a STOP sign means stop every time; a broken line means give way. Wait behind it until there's a safe gap."
       }
     },
     {
       "id": "r2-m5-s4",
       "type": "rule_card",
       "conceptId": "c.signs.context-hazard-line",
-      "sourceRef": "KYTS-markings",
-      "title": "Hazard warning line",
-      "body": "When the centre-line marks become longer than the gaps, it's a hazard warning line. Something is coming up — don't start an overtake.",
+      "sourceRef": "HC-127",
+      "title": "Long lines, short gaps",
+      "body": "When the centre-line marks get longer than the gaps, a hazard is ahead. Only cross the line if you can see the road ahead is clear.",
       "question": {
         "prompt": "The centre line ahead changes to long marks with short gaps. This means…",
         "options": [
@@ -118,7 +118,7 @@
           },
           {
             "id": "b",
-            "text": "A hazard ahead — look well ahead, don't overtake",
+            "text": "A hazard is coming — take extra care",
             "correct": true
           },
           {
@@ -127,7 +127,7 @@
             "correct": false
           }
         ],
-        "explanation": "Long marks, short gaps = hazard warning line. It flags an unspecified hazard, so it's the wrong place to overtake or turn."
+        "explanation": "Long marks, short gaps = hazard warning line. It warns of a hazard ahead, so cross it to overtake or turn only if you can see it's clear."
       }
     },
     {
@@ -136,35 +136,35 @@
       "conceptId": "c.signs.context-zigzag",
       "sourceRef": "KYTS-markings",
       "title": "Zigzags at a crossing",
-      "body": "White zigzags mark the approach to and exit from a pedestrian crossing. No parking at any time, and no overtaking the lead vehicle.",
+      "body": "White zigzags run before and after a pedestrian crossing. Never park on them, and on the approach don't overtake the lead vehicle.",
       "question": {
-        "prompt": "What do the white zigzag lines at a crossing mean?",
+        "prompt": "You're dropping a friend off by a zebra crossing. Where can you pull in?",
         "options": [
           {
             "id": "a",
-            "text": "No parking at any time",
+            "text": "Somewhere safe, clear of the zigzag lines",
             "correct": true
           },
           {
             "id": "b",
-            "text": "Parking allowed for a short drop-off",
+            "text": "On the zigzags, if you're quick about it",
             "correct": false,
             "misconceptionId": "m.signs.zigzag-short-stop-ok"
           },
           {
             "id": "c",
-            "text": "Sound your horn before the crossing",
+            "text": "On the zigzags, with your hazard lights on",
             "correct": false
           }
         ],
-        "explanation": "Parking on zigzags hides pedestrians from approaching drivers — that's why it's banned, along with overtaking there."
+        "explanation": "Zigzags mean no parking, not even a quick drop-off. A car there hides pedestrians from drivers approaching the crossing."
       }
     },
     {
       "id": "r2-m5-s6",
       "type": "scene_decision",
       "conceptId": "c.signs.context-lights-failed",
-      "sourceRef": "KYTS-signals",
+      "sourceRef": "HC-176",
       "scene": "You reach a busy crossroads and the traffic lights are dead — no light showing in any direction.",
       "question": {
         "prompt": "Who has priority?",
@@ -215,9 +215,9 @@
             "correct": false
           }
         ],
-        "explanation": "When an officer, traffic officer or warden directs traffic, their signals take over — obey them, whatever the lights show."
+        "explanation": "Their signals take over, whatever the lights show. An officer facing you with one arm raised straight up, palm towards you, means stop."
       },
-      "repairNote": "A police officer, traffic officer, traffic warden or school crossing patrol overrides the signs and lights — you must obey them."
+      "repairNote": "Obey a police officer, traffic officer, traffic warden or school crossing patrol over signs and lights. An officer facing you with a raised palm means stop."
     },
     {
       "id": "r2-m5-s8",

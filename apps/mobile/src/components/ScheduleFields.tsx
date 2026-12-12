@@ -1,9 +1,11 @@
+import { PLAN_MINUTE_STEPS } from '@focus/engine';
 import { StyleSheet, Text, View } from 'react-native';
 import { Chip } from '@/components/Chip';
 import { type Theme } from '@/theme/tokens';
 import { useThemedStyles } from '@/theme/useTheme';
 
-const MINUTE_OPTIONS = [5, 10, 15, 20];
+// the same steps the study plan suggests, so every fix it offers can be picked here
+const MINUTE_OPTIONS = PLAN_MINUTE_STEPS;
 const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 // Daily target + study days, shared by onboarding and the Schedule editor.
@@ -18,7 +20,7 @@ export function ScheduleFields(props: {
     <View style={styles.wrap}>
       <View style={styles.card}>
         <Text style={styles.section}>Daily study target</Text>
-        <View style={styles.row}>
+        <View style={styles.minuteGrid}>
           {MINUTE_OPTIONS.map((option) => {
             const on = props.minutes === option;
             return (
@@ -75,8 +77,10 @@ const makeStyles = (t: Theme) =>
     },
     section: { ...t.text(t.font.sm, 'bold'), color: t.colors.text },
     row: { flexDirection: 'row', gap: t.space.sm },
+    minuteGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: t.space.sm },
     minuteTile: {
-      flex: 1,
+      flexGrow: 1,
+      flexBasis: '30%',
       borderRadius: t.corner.option,
       paddingHorizontal: 0,
       paddingVertical: t.space.md,

@@ -10,13 +10,13 @@
       "type": "scene_decision",
       "conceptId": "c.vru.turn-give-way-crossing",
       "sourceRef": "HC-170",
-      "scene": "You're turning left into a side road. Two people have already stepped off the kerb and are walking across it.",
+      "scene": "You're turning left into a side road. A parent pushing a buggy has already stepped off the kerb and is crossing it.",
       "question": {
         "prompt": "What should you do?",
         "options": [
           {
             "id": "a",
-            "text": "Steer round behind them, leaving plenty of room",
+            "text": "Ease round behind the buggy while they finish crossing",
             "correct": false,
             "misconceptionId": "m.vru.pass-behind-crossers"
           },
@@ -40,29 +40,29 @@
       "conceptId": "c.vru.turn-right-waiting-pedestrians",
       "sourceRef": "HC-H2",
       "title": "A clear road isn't the whole check",
-      "body": "Turning right with nothing coming the other way? People waiting to cross that side road still come first. Give way before you turn in.",
+      "body": "Turning right with nothing coming the other way? You should still give way to people waiting to cross the side road you turn into.",
       "question": {
-        "prompt": "Nothing is coming, but people wait to cross the side road. What do you do?",
+        "prompt": "Nothing is coming, but people are waiting to cross the side road. What do you do?",
         "options": [
           {
             "id": "a",
-            "text": "Turn in — they're safe where they are on the pavement",
+            "text": "Turn in quickly, before they step off the kerb",
             "correct": false,
             "misconceptionId": "m.sharing.cars-first-at-junctions"
           },
           {
             "id": "b",
-            "text": "Wave them across so you can get on",
+            "text": "Check your mirrors, then wave them across",
             "correct": false,
             "misconceptionId": "m.crossings.waving-is-polite"
           },
           {
             "id": "c",
-            "text": "Wait and give way to them",
+            "text": "Wait and let them cross first",
             "correct": true
           }
         ],
-        "explanation": "Give way to anyone crossing, or waiting to cross, the road you turn into. Never wave them over — you can't see what's behind you."
+        "explanation": "Give way to anyone crossing, or waiting to cross, the road you turn into. Never wave them across: a vehicle you haven't seen may not stop."
       }
     },
     {
@@ -70,19 +70,19 @@
       "type": "hazard_cue",
       "conceptId": "c.vru.pavement-closed",
       "sourceRef": "HC-206",
-      "scene": "Street repairs have closed the left-hand pavement ahead, and barriers funnel people off it towards the kerb.",
+      "scene": "Ahead, the pavement on your side is fenced off for repairs. A sign sends people on foot into a coned-off strip of the road.",
       "question": {
         "prompt": "What is that cue telling you?",
         "options": [
           {
             "id": "a",
-            "text": "Keep your speed up to get clear of the works quickly",
+            "text": "Keep up your speed so you're clear of the works sooner",
             "correct": false,
             "misconceptionId": "m.vru.roadworks-hurry"
           },
           {
             "id": "b",
-            "text": "Expect people walking in the road — slow right down",
+            "text": "Expect people in the road beside you — slow down",
             "correct": true
           },
           {
@@ -100,28 +100,28 @@
       "conceptId": "c.vru.country-road-walkers",
       "sourceRef": "HC-2",
       "title": "Walkers on a country lane",
-      "body": "With no pavement, people are told to walk on the right so they face the traffic. On a lane, that means they come towards you on your side.",
+      "body": "With no pavement, someone walking on their own is advised to keep right, to see oncoming traffic. So on a lane they usually come towards you.",
       "question": {
-        "prompt": "On a country lane with no pavement, where do you expect walkers?",
+        "prompt": "A lane has no pavement. Which side is someone walking on their own advised to use?",
         "options": [
           {
             "id": "a",
-            "text": "Coming towards you, on your side of the road",
+            "text": "The right, facing traffic, so they come towards you on your side",
             "correct": true
           },
           {
             "id": "b",
-            "text": "Ahead of you with their backs turned, on your left",
+            "text": "The left, walking the same way as the traffic",
             "correct": false,
             "misconceptionId": "m.vru.walkers-with-traffic"
           },
           {
             "id": "c",
-            "text": "On the verge only — they never walk on the road",
+            "text": "Neither — they must stay off the road, on the verge",
             "correct": false
           }
         ],
-        "explanation": "Expect walkers head-on, and expect to meet them late on a right-hand bend. Ease off and give them width."
+        "explanation": "Expect walkers coming towards you, perhaps hidden by a bend. Slow down, be ready to stop and give them plenty of room."
       }
     },
     {
@@ -131,33 +131,33 @@
       "sourceRef": "HC-207",
       "a": {
         "label": "A white stick",
-        "body": "The person is blind. They may have no idea your car is there until they hear it."
+        "body": "The person is blind or partially sighted. They may not know your car is there until they hear it."
       },
       "b": {
         "label": "A white stick with a red band",
-        "body": "The person is deaf as well as blind. Your horn tells them nothing at all."
+        "body": "The person is deaf as well as blind. They may not hear your horn at all."
       },
       "question": {
-        "prompt": "A pedestrian's white stick has a red band round it. What does that tell you?",
+        "prompt": "Someone ahead carries a white stick with a red band. What should you understand?",
         "options": [
           {
             "id": "a",
-            "text": "They're blind — the band is only a reflective strip",
+            "text": "They're blind; the band is only there to reflect light",
             "correct": false,
             "misconceptionId": "m.vru.red-band-blind-only"
           },
           {
             "id": "b",
-            "text": "They have limited mobility",
+            "text": "They can see you, but may be slow to cross",
             "correct": false
           },
           {
             "id": "c",
-            "text": "They're deaf and blind",
+            "text": "They may neither see your car nor hear your horn",
             "correct": true
           }
         ],
-        "explanation": "Red band means deaf and blind. Sounding your horn achieves nothing — wait, and give them all the time they need."
+        "explanation": "A red band means deaf and blind, so your horn may not reach them. Wait, and give them all the time they need."
       }
     },
     {
@@ -166,24 +166,24 @@
       "conceptId": "c.vru.assistance-dog-coat",
       "sourceRef": "HC-207",
       "title": "A dog in a coloured coat",
-      "body": "A dog in a yellow or burgundy coat is trained to help a deaf person. Its owner may never hear you approaching.",
+      "body": "Deaf people may not hear your car coming. A dog in a yellow or burgundy coat usually means its owner is deaf.",
       "question": {
-        "prompt": "You see a pedestrian with a dog in a burgundy coat. What does it tell you?",
+        "prompt": "A pedestrian ahead has a dog in a burgundy coat. What should you assume?",
         "options": [
           {
             "id": "a",
-            "text": "The dog is in training and the owner is its trainer",
+            "text": "They can hear you — it's most likely a dog in training",
             "correct": false,
             "misconceptionId": "m.vru.dog-coat-trainer"
           },
           {
             "id": "b",
-            "text": "The pedestrian is deaf",
+            "text": "The owner may be deaf and not hear you coming",
             "correct": true
           },
           {
             "id": "c",
-            "text": "The pedestrian is an older person",
+            "text": "Nothing — a dog's coat says nothing about its owner",
             "correct": false
           }
         ],
@@ -195,28 +195,28 @@
       "type": "scene_decision",
       "conceptId": "c.vru.older-need-time",
       "sourceRef": "HC-207",
-      "scene": "You're first in the queue at a pelican crossing. Your light turns green, but two older people are only halfway across.",
+      "scene": "Your light at a pelican crossing turns green, but two older people are still crossing slowly. The driver behind you sounds their horn.",
       "question": {
         "prompt": "What do you do?",
         "options": [
           {
             "id": "a",
-            "text": "Edge forward and rev gently so they get a move on",
+            "text": "Edge forward so they know to hurry up",
             "correct": false,
             "misconceptionId": "m.vru.green-means-my-turn"
           },
           {
             "id": "b",
-            "text": "Flash your lights in case they haven't seen you",
+            "text": "Sound your horn so they notice the lights have changed",
             "correct": false
           },
           {
             "id": "c",
-            "text": "Wait patiently until they're clear",
+            "text": "Stay where you are until they've finished crossing",
             "correct": true
           }
         ],
-        "explanation": "Older or disabled people often need far longer than you'd expect. Green means go only once the crossing is clear."
+        "explanation": "Older people may need more time to cross. Green means go only if the way is clear, whatever the driver behind does."
       }
     },
     {

@@ -11,6 +11,7 @@ import { conceptLabel } from '@/content';
 import { getDb } from '@/db';
 import { getDue, snoozeItem, type ReviewOrigin } from '@/db/repo/reviews';
 import { todayLocal } from '@/lib/clock';
+import { bankTopicLabel } from '@/lib/practicePool';
 import { queryClient } from '@/lib/queryClient';
 import { usePlayerStore } from '@/stores/playerStore';
 import { type Theme } from '@/theme/tokens';
@@ -102,10 +103,14 @@ export default function ReviewQueueScreen() {
           </View>
           {data.map((item, i) => {
             const tint = originTint[item.origin_type];
+            const topic = bankTopicLabel(item.concept_id);
             return (
               <RiseIn key={item.concept_id} delay={Math.min(i, 6) * 50}>
                 <View style={styles.row}>
-                  <Text style={styles.rowLabel}>{conceptLabel(item.concept_id)}</Text>
+                  <View style={styles.rowTitle}>
+                    <Text style={styles.rowLabel}>{conceptLabel(item.concept_id)}</Text>
+                    {topic ? <Text style={styles.rowTopic}>{topic}</Text> : null}
+                  </View>
                   <View style={[styles.originChip, { backgroundColor: tint.bg }]}>
                     <Ionicons name={ORIGIN_ICON[item.origin_type]} size={14} color={tint.fg} />
                     <Text style={[styles.rowOrigin, { color: tint.fg }]}>
@@ -173,7 +178,9 @@ const makeStyles = (t: Theme) =>
       padding: t.space.lg,
       gap: t.space.sm,
     },
+    rowTitle: { gap: 2 },
     rowLabel: { ...t.text(t.font.md, 'bold'), color: t.colors.text },
+    rowTopic: { ...t.text(t.font.sm), color: t.colors.textMuted },
     originChip: {
       flexDirection: 'row',
       alignItems: 'center',

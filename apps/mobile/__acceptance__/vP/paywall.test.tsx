@@ -23,6 +23,7 @@ import { getRouteMissions } from '@/content';
 import { nextAutoOffer } from '@/lib/premiumOffer';
 import type { BuyResult, PurchaseProvider } from '@/lib/purchases';
 import { queryClient } from '@/lib/queryClient';
+import { useMockStore } from '@/stores/mockStore';
 import { usePremiumStore } from '@/stores/premiumStore';
 
 const h = vi.hoisted(() => ({
@@ -134,6 +135,28 @@ describe('mock tests', () => {
     expect(screen.queryByText('Start mock')).toBeNull();
     fireEvent.click(screen.getByText('Unlock unlimited mocks'));
     expect(h.push).toHaveBeenCalledWith({ pathname: '/premium', params: { trigger: 'mock_limit' } });
+  });
+
+  it('keeps the start screen while it opens the mock, never flashing "Resume"', () => {
+    usePremiumStore.setState({ isPremium: true });
+    const real = useMockStore.getState().startMock;
+    // the bank fixture is too small for a real paper; stand in for a started session
+    useMockStore.setState({
+      startMock: () =>
+        useMockStore.setState({
+          phase: 'running',
+          runConfig: { ...useMockStore.getState().runConfig, attemptType: 'mock' },
+        }),
+    });
+    try {
+      withQuery(<MockStartScreen />);
+      fireEvent.click(screen.getByText('Start mock'));
+      expect(h.push).toHaveBeenCalledWith('/mock/runner');
+      expect(screen.queryByText('Resume mock test')).toBeNull();
+      expect(screen.getByText('Start mock')).toBeTruthy();
+    } finally {
+      useMockStore.setState({ startMock: real, phase: 'idle' });
+    }
   });
 
   it('never limits a learner who has unlocked', () => {

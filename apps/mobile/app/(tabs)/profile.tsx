@@ -2,7 +2,8 @@ import { Ionicons } from "@expo/vector-icons";
 import Constants from "expo-constants";
 import { router } from "expo-router";
 import { useState, type ComponentProps } from "react";
-import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { showDialog } from "@/components/AppDialog";
 import { TabScreen } from "@/components/TabScreen";
 import { usePremiumStore } from "@/stores/premiumStore";
 import { type Theme } from "@/theme/tokens";
@@ -58,15 +59,19 @@ export default function ProfileScreen() {
     setRestoring(true);
     const result = await usePremiumStore.getState().restore();
     setRestoring(false);
-    if (result === "restored") Alert.alert("Restored", "Focus Lifetime is unlocked on this phone.");
-    else if (result === "nothing") Alert.alert("Nothing to restore", "We couldn't find an earlier purchase on this account.");
+    if (result === "restored")
+      showDialog({ icon: "star", tone: "success", title: "Restored", message: "Focus Lifetime is unlocked on this phone." });
+    else if (result === "nothing")
+      showDialog({ icon: "search", title: "Nothing to restore", message: "We couldn't find an earlier purchase on this account." });
     else
-      Alert.alert(
-        "Couldn't restore",
-        preview
+      showDialog({
+        icon: "cloud-offline",
+        tone: "danger",
+        title: "Couldn't restore",
+        message: preview
           ? "Restoring only works in the installed app, not in Expo Go."
           : "Couldn't reach the store. Check your connection and try again.",
-      );
+      });
   };
 
   const lifetime: { title: string; rows: Row[] } = {
