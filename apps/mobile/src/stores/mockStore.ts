@@ -21,6 +21,7 @@ import { flush, track } from '@/lib/analytics';
 import { now, todayLocal } from '@/lib/clock';
 import { getMockPool, MOCK_BLUEPRINT } from '@/lib/mockPool';
 import { queryClient } from '@/lib/queryClient';
+import { recordMockMistakes } from '@/lib/studyPlan';
 
 export type MockPhase = 'idle' | 'running' | 'submit-confirm' | 'expired' | 'submitted';
 
@@ -214,7 +215,10 @@ export const useMockStore = create<MockState>((set, get) => {
       flags: s.flags,
     };
     finishAttempt(db, s.attemptId, status, correctCount, JSON.stringify(payload));
-    if (s.runConfig.attemptType === 'mock') bumpActivity(db, today, 'mocks_completed');
+    if (s.runConfig.attemptType === 'mock') {
+      bumpActivity(db, today, 'mocks_completed');
+      recordMockMistakes(db, today, savedConceptIds);
+    }
     track('mock_completed', {
       kind: s.runConfig.attemptType === 'mock' ? 'real' : 'mini',
       score: correctCount,

@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { RiseIn } from '@/components/motion';
+import { NextUpCard } from '@/components/NextUpCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ROUTES } from '@/content';
 import { getMockPool } from '@/lib/mockPool';
@@ -136,6 +137,14 @@ export default function MockResultsScreen() {
             </View>
           </RiseIn>
         ) : null}
+
+        <NextUpCard
+          quiet={savedConceptIds.length > 0}
+          onLeave={() => {
+            leaveGuardRef.current = true;
+            useMockStore.getState().discard();
+          }}
+        />
       </ScrollView>
       <View style={styles.footer}>
         <PrimaryButton title="Done" onPress={onDone} />

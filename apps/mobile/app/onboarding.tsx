@@ -12,9 +12,12 @@ import { TestDatePicker } from "@/components/TestDatePicker";
 import { getDb } from "@/db";
 import { createProfile, getProfile } from "@/db/repo/profile";
 import { flush, track } from "@/lib/analytics";
-import { addDaysLocal, todayLocal } from "@/lib/clock";
+import { addDaysLocal, diffDaysLocal, todayLocal } from "@/lib/clock";
 import { queryClient } from "@/lib/queryClient";
 import { useSettingsStore } from "@/stores/settingsStore";
+import { PlanInsightCard } from "@/components/PlanInsightCard";
+import { PlanSummary, PlanWeek } from "@/components/PlanParts";
+import { planFor, planInsight } from "@/lib/studyPlan";
 import { type Theme } from "@/theme/tokens";
 import { useTheme, useThemedStyles } from "@/theme/useTheme";
 
@@ -24,7 +27,7 @@ const PITCH = [
   { icon: "trending-up" as const, text: "Know when you're actually ready for the test" },
 ];
 
-type OnboardingStep = "welcome" | "date" | "schedule" | "accessibility";
+type OnboardingStep = "welcome" | "date" | "schedule" | "plan" | "accessibility";
 
 export default function OnboardingScreen() {
   const styles = useThemedStyles(makeStyles);
@@ -88,9 +91,9 @@ export default function OnboardingScreen() {
           <Text style={styles.backLink}>Back</Text>
         </Pressable>
         <View style={styles.progress}>
-          <PlayerProgressBar progress={index / 3} />
+          <PlayerProgressBar progress={index / 4} />
         </View>
-        <Text style={styles.stepCount}>{index}/3</Text>
+        <Text style={styles.stepCount}>{index}/4</Text>
       </View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <Text style={styles.headline}>{headline}</Text>
@@ -143,17 +146,41 @@ export default function OnboardingScreen() {
         ) : null}
         <PrimaryButton
           title="Continue"
-          onPress={() => studyDays.length > 0 && setStep("accessibility")}
+          onPress={() => studyDays.length > 0 && setStep("plan")}
           disabled={studyDays.length === 0}
         />
       </>,
     );
   }
 
-  if (step === "accessibility") {
+  if (step === "plan" && testDate) {
+    const plan = planFor(getDb(), { testDate, minutesPerDay: minutes, studyDays });
+    const today = todayLocal();
+    const daysToTest = diffDaysLocal(today, testDate);
     return frame(
       3,
       "schedule",
+      "Here's your plan",
+      "Focus sets your tasks for each day. You just open the app and press Start.",
+      <View style={styles.settingsGroup}>
+        <PlanInsightCard
+          insight={planInsight(plan.fit, daysToTest, today)}
+          fit={plan.fit}
+          onMinutes={setMinutes}
+          onEveryDay={() => setStudyDays([1, 2, 3, 4, 5, 6, 7])}
+          onChangeDate={() => setStep("date")}
+        />
+        <PlanSummary plan={plan} today={today} />
+        <PlanWeek plan={plan} today={today} />
+      </View>,
+      <PrimaryButton title="Continue" onPress={() => setStep("accessibility")} />,
+    );
+  }
+
+  if (step === "accessibility") {
+    return frame(
+      4,
+      "plan",
       "Make it yours",
       "You can change these any time in Profile.",
       <View style={styles.settingsGroup}>

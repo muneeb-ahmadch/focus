@@ -1,10 +1,10 @@
-// Slice v9 gate: notification planning is deterministic and plan-driven.
+// Notification planning is deterministic and driven by the study plan.
 // planNotifications(db, today) — in @/notifications/plan, a module with NO
 // expo import — emits one entry per STUDY day in the 7-day horizon, never past
-// the test date, never on a rest day, never for an empty plan; the body is
-// decided by the day's plan state, not a static string. The expo layer
-// (scheduler.ts) is a thin map over this list; this list is the truth.
+// the test date, never on a rest day, never for an empty day; the body names that
+// day's exact tasks. The expo layer (scheduler.ts) is a thin map over this list.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { ROUTES } from '@/content';
 import type { Db } from '@/db/adapter';
 import { migrate } from '@/db/migrations';
 import { openTestDb } from '@/db/testing/adapter.node';
@@ -43,14 +43,20 @@ function seedCompleteRoute(): void {
   );
 }
 
-function seedDueReviews(count: number): void {
-  for (let i = 0; i < count; i++) upsertMiss(db, `c.seed.${i}`, 'wrong', '2026-08-01');
+function completeAllMissions(): void {
+  for (const route of ROUTES) {
+    for (const m of route.missions) {
+      db.run(
+        `INSERT INTO mission_state (mission_id, route_id, status, best_checkpoint_score, current_step_index)
+         VALUES (?, ?, 'completed', 1, 0)`,
+        [m.missionId, route.routeId],
+      );
+    }
+  }
 }
 
-function seedActiveDays(days: string[]): void {
-  for (const day of days) {
-    db.run(`INSERT INTO daily_activity (day, missions_completed) VALUES (?, 1)`, [day]);
-  }
+function seedDueReviews(count: number): void {
+  for (let i = 0; i < count; i++) upsertMiss(db, `c.seed.${i}`, 'wrong', '2026-08-01');
 }
 
 it('anchor sanity: 2026-08-03 is a Monday', () => {
@@ -66,10 +72,10 @@ describe('study-day discipline', () => {
   });
 
   it('never emits past the test date', () => {
-    seedProfile([1, 2, 3, 4, 5, 6, 7], '2026-08-05');
+    seedProfile([1, 2, 3, 4, 5, 6, 7], '2026-08-07');
     seedIncompleteRoute();
     const plan = planNotifications(db, MON);
-    expect(plan.map((p) => p.day)).toEqual(['2026-08-03', '2026-08-04', '2026-08-05']);
+    expect(plan.map((p) => p.day)).toEqual(['2026-08-03', '2026-08-04', '2026-08-05', '2026-08-06', '2026-08-07']);
   });
 
   it('a rest day stays silent even when reviews are due', () => {
@@ -81,78 +87,75 @@ describe('study-day discipline', () => {
   });
 });
 
-describe('plan-driven copy', () => {
-  it('a normal study day carries the test countdown and mission estimate', () => {
-    seedProfile([1, 2, 3, 4, 5, 6, 7], '2026-09-01');
-    seedIncompleteRoute();
+describe('names the exact tasks', () => {
+  it("today's reminder lists each task and the time it takes", () => {
+    seedProfile([1, 2, 3, 4, 5, 6, 7], '2027-06-01');
     const plan = planNotifications(db, MON);
-    expect(plan[0]).toEqual({
-      day: MON,
-      body: "Test in 29 days — today's mission takes ~6 minutes.",
-    });
+    expect(plan[0]).toEqual({ day: MON, body: 'Today: Mission 1.1, about 6 min' });
+    expect(plan[1]!.body).toBe('Your plan: Mission 1.2, about 6 min');
+    expect(plan[2]!.body).toBe('Your plan: your reviews + Mission 1.3, about 9 min');
   });
 
-  it('urgent review debt takes over the copy', () => {
-    seedProfile([1, 2, 3, 4, 5, 6, 7], '2026-09-01');
-    seedIncompleteRoute();
-    seedDueReviews(12);
-    const plan = planNotifications(db, MON);
-    expect(plan[0]).toEqual({
-      day: MON,
-      body: 'You have 12 reviews due — clear them before they pile up.',
-    });
-  });
-
-  it('light review debt does NOT take over — the mission copy stands', () => {
-    seedProfile([1, 2, 3, 4, 5, 6, 7], '2026-09-01');
-    seedIncompleteRoute();
+  it('due reviews are counted by name', () => {
+    seedProfile([1, 2, 3, 4, 5, 6, 7], '2027-06-01');
     seedDueReviews(4);
-    const plan = planNotifications(db, MON);
-    expect(plan[0]!.body).toBe("Test in 29 days — today's mission takes ~6 minutes.");
+    expect(planNotifications(db, MON)[0]!.body).toBe('Today: 4 reviews + Mission 1.1, about 9 min');
   });
 
-  it('with no mission left, due reviews drive the copy at any count', () => {
-    seedProfile([1, 2, 3, 4, 5, 6, 7], '2026-09-01');
-    seedCompleteRoute();
-    seedDueReviews(4);
-    const plan = planNotifications(db, MON);
-    expect(plan[0]!.body).toBe('You have 4 reviews due — clear them before they pile up.');
+  it("finished tasks drop out of today's reminder, and a finished day stays quiet", () => {
+    seedProfile([1, 2, 3, 4, 5, 6, 7], '2027-06-01');
+    seedDueReviews(1);
+    expect(planNotifications(db, MON)[0]!.body).toBe('Today: 1 review + Mission 1.1, about 9 min');
+    db.run(`UPDATE review_item SET status = 'cleared'`);
+    expect(planNotifications(db, MON)[0]!.body).toBe('Today: Mission 1.1, about 6 min');
+    db.run(
+      `INSERT INTO mission_state (mission_id, route_id, status, best_checkpoint_score, current_step_index)
+       VALUES ('r1-m1', 'route-1', 'completed', 1, 0)`,
+    );
+    expect(planNotifications(db, MON)[0]!.day).toBe('2026-08-04');
   });
 
-  it('inside the mock window with nothing else to do, the mock leads the copy', () => {
+  it('a mock day says so', () => {
     seedProfile([1, 2, 3, 4, 5, 6, 7], '2026-08-13');
+    completeAllMissions();
+    expect(planNotifications(db, MON).some((p) => /a mock test, about 60 min/.test(p.body))).toBe(true);
+  });
+});
+
+describe('test week', () => {
+  it('stays calm: nothing new, what to bring on the eve, a morning note on the day', () => {
+    seedProfile([1, 2, 3, 4, 5, 6, 7], '2026-08-06');
     seedCompleteRoute();
+    db.run(
+      `INSERT INTO mission_state (mission_id, route_id, status, best_checkpoint_score, current_step_index)
+       VALUES ('r1-m1', 'route-1', 'completed', 1, 0)`,
+    );
     const plan = planNotifications(db, MON);
-    expect(plan[0]!.body).toBe('Test in 10 days — sit a mock while it counts.');
+    expect(plan.map((p) => p.day)).toEqual(['2026-08-03', '2026-08-04', '2026-08-05', '2026-08-06']);
+    expect(plan[0]!.body).toBe('Test in 3 days. Nothing new now: a light recap, about 10 min.');
+    expect(plan[2]!.body).toBe(
+      'Test tomorrow. Bring your photocard provisional licence and arrive early. Just a light recap today, about 10 min, then rest.',
+    );
+    expect(plan[3]).toEqual({
+      day: '2026-08-06',
+      hour: 8,
+      body: "Test day. Bring your photocard provisional licence and arrive early. You've prepared for this.",
+    });
+    expect(plan.every((p) => !/Mission/.test(p.body))).toBe(true);
   });
 
-  it('final days: 2-day, eve-of-test, and test-day copy', () => {
-    seedProfile([1, 2, 3, 4, 5, 6, 7], '2026-08-05');
-    seedIncompleteRoute();
+  it('the eve-of-test note comes even on a rest day', () => {
+    seedProfile([1], '2026-08-06'); // Mondays only; the eve is a Wednesday
     const plan = planNotifications(db, MON);
-    expect(plan.map((p) => p.body)).toEqual([
-      'Test in 2 days — mocks and reviews only from here.',
-      'Test tomorrow — one mock and your reviews.',
-      "It's test day — a quick review this morning, then trust your prep.",
-    ]);
-  });
-
-  it('a 3+ day streak fronts the copy for today and tomorrow only', () => {
-    seedProfile([1, 2, 3, 4, 5, 6, 7], '2026-09-01');
-    seedIncompleteRoute();
-    seedActiveDays(['2026-08-01', '2026-08-02', '2026-08-03']);
-    const plan = planNotifications(db, MON);
-    const streakBody = "Don't lose your 3-day streak — today's mission takes ~6 minutes.";
-    expect(plan[0]!.body).toBe(streakBody);
-    expect(plan[1]!.body).toBe(streakBody);
-    expect(plan[2]!.body).toBe("Test in 27 days — today's mission takes ~6 minutes.");
+    expect(plan.find((p) => p.day === '2026-08-05')!.body).toBe(
+      'Test tomorrow. Bring your photocard provisional licence and arrive early. Rest up tonight.',
+    );
   });
 });
 
 describe('empty states', () => {
-  it('nothing to do → no notifications at all', () => {
-    seedProfile([1, 2, 3, 4, 5, 6, 7], '2026-09-01');
-    seedCompleteRoute();
+  it('a passed test date → no notifications', () => {
+    seedProfile([1, 2, 3, 4, 5, 6, 7], '2026-08-01');
     expect(planNotifications(db, MON)).toEqual([]);
   });
 

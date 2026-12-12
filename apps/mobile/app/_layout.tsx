@@ -60,6 +60,7 @@ function Gate() {
       <Stack.Screen name="settings/audio" options={{ title: "Audio" }} />
       <Stack.Screen name="settings/reset" options={{ title: "Reset app" }} />
       <Stack.Screen name="activity" options={{ title: "Activity" }} />
+      <Stack.Screen name="plan" options={{ title: "Your plan" }} />
       <Stack.Screen
         name="practice/config"
         options={{ headerShown: false, gestureEnabled: false }}

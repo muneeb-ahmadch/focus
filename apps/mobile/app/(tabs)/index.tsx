@@ -8,30 +8,17 @@ import { Badger } from "@/components/Badger";
 import { BandChip } from "@/components/BandChip";
 import { DevPanel } from "@/components/DevPanel";
 import { Flicker } from "@/components/motion";
-import { PrimaryButton } from "@/components/PrimaryButton";
-import { getRouteMissions, ROUTES } from "@/content";
+import { TodayCard } from "@/components/TodayCard";
+import { WeeklyCheckInCard } from "@/components/WeeklyCheckInCard";
 import { getDb } from "@/db";
-import { getMissionState } from "@/db/repo/missions";
 import { openAutoOffer } from "@/lib/premiumOffer";
 import { buildStats, testDateLine } from "@/lib/stats";
-import { usePlayerStore } from "@/stores/playerStore";
+import { buildToday } from "@/lib/studyPlan";
+import { buildCheckIn, logReadiness } from "@/lib/weeklyCheckIn";
 import { usePremiumStore } from "@/stores/premiumStore";
 import { FIXED, type Theme } from "@/theme/tokens";
 import { useTheme, useThemedStyles } from "@/theme/useTheme";
-import type { PlanItem, ReadinessComponentKey } from "@focus/engine";
-
-function resolveResumeLabel(db: ReturnType<typeof getDb>, resumeMissionId: string | null): string {
-  if (!resumeMissionId) return "Continue your mission";
-  const mission = getMissionState(db, resumeMissionId);
-  if (!mission) return "Continue your mission";
-  const idx = getRouteMissions(mission.route_id).findIndex((m) => m.missionId === resumeMissionId);
-  return idx >= 0 ? `Continue Mission ${idx + 1} · ${routeTitle(mission.route_id)}` : "Continue your mission";
-}
-
-// two routes can both have a "Mission 1" in progress; the route name tells them apart
-function routeTitle(routeId: string): string {
-  return ROUTES.find((r) => r.routeId === routeId)?.title ?? "";
-}
+import type { ReadinessComponentKey } from "@focus/engine";
 
 const LEVER_TIP: Record<ReadinessComponentKey, string> = {
   mock_trend: "Sit a mock test to firm this up.",
@@ -48,40 +35,6 @@ function biggestLever(components: { key: ReadinessComponentKey; weight: number; 
     if (best && c.weight * (1 - c.value) > best.weight * (1 - best.value)) best = c;
   }
   return best ? LEVER_TIP[best.key] : LEVER_TIP.coverage;
-}
-
-interface ResolvedMission {
-  missionId: string;
-  title: string;
-}
-
-function resolveMissionByRoute(
-  db: ReturnType<typeof getDb>,
-  plan: PlanItem[],
-): Record<string, ResolvedMission | null> {
-  const byRoute: Record<string, ResolvedMission | null> = {};
-  for (const item of plan) {
-    if (item.kind !== "mission" || !item.routeId) continue;
-    const missions = getRouteMissions(item.routeId);
-    const nextIdx = missions.findIndex(
-      (m) => getMissionState(db, m.missionId)?.status !== "completed",
-    );
-    if (nextIdx < 0) {
-      byRoute[item.routeId] = null;
-      continue;
-    }
-    const next = missions[nextIdx]!;
-    const state = getMissionState(db, next.missionId);
-    // a mission with saved progress is never offered as "Start" (QA V9-Q3)
-    const inProgress = state?.status === "in_progress" && state.resume_payload_json;
-    byRoute[item.routeId] = {
-      missionId: next.missionId,
-      title: inProgress
-        ? `Continue Mission ${nextIdx + 1} · ${routeTitle(item.routeId)}`
-        : "Start today's mission",
-    };
-  }
-  return byRoute;
 }
 
 // Home is the first screen of a launch: offers due since last time (a 7-day
@@ -102,16 +55,16 @@ export default function HomeScreen() {
     queryFn: () => {
       const db = getDb();
       const stats = buildStats(db);
-      const resumeLabel = resolveResumeLabel(db, stats.resumeMissionId);
-      const missionByRoute = resolveMissionByRoute(db, stats.plan);
-      return { stats, resumeLabel, missionByRoute };
+      logReadiness(db, stats.today, stats.readiness);
+      return {
+        stats,
+        today: buildToday(db),
+        checkIn: buildCheckIn(db, stats.today, stats.readiness, usePremiumStore.getState().isPremium),
+      };
     },
   });
   if (!data) return <View style={styles.screen} />;
-  const { stats, resumeLabel, missionByRoute } = data;
-  // one amber call to action per plan; the rest step back to outlined so the first reads as "start here"
-  let planButtons = 0;
-  const nextVariant = () => (planButtons++ === 0 ? "primary" : "secondary");
+  const { stats, today, checkIn } = data;
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -146,102 +99,8 @@ export default function HomeScreen() {
       </View>
 
       <View style={styles.body}>
-      <View style={styles.card}>
-        <Text style={styles.planHeading}>Today&apos;s plan</Text>
-        {stats.plan.length === 0 ? (
-          <Text style={styles.lockedLine}>All caught up — nothing due today.</Text>
-        ) : (
-          stats.plan.map((item, i) => {
-            if (item.kind === "resume") {
-              return (
-                <PrimaryButton
-                  variant={nextVariant()}
-                  key={i}
-                  title={resumeLabel}
-                  onPress={() => {
-                    if (stats.resumeMissionId) {
-                      router.push({
-                        pathname: "/player",
-                        params: { mode: "mission", missionId: stats.resumeMissionId },
-                      });
-                    }
-                  }}
-                />
-              );
-            }
-            if (item.kind === "reviews") {
-              // one tap runs every due review as a single session; the list stays one link away
-              return (
-                <View key={i} style={styles.missionItem}>
-                  <PrimaryButton
-                    variant={nextVariant()}
-                    title={`Clear ${stats.dueCount} review${stats.dueCount === 1 ? "" : "s"}`}
-                    onPress={() => {
-                      usePlayerStore.getState().startDrill();
-                      router.push("/player");
-                    }}
-                  />
-                  <Pressable
-                    onPress={() => router.push("/review-queue")}
-                    accessibilityRole="button"
-                    accessibilityLabel="See the review list"
-                    hitSlop={8}
-                    style={styles.listLink}
-                  >
-                    <Text style={styles.listLinkText}>See the list</Text>
-                  </Pressable>
-                </View>
-              );
-            }
-            if (item.kind === "drill") {
-              return (
-                <View key={i} style={styles.missionItem}>
-                  <Text style={styles.subLabel}>Mixed review from earlier missions</Text>
-                  <PrimaryButton
-                    variant={nextVariant()}
-                    title="Quick drill"
-                    onPress={() => {
-                      usePlayerStore.getState().startQuickDrill();
-                      router.push("/player");
-                    }}
-                  />
-                </View>
-              );
-            }
-            if (item.kind === "mission") {
-              const resolved = item.routeId ? missionByRoute[item.routeId] : null;
-              // the resume CTA already owns this mission — never offer it twice
-              if (!resolved || resolved.missionId === stats.resumeMissionId) return null;
-              return (
-                <View key={i} style={styles.missionItem}>
-                  <Text style={styles.subLabel}>~6 minutes</Text>
-                  <PrimaryButton
-                    variant={nextVariant()}
-                    title={resolved.title}
-                    onPress={() =>
-                      router.push({
-                        pathname: "/player",
-                        params: { mode: "mission", missionId: resolved.missionId },
-                      })
-                    }
-                  />
-                </View>
-              );
-            }
-            if (item.kind === "mock") {
-              return (
-                <PrimaryButton
-                  key={i}
-                  variant={nextVariant()}
-                  title="Sit a mock"
-                  onPress={() => router.push("/mock")}
-                />
-              );
-            }
-            return null;
-          })
-        )}
-      </View>
+      {checkIn ? <WeeklyCheckInCard checkIn={checkIn} isPremium={isPremium} /> : null}
+      {today ? <TodayCard view={today} isPremium={isPremium} /> : null}
 
       <View style={styles.card}>
         <Text style={styles.cardLabel}>Readiness</Text>

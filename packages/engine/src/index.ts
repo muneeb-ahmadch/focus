@@ -8,3 +8,4 @@ export * from './xp';
 export * from './mock';
 export * from './recommendation';
 export * from './practice';
+export * from './studyPlan';

@@ -33,7 +33,7 @@ export async function rescheduleAll(db: Db): Promise<void> {
   await Notifications.cancelAllScheduledNotificationsAsync();   // idempotent by design
   const plan = planNotifications(db, todayLocal());
   for (const entry of plan) {
-    const fireAt = localDayToDate(entry.day, 18, 0);
+    const fireAt = localDayToDate(entry.day, entry.hour ?? 18, 0);
     if (fireAt.getTime() <= now().getTime()) continue;
     await Notifications.scheduleNotificationAsync({
       content: { title: 'Focus', body: entry.body },

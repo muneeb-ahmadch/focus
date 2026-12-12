@@ -59,6 +59,7 @@ describe('onboarding schedule step', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Sat' }));
     fireEvent.click(screen.getByRole('button', { name: 'Sun' }));
     fireEvent.click(screen.getByText('Continue'));
+    fireEvent.click(screen.getByText('Continue')); // the plan step
     fireEvent.click(screen.getByText('Start'));
 
     const row = db.get<{ study_days_json: string }>(
@@ -81,6 +82,7 @@ describe('onboarding schedule step', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Wed' }));
     fireEvent.click(screen.getByText('Continue'));
+    fireEvent.click(screen.getByText('Continue')); // the plan step
     fireEvent.click(screen.getByText('Start'));
 
     const row = db.get<{ study_days_json: string }>(

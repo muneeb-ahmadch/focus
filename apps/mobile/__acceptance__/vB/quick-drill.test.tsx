@@ -82,9 +82,6 @@ function renderHome() {
   );
 }
 
-function buttonTexts(): string[] {
-  return screen.getAllByRole('button').map((b) => b.textContent ?? '');
-}
 
 function completeFirstMissions(n: number): void {
   const missions = ['r1-m1', 'r1-m2', 'r1-m3', 'r1-m4', 'r1-m5'].slice(0, n);
@@ -110,30 +107,28 @@ describe('P1-4 — yield-weighted route coverage', () => {
 });
 
 describe('P1-2 — interleaved cross-route quick-drill on Home', () => {
-  it('with completed missions the Quick drill CTA shows, interleaved before the mission', async () => {
+  it('with completed missions today opens with a Quick drill, before the mission', async () => {
     completeFirstMissions(3);
     renderHome();
-    await screen.findByText(/today.?s plan/i);
-
-    const texts = buttonTexts();
-    const drillIdx = texts.findIndex((t) => /quick drill/i.test(t));
-    const missionIdx = texts.findIndex((t) => /start today.?s mission/i.test(t));
-    expect(drillIdx).toBeGreaterThanOrEqual(0);
-    expect(missionIdx).toBeGreaterThan(drillIdx);
+    await screen.findByText('Today');
+    const start = screen.getByRole('button', { name: /^start:/i });
+    expect(start.textContent).toMatch(/quick drill/i);
+    // the mission is still on today's list, after the drill
+    screen.getByText(/mission 4/i);
   });
 
-  it('no completed missions → no Quick drill CTA', async () => {
+  it('no completed missions → no Quick drill', async () => {
     renderHome();
-    await screen.findByText(/today.?s plan/i);
-    expect(screen.queryByRole('button', { name: /quick drill/i })).toBeNull();
+    await screen.findByText('Today');
+    expect(screen.queryByText(/quick drill/i)).toBeNull();
   });
 
-  it('tapping Quick drill starts a drill session and opens the player', async () => {
+  it('starting the Quick drill opens a short mixed drill session', async () => {
     completeFirstMissions(3);
     renderHome();
-    await screen.findByText(/today.?s plan/i);
+    await screen.findByText('Today');
 
-    fireEvent.click(screen.getByRole('button', { name: /quick drill/i }));
+    fireEvent.click(screen.getByRole('button', { name: /start: quick drill/i }));
     const store = usePlayerStore.getState();
     expect(store.active).toBe(true);
     expect(store.mode).toBe('drill');

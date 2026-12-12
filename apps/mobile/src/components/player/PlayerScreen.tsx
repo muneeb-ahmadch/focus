@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Badger, type BadgerMood } from '@/components/Badger';
+import { NextUpCard } from '@/components/NextUpCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { haptics } from '@/lib/haptics';
 import { cardNarration } from '@/lib/narration';
@@ -163,6 +164,12 @@ export function PlayerScreen() {
             ? `. The ${store.queue.length - store.drillCorrect} you missed will come back soon.`
             : ''}
         </Text>
+        <NextUpCard
+          onLeave={() => {
+            interstitialActionRef.current = true;
+            store.dismiss();
+          }}
+        />
         <PrimaryButton title="Done" onPress={onDismissDone} />
       </View>
     );

@@ -69,8 +69,8 @@ describe('next-day session opens with reviews first', () => {
 
     renderHome();
 
-    const review = await screen.findByRole('button', { name: /clear 1 review/i });
-    screen.getByRole('button', { name: /mission/i });
+    const review = await screen.findByRole('button', { name: /start: clear 1 review/i });
+    screen.getAllByText(/mission \d/i);
 
     fireEvent.click(review);
     expect(h.push).toHaveBeenCalled();
@@ -79,7 +79,8 @@ describe('next-day session opens with reviews first', () => {
 
   it('with nothing due, there is no review CTA and the mission CTA leads', async () => {
     renderHome();
-    expect(await screen.findByRole('button', { name: /mission/i })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /review/i })).toBeNull();
+    const start = await screen.findByRole('button', { name: /^start:/i });
+    expect(start.textContent).not.toMatch(/review/i);
+    expect(screen.queryByText(/review/i)).toBeNull();
   });
 });

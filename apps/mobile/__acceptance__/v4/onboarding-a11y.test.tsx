@@ -62,6 +62,7 @@ describe('onboarding accessibility step', () => {
     fireEvent.click(screen.getByText('pick-date'));
     fireEvent.click(screen.getByText('Continue'));
     fireEvent.click(screen.getByText('Continue'));
+    fireEvent.click(screen.getByText('Continue')); // the plan step
 
     for (const label of [
       'Auto-play audio',
@@ -109,6 +110,7 @@ describe('onboarding accessibility step', () => {
     fireEvent.click(screen.getByText('pick-date'));
     fireEvent.click(screen.getByText('Continue'));
     fireEvent.click(screen.getByText('Continue'));
+    fireEvent.click(screen.getByText('Continue')); // the plan step
     fireEvent.click(screen.getByText('Start'));
     fireEvent.click(screen.getByText('Start'));
 

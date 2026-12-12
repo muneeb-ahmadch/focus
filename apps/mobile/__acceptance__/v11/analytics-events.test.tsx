@@ -152,6 +152,7 @@ describe('onboarding', () => {
     fireEvent.click(screen.getByText('pick-date'));
     fireEvent.click(screen.getByText('Continue'));
     fireEvent.click(screen.getByText('Continue'));
+    fireEvent.click(screen.getByText('Continue')); // the plan step
     fireEvent.click(screen.getByText('Start'));
     expect(getProfile(db)).toBeDefined();
     expect(events('onboarding_completed')).toHaveLength(1);

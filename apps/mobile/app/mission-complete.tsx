@@ -5,6 +5,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Badger } from "@/components/Badger";
 import { MasteryBar } from "@/components/MasteryBar";
+import { NextUpCard } from "@/components/NextUpCard";
 import { Confetti, CountUp, Flicker, RiseIn } from "@/components/motion";
 import { PrimaryButton } from "@/components/PrimaryButton";
 import { getMission } from "@/content";
@@ -123,6 +124,10 @@ export default function MissionCompleteRoute() {
               : `${newReviews} item${newReviews === 1 ? "" : "s"} added to review`}
           </Text>
         ) : null}
+
+        <RiseIn delay={550}>
+          <NextUpCard quiet={newReviews > 0} onLeave={() => (navGuardRef.current = true)} />
+        </RiseIn>
       </ScrollView>
 
       {newReviews > 0 ? (
